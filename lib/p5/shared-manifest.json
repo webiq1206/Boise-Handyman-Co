@@ -294,7 +294,7 @@
     "scripts/p5-cli-acceptance.mts": "ed5b8fc80231c03b3c2b54de486fb6db7f259947e855ecf4985a9caf6f4ea6b8",
     "scripts/p5-component-review.mjs": "7035921690a6dc0648b1c3142b054ad09d67535c706e108817369e9e6de6ab26",
     "scripts/p5-contact-first-browser.mjs": "92f3646a7736ddf0169e8d700134ae1f4789c6eb01f6d28394deebaa792564f2",
-    "scripts/p5-estimator-browser.mjs": "0f4206a44f72ae8236dd0d5146ee870e8d9c0be0ed0bf2f80b4b296bd840c43a",
+    "scripts/p5-estimator-browser.mjs": "77ad23695f3def7c6b93619df60406212adcd1f7262b728c342190f42e9c7525",
     "scripts/p5-exit-browser.mjs": "6b0556f4c8b17cd5f314f60d84246363b60e4dc54e191f91010e78374cf44a97",
     "scripts/p5-host-build.mjs": "1d83b593096c24575847b9f290253c7d32e74dfaa640d22ac68b427307599b3f",
     "scripts/p5-hub-notification-check.mjs": "e2d4216777feeb2e4099b93986ca257e4760f671312a6b343014ef7677148f06",
@@ -823,6 +823,7 @@
     }
   ],
   "selectiveVerificationBatches": [
+    {"source":"p5-home-co","commit":"e9d8e7405364f519c4bc38bef875d391713f5da4","files":[{"file":"scripts/p5-estimator-browser.mjs","before":"0f4206a44f72ae8236dd0d5146ee870e8d9c0be0ed0bf2f80b4b296bd840c43a","after":"77ad23695f3def7c6b93619df60406212adcd1f7262b728c342190f42e9c7525"}],"note":"Exact canonical test-only sync for the estimator browser route matrix."},
     {"source":"p5-home-co","commit":"cf06b3e71a3333f32059fdb3d1a025a939eec51d","files":[{"file":"scripts/p5-mobile-navigation.mjs","before":"98fbaf28945881aebb43d819003a8ff7ddec9d5d5b9c2abff63aa92c111d5591","after":"2f6cae64768bb425c04c0e47f08547fbdf42e827538b8e20772c7cec203365c7"}],"note":"Only this test file synchronized from canonical P5 draft #272 for exact-head browser verification. Other manifest entries unchanged."},
     {
       "source": "p5-home-co",
