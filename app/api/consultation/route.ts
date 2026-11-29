@@ -21,45 +21,19 @@ import {
   buildAdminSubject,
   buildCustomerSubject,
   formatLeadReplyTo,
-  type VerifiedEstimate,
   type PropertyEnrichment,
-  formatUsd,
 } from "@/server/services/consultationEmail";
 import type { PropertyProfile } from "@/shared/propertyProfile";
 import {
-  EMPTY_REFINEMENTS,
-  calculateEstimate,
-  countVisibleUserRefinements,
-  getMaxRefinementFields,
-  getProjectSizeConfig,
-  getSetRefinementKeys,
-  PROJECT_LABELS,
-  type EstimateRefinements,
-} from "@/shared/estimateEngine";
-import {
   consultationBodySchema,
-  optionalEstimateSchema,
   withPreferredContact,
 } from "@/server/services/consultationRequest";
 import { detailsSecret, issueDetailsToken } from "@/server/services/consultationDetails";
-import { resolveQuotedRange } from "@/shared/costs/resolve";
 import { forwardToLeadDashboard } from "@/server/services/leadDashboardForward";
 import { forwardConsultationToP5Intake, type P5BridgeResult } from "@/server/services/p5IntakeBridge";
 import { scheduleTeamEmail } from "@/server/services/teamEmailGate";
-import {
-  buildRequestEstimate,
-  buildRequestInternalNotes,
-  buildRequestTeamNotes,
-} from "@/server/services/consultationTeamNotes";
-import { readUnitCostOverrides } from "@/server/services/unitCostOverrides";
-import {
-  buildCrmIntakeFields,
-  buildLeadPropertyRecord,
-  buildLeadEstimateRecord,
-  buildLeadNotes,
-  resolveBudgetRange,
-  buildProjectGoals,
-} from "@/server/services/leadRecord";
+import { buildRequestTeamNotes } from "@/server/services/consultationTeamNotes";
+import { buildLeadPropertyRecord, buildLeadNotes } from "@/server/services/leadRecord";
 
 // The body schema lives in server/services/consultationRequest.ts so the full
 // request and the "Have us call you" callback shape are tested without a
@@ -72,71 +46,15 @@ function listFingerprint(message: string | undefined): string {
   return words ? createHash("sha256").update(words).digest("hex").slice(0, 16) : "";
 }
 
-/**
- * Recomputes the planning range server-side from the submitted inputs so a
- * stored lead never carries client-tampered or stale numbers. Returns null
- * (estimate rejected) if the inputs themselves are out of bounds.
+/*
+ * Local estimators retired (owner, 29 November 2026: "Absolutely nothing can
+ * use the old original estimators"). This route once recomputed a planning
+ * range with this site's own engine and carried it into the saved row, both
+ * emails, the lead dashboard and the p5 intake. It no longer reads, computes,
+ * stores or forwards any price: a posted `estimate` is ignored. The request,
+ * the emails, the lead dashboard forward, the p5 bridge and the uploads are
+ * unchanged.
  */
-function verifyEstimate(
-  estimate: NonNullable<z.infer<typeof optionalEstimateSchema>>
-): VerifiedEstimate | null {
-  const sizeConfig = getProjectSizeConfig(estimate.project);
-  if (estimate.sqft < sizeConfig.min || estimate.sqft > sizeConfig.max) {
-    return null;
-  }
-
-  const refinements: EstimateRefinements = {
-    ...EMPTY_REFINEMENTS,
-    ...(estimate.refinements ?? {}),
-  } as EstimateRefinements;
-
-  const detailCount = countVisibleUserRefinements(estimate.project, getSetRefinementKeys(refinements));
-  const guide = calculateEstimate(
-    {
-      project: estimate.project,
-      finish: estimate.finish,
-      sqft: estimate.sqft,
-      refinements,
-    },
-    detailCount
-  );
-  // The quoted range comes from the line-item cost engine, via the same shared
-  // resolver the calculator uses, so the page and the email can never disagree.
-  const maxFields = getMaxRefinementFields(estimate.project);
-  const lineItemRange = resolveQuotedRange(
-    estimate.project,
-    estimate.finish,
-    estimate.sqft,
-    refinements,
-    maxFields > 0 ? detailCount / maxFields : 0,
-  );
-  if (!lineItemRange) return null;
-  const recomputed = { ...guide, ...lineItemRange };
-
-  if (
-    estimate.priceLow !== recomputed.priceLow ||
-    estimate.priceHigh !== recomputed.priceHigh
-  ) {
-    console.warn(
-      `[consultation] Estimate mismatch (client ${estimate.priceLow}-${estimate.priceHigh}, server ${recomputed.priceLow}-${recomputed.priceHigh}); using server values`
-    );
-  }
-
-  return {
-    project: estimate.project,
-    finish: estimate.finish,
-    sqft: estimate.sqft,
-    priceLow: recomputed.priceLow,
-    priceHigh: recomputed.priceHigh,
-    roi: recomputed.roi,
-    confidence: estimate.confidence || recomputed.confidenceLabel,
-    statedBudget: estimate.statedBudget ?? null,
-    refinements,
-    included: recomputed.included,
-    layoutLabel: estimate.layoutLabel,
-    upgradeLabels: estimate.upgradeLabels,
-  };
-}
 
 export async function POST(request: NextRequest) {
   try {
@@ -161,9 +79,6 @@ export async function POST(request: NextRequest) {
     // The pending-files line is added by the schema; the duplicate scope reads
     // the visitor's own words only.
     const listScope = listFingerprint(parsed.data.message?.split("\n\nFiles: ")[0]);
-
-    // Server-side verification: never trust client-supplied dollar amounts.
-    const estimate = data.estimate ? verifyEstimate(data.estimate) : null;
 
     const savedRow: { id: string | null } = { id: null };
     const accepted = await saveAcceptedLead(db, {
@@ -195,12 +110,6 @@ export async function POST(request: NextRequest) {
           propertyProfile: (data.propertyProfile as PropertyProfile | null) ?? null,
           projectType: data.projectType,
           message: data.message || null,
-          estimateProject: estimate?.project || null,
-          estimateFinish: estimate?.finish || null,
-          estimateLow: estimate?.priceLow?.toString() || null,
-          estimateHigh: estimate?.priceHigh?.toString() || null,
-          estimateSqft: estimate?.sqft ?? null,
-          estimateConfidence: estimate?.confidence || null,
         }).returning({ id: consultationRequests.id });
         savedRow.id = saved?.id ?? null;
       },
@@ -236,19 +145,12 @@ export async function POST(request: NextRequest) {
         preferredContact: data.preferredContact,
         bestTime: data.requestKind === "callback" ? data.bestTimeToCall : undefined,
         submissionKind: "initial",
-        // What only this site knows, for p5's team email: the planning range
-        // and its split, the parcel record, and where the request is kept.
+        // What only this site knows, for p5's team email: the parcel record
+        // and where the request is kept. No price of any kind.
         teamNotes: buildRequestTeamNotes({
-          estimate,
           profile: (data.propertyProfile as PropertyEnrichment | null) ?? null,
           requestId: savedRow.id,
         }),
-        // Our cost, the margin and the pricing checks behind a planning range.
-        // A separate field: p5 keeps an email that carries it out of HubSpot.
-        teamInternalNotes: buildRequestInternalNotes({ estimate }),
-        // The verified range as figures, customer amounts only: p5 creates
-        // the QuickBooks customer and an unsent estimate from it.
-        estimate: buildRequestEstimate({ estimate }),
       });
       after(() => bridge);
     } catch (bridgeErr) {
@@ -269,10 +171,6 @@ export async function POST(request: NextRequest) {
       preferredContact: data.preferredContact,
       requestKind: data.requestKind,
     };
-    // Real unit costs entered in the admin pricing panel, applied to every
-    // breakdown this request renders so the panel, emails and CRM agree.
-    const unitCostOverrides = await readUnitCostOverrides();
-
     const crmProfile = (data.propertyProfile as PropertyEnrichment | null) ?? null;
 
     forwardToLeadDashboard({
@@ -286,27 +184,12 @@ export async function POST(request: NextRequest) {
       state: (data.propertyProfile as { city?: string; state?: string; zip?: string } | null)?.state || undefined,
       zip: data.zip || (data.propertyProfile as { city?: string; state?: string; zip?: string } | null)?.zip || undefined,
       projectTypes: data.projectType ? [data.projectType] : [],
-      budgetRange: resolveBudgetRange(undefined, estimate),
-      projectScope: estimate
-        ? `${PROJECT_LABELS[estimate.project].label} - ${formatUsd(estimate.priceLow)} to ${formatUsd(estimate.priceHigh)} (${estimate.confidence})`
-        : undefined,
-      projectGoals: buildProjectGoals(estimate),
-      // The homeowner's own words stay in finalNotes; the estimate record goes
-      // to estimateSummary, which the dashboard sizes for it (20k vs 2k).
       finalNotes: data.message || undefined,
-      estimate: estimate ? buildLeadEstimateRecord(estimate, unitCostOverrides) : undefined,
       // Zoning, lot size, assessed value, owner and occupancy as structured
       // fields, alongside the same rows the admin email renders.
       property: buildLeadPropertyRecord(crmProfile),
-      // Structured intake fields the estimator can answer. See
-      // buildCrmIntakeFields for why the rest stay deliberately empty.
-      ...buildCrmIntakeFields(estimate),
-      estimateSummary: buildLeadNotes(crmLead, estimate, crmProfile, unitCostOverrides),
-      estimateLow: estimate?.priceLow,
-      estimateHigh: estimate?.priceHigh,
-      estimateRange: estimate
-        ? `${formatUsd(estimate.priceLow)} to ${formatUsd(estimate.priceHigh)}`
-        : undefined,
+      // The readable record: contact, the homeowner's words, the parcel.
+      estimateSummary: buildLeadNotes(crmLead, crmProfile),
       source: "boisehandyman.co",
     });
 
@@ -339,14 +222,14 @@ export async function POST(request: NextRequest) {
         recipients: () => getAdminRecipientEmails(SITE_CONFIG.email),
         send: async (adminEmail) => {
           const { client, fromEmail } = await getUncachableEmailClient();
-          const adminHtml = buildAdminEmailHtml(lead, estimate, enrichment, unitCostOverrides);
+          const adminHtml = buildAdminEmailHtml(lead, enrichment);
           const adminResult = await client.emails.send({
             from: formatFromAddress(fromEmail),
             // No reply-to-the-lead shortcut when they didn't leave an email -
             // the admin email body still shows their preferred contact method.
             replyTo: data.email ? formatLeadReplyTo(data.name, data.email) : undefined,
             to: adminEmail,
-            subject: buildAdminSubject(lead, estimate),
+            subject: buildAdminSubject(lead),
             html: adminHtml,
             text: htmlToPlainText(adminHtml),
           });
@@ -363,18 +246,17 @@ export async function POST(request: NextRequest) {
 
       // ---- Customer / lead email ------------------------------------------
       // On the visitor's path as before: it never waits on p5.
-      // Includes the full estimate + every selection so the lead has it in
-      // writing without ever logging in. Skipped entirely when the visitor
+      // A plain acknowledgement, no price. Skipped entirely when the visitor
       // chose to be reached by phone/text and never gave an email address.
       if (data.email) {
         try {
           const { client, fromEmail } = await getUncachableEmailClient();
-          const customerHtml = buildCustomerEmailHtml(lead, estimate, unitCostOverrides);
+          const customerHtml = buildCustomerEmailHtml(lead);
           const customerResult = await client.emails.send({
             from: formatFromAddress(fromEmail),
             replyTo: getReplyToAddress(),
             to: data.email,
-            subject: buildCustomerSubject(lead, estimate),
+            subject: buildCustomerSubject(),
             html: customerHtml,
             text: leadConfirmationPlainText(customerHtml),
           });

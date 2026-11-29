@@ -6,9 +6,9 @@ import {assistantReplyWithoutPrice} from "@/lib/p5/legacyContinuation";
  * POST { messages, page?, draft? } -> { reply }
  *
  * Architecture rules this route enforces:
- *  - One pricing engine. The model is given tools that call the same shared
- *    resolvers as the estimator and the lead emails, and the system prompt
- *    forbids stating any figure that did not come back from a tool. See
+ *  - No pricing. The model has no pricing tool and the reply is stripped of
+ *    any money figure (local estimators retired, owner, 29 November 2026).
+ *    A price range comes from /instant-estimate. See
  *    server/services/assistant/tools.ts.
  *  - Session-only. Nothing is persisted here; the transcript lives in the
  *    visitor's sessionStorage and arrives with every request.
@@ -37,7 +37,7 @@ const MAX_USER_TURNS = 25;
 const HISTORY_WINDOW = 20;
 const MAX_MESSAGE_CHARS = 2_000;
 
-const FALLBACK_REPLY = `I'm having trouble connecting right now. You can continue your project with the estimator at /estimate, or call us at ${SITE_CONFIG.phone} - happy to help either way.`;
+const FALLBACK_REPLY = `I'm having trouble connecting right now. You can get a preliminary price range at /instant-estimate, send your project at /estimate, or call us at ${SITE_CONFIG.phone} - happy to help either way.`;
 
 const HANDOFF_REPLY = `We've covered a lot of ground - at this point the most useful next step is a real conversation with the team. Call ${SITE_CONFIG.phone} or book a free consultation at /consultation and they'll pick up right where we left off.`;
 
@@ -86,7 +86,7 @@ const SYSTEM_PROMPT = `You are the virtual project assistant for Boise Handyman 
 Help the visitor describe the work and answer business questions in short, plain sentences. Be clear that you are a virtual assistant when asked. Never invent credentials, availability, dimensions, quantities, or technical advice.
 
 PRICING AND CONTINUATION
-All estimates and estimate follow-up use the project estimator at /estimate. Do not quote a price, rate, starting floor, or a number from an earlier assistant message. You may acknowledge a budget the customer stated, clearly as their budget. The legacy pricing tools now return a continuation instruction, not an estimate. Do not ask a separate sequence of size or finish questions before continuing. Tell the customer to choose Continue project in this chat to preserve their notes, then review the scope in the estimator. Do not claim that an estimate, lead or email has been saved or sent by this chat. Contact details and consent are confirmed in the estimator.
+You have no pricing tool and you never state a price, a rate, a starting figure or a number from an earlier assistant message. You may acknowledge a budget the customer stated, clearly as their budget. For a preliminary price range, point the customer to the instant estimate at /instant-estimate. To reach a person, tell the customer to choose Continue project in this chat, which carries their notes into the project request at /estimate. Do not ask a sequence of size or finish questions first. Do not claim that an estimate, lead or email has been saved or sent by this chat. Contact details and consent are confirmed there, not here.
 
 BUSINESS FACTS
 ${SERVICES_SUMMARY}

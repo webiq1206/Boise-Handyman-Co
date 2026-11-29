@@ -7,9 +7,6 @@ import { useEffect, useId, useRef, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import Link from "next/link";
 import { Check, Plus } from "lucide-react";
-import type { StoredEstimate } from "@/shared/estimateEngine";
-import { formatPlanningCurrency } from "@/shared/estimateEngine";
-import { DisplayNum } from "@/components/marketing/DisplayNum";
 import { AttachmentTile, type AttachmentStatus, type PickedFile } from "@/components/forms/AttachmentTile";
 import { CTA_FORM_CALLBACK, CTA_FORM_SEND } from "@/shared/ctaCopy";
 import { SITE_CONFIG } from "@/shared/siteConfig";
@@ -184,8 +181,6 @@ export function ConsultationForm({
   /** The Step 1 dropdown of optional fields (email, how to reach you); closed until asked for. */
   const [optionsOpen, setOptionsOpen] = useState(false);
   const [website, setWebsite] = useState("");
-  const [estimate, setEstimate] = useState<StoredEstimate | null>(null);
-  const [attached, setAttached] = useState(true);
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
   const [submitTried, setSubmitTried] = useState(false);
   const [submitted, setSubmitted] = useState<Submitted | null>(null);
@@ -193,7 +188,6 @@ export function ConsultationForm({
   const [followUp, setFollowUp] = useState<FollowUp | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const successHeadingRef = useRef<HTMLHeadingElement>(null);
-  const lastKeyRef = useRef<string | null>(null);
   const draftHydrated = useRef(false);
   const optionsRef = useRef<HTMLDetailsElement>(null);
   const callback = mode === "callback";
@@ -238,32 +232,15 @@ export function ConsultationForm({
     return () => window.removeEventListener(PREFILL_UPDATED_EVENT, applyPrefill);
   }, []);
 
-  // A planning range from the estimator on this visit rides along with the request.
+  // Local estimators retired (owner, 29 November 2026): no planning range rides
+  // along with a request. A range an older visit left in this tab is cleared.
   useEffect(() => {
-    function loadEstimate() {
-      if (initialProjectType) return;
-      try {
-        const raw = sessionStorage.getItem("brc_estimate");
-        if (!raw) {
-          lastKeyRef.current = null;
-          setEstimate(null);
-          return;
-        }
-        const parsed: StoredEstimate = JSON.parse(raw);
-        if (!parsed.project || !parsed.finish || !parsed.sqft || !parsed.priceLow) return;
-        const key = `${parsed.project}|${parsed.finish}|${parsed.sqft}|${parsed.priceLow}|${parsed.priceHigh}|${parsed.confidenceLabel}`;
-        if (key === lastKeyRef.current) return;
-        lastKeyRef.current = key;
-        setEstimate(parsed);
-        setAttached(true);
-      } catch {
-        /* no stored range */
-      }
+    try {
+      sessionStorage.removeItem("brc_estimate");
+    } catch {
+      /* Optional browser storage. */
     }
-    loadEstimate();
-    window.addEventListener("brc_estimate_updated", loadEstimate);
-    return () => window.removeEventListener("brc_estimate_updated", loadEstimate);
-  }, [initialProjectType]);
+  }, []);
 
   useEffect(() => {
     if (!success) return;
@@ -377,21 +354,6 @@ export function ConsultationForm({
         // A callback after a list (or the other way round) is its own inquiry.
         inquiryId: id,
         website,
-        estimate:
-          !isCallback && estimate && attached
-            ? {
-                project: estimate.project,
-                finish: estimate.finish,
-                priceLow: estimate.priceLow,
-                priceHigh: estimate.priceHigh,
-                roi: estimate.roi,
-                confidence: estimate.confidenceLabel,
-                sqft: estimate.sqft,
-                refinements: estimate.refinements,
-                layoutLabel: estimate.layoutLabel,
-                upgradeLabels: estimate.upgradeLabels,
-              }
-            : null,
       };
       const res = await fetch("/api/consultation", {
         method: "POST",
@@ -425,7 +387,7 @@ export function ConsultationForm({
         trackEvent("generate_lead", {
           form: "consultation",
           project_type: variables.projectType,
-          has_estimate: !!estimate && attached,
+          has_estimate: false,
         });
         trackMetaEvent("Lead", {
           content_name: variables.projectType,
@@ -461,7 +423,7 @@ export function ConsultationForm({
       email: callback ? "" : email.trim(),
       address: callback ? "" : address.trim(),
       reach,
-      projectType: initialProjectType || (estimate && attached && !callback ? estimate.project : "") || "task-list",
+      projectType: initialProjectType || "task-list",
       hadList: !callback && message.trim().length > 0,
     };
     setSubmitted(data);
@@ -708,21 +670,6 @@ export function ConsultationForm({
             </fieldset>
               </div>
             </details>
-
-            {estimate && attached && (
-              <p className="hm-form-quiet" data-testid="text-estimate-summary">
-                Range attached:{" "}
-                <span data-testid="text-estimate-range">
-                  <DisplayNum>
-                    {formatPlanningCurrency(estimate.priceLow)} to {formatPlanningCurrency(estimate.priceHigh)}
-                  </DisplayNum>
-                </span>
-                .{" "}
-                <button type="button" className="hm-form-inline-link" onClick={() => setAttached(false)} data-testid="button-drop-estimate">
-                  Remove
-                </button>
-              </p>
-            )}
           </>
         )}
 

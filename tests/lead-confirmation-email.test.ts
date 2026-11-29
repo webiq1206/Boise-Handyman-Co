@@ -8,7 +8,6 @@ import { readFileSync } from "node:fs";
 import { buildAdminEmailHtml, buildCustomerEmailHtml, buildCustomerSubject } from "../server/services/consultationEmail";
 import { buildEmailFooter, htmlToPlainText } from "../server/services/emailLayout";
 import { buildRe10AdminEmail, buildRe10CustomerEmail } from "../server/services/re10Email";
-import { EMPTY_REFINEMENTS } from "../shared/estimateEngine";
 import { estimateRe10 } from "../shared/costs/re10Repairs";
 import {
   ESTIMATE_ADJUST_NOTE,
@@ -178,47 +177,35 @@ test("the estimate wording is the owner's, word for word, and lives in one modul
     assert.doesNotMatch(source, new RegExp(escaped("Anything else on your list")), file);
     assert.doesNotMatch(source, new RegExp(escaped("easy to adjust")), file);
   }
-  for (const file of ["server/services/consultationEmail.ts", "server/services/re10Email.ts"]) {
+  for (const file of ["server/services/re10Email.ts"]) {
     assert.match(readFileSync(file, "utf8"), /estimatePostscript\(\)\.html/, file);
   }
+  // Local estimators retired (owner, 29 November 2026): a request confirmation
+  // carries no estimate, so it has no estimate postscript either.
+  assert.doesNotMatch(readFileSync("server/services/consultationEmail.ts", "utf8"), /estimatePostscript|estimateScheduleLetter/);
 });
 
-test("a planning range confirmation uses the walkthrough disclaimer and keeps its subject", () => {
-  const estimate = {
-    project: "kitchen" as const,
-    finish: "mid-range" as const,
-    sqft: 180,
-    priceLow: 12000,
-    priceHigh: 18000,
-    roi: 0,
-    confidence: "Planning range",
-    refinements: EMPTY_REFINEMENTS,
-    included: [] as string[],
-  };
-  const html = buildCustomerEmailHtml(lead, estimate);
-  assert.equal(buildCustomerSubject(lead, estimate), "Your Kitchen planning range | Boise Handyman Co");
+test("a request confirmation carries no planning range, whatever an older caller passes (local estimators retired, 29 November 2026)", () => {
+  const stale = { project: "kitchen", finish: "mid-range", sqft: 180, priceLow: 12000, priceHigh: 18000 };
+  const html = (buildCustomerEmailHtml as (...args: unknown[]) => string)(lead, stale);
+  assert.equal((buildCustomerSubject as (...args: unknown[]) => string)(lead, stale), "We received your request | Boise Handyman Co");
   const text = visible(html);
-  assert.match(text, /Here is the planning range you built/);
-  assert.match(text, /choose the 1 hour option/);
-  assert.match(text, new RegExp(ESTIMATE_DISCLAIMER.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").slice(0, 40)));
-  assert.match(text, /\$12,000 to \$18,000/);
+  assert.doesNotMatch(text, /planning range|\$\s?\d/i);
   assert.doesNotMatch(text, /firm number|firm price|guaranteed price/);
+  assert.match(text, /choose the 1 hour option/);
   assert.match(html, />Schedule now</);
   assert.doesNotMatch(text, BANNED);
-  assert.match(text, /The next step is a home walkthrough, so we can see the property and turn this estimate into a true bid/);
-  assertEstimateWording(html, "Ada");
-  const callback = buildCustomerEmailHtml({ ...lead, requestKind: "callback" }, estimate);
+  const callback = buildCustomerEmailHtml({ ...lead, requestKind: "callback" });
   assert.match(visible(callback), /15 minute option for a phone consult/);
-  assert.match(visible(callback), /that estimate as realistic/);
-  assertEstimateWording(callback, "Ada");
 
-  // The team's copy of the same lead carries none of the customer wording.
-  const admin = buildAdminEmailHtml(lead, estimate);
+  // The team's copy of the same lead carries none of the customer wording, and no price.
+  const admin = buildAdminEmailHtml(lead);
   const adminBody = `${visible(admin)}\n${leadConfirmationPlainText(admin).replace(`Schedule now: ${SCHEDULE_URL}`, "")}`;
   assert.doesNotMatch(adminBody, /P\.S\./);
   assert.doesNotMatch(adminBody, /Anything else on your list/);
   assert.doesNotMatch(adminBody, /It's easy to adjust/);
   assert.doesNotMatch(adminBody, /Hey Ada/);
+  assert.doesNotMatch(adminBody, /planning range|\$\s?\d/i);
   assert.doesNotMatch(admin, /meetings-na2\.hubspot\.com/);
 });
 
