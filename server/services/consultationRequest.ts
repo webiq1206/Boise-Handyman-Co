@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { estimateSchema } from "@/shared/estimatePayload";
 import { MAX_REQUEST_FILES } from "@/shared/requestFiles";
 
 /**
@@ -19,9 +18,9 @@ const propertyProfileSchema = z
   .optional()
   .nullable();
 
-// The consultation form may arrive with no estimate at all (someone who came
-// straight to the contact page), so the shared object is wrapped as optional.
-export const optionalEstimateSchema = estimateSchema.optional().nullable();
+// Local estimators retired (owner, 29 November 2026): a posted planning range
+// is accepted so an older cached page still submits, and is never read.
+export const optionalEstimateSchema = z.unknown().optional();
 
 /**
  * Project type filed when the visitor did not pick one. The one-screen form
@@ -76,6 +75,7 @@ export const consultationBodySchema = z
      */
     filesPending: z.number().int().min(0).max(MAX_REQUEST_FILES).optional(),
     propertyProfile: propertyProfileSchema,
+    /** Ignored. Kept so a request from an older cached page is not refused. */
     estimate: optionalEstimateSchema,
     /* Set by the client when the visitor already submitted the estimate gate,
        which already sent admin + customer emails via /api/estimate-lead.

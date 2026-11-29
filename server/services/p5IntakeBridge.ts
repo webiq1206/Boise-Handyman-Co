@@ -143,56 +143,19 @@ export type ConsultationBridgeInput = {
    * Never a cost or a margin: that email is copied into HubSpot.
    */
   teamNotes?: readonly string[];
-  /**
-   * This site's INTERNAL pricing lines for a planning range: our cost, the
-   * margin, gross profit, contingency and the wording of pricing checks. p5
-   * prints them under "Internal pricing" and, when any are present, sends the
-   * email as "Lead and pricing: ...", a subject its inbox sync never copies
-   * into HubSpot. That is the only reason these figures may travel.
-   */
-  teamInternalNotes?: readonly string[];
-  /**
-   * The planning range as figures (Step 1 with a range only). p5 creates the
-   * QuickBooks customer and an UNSENT estimate from it. CUSTOMER amounts
-   * only: never a cost or a margin, in any field.
-   */
-  estimate?: P5IntakeEstimate | null;
 };
 
-/** One line of the customer price: a trade and what the customer pays for it. */
-export type P5IntakeEstimateLine = {
-  title: string;
-  description?: string;
-  quantity?: number;
-  unit?: string;
-  /** What the customer pays for this line. Never a cost. */
-  amount: number;
-  division?: string;
-};
-
-/**
- * `estimate` on the p5 intake (its docs/lead-intake-contract.md). With lines,
- * the QuickBooks total is their sum to the cent; without, p5 uses `base`, or
- * the midpoint of the range.
+/*
+ * Local estimators retired (owner, 29 November 2026: "Absolutely nothing can
+ * use the old original estimators"). This bridge once also carried
+ * `team_internal_notes` (this site's cost and margin behind a planning range)
+ * and `estimate` (the range as figures, for a QuickBooks estimate). Both came
+ * from this site's own engine, so neither field exists here any more: nothing
+ * this site forwards carries a price.
  */
-export type P5IntakeEstimate = {
-  kind: "planning-range";
-  /** The range the customer was shown. */
-  low: number;
-  high: number;
-  label?: string;
-  /** Only ever `true`, and only because this site's server recomputed the range. */
-  verified?: true;
-  base?: number;
-  lines?: P5IntakeEstimateLine[];
-};
-
-/** p5 reads at most this many estimate lines; one more and it ignores the estimate. */
-export const MAX_ESTIMATE_LINES = 60;
 
 /** p5 intake limits for team notes (app/lib/leads/intakeContract.ts there). */
 export const MAX_TEAM_NOTES = 40;
-export const MAX_TEAM_INTERNAL_NOTES = 60;
 export const MAX_TEAM_NOTE_LENGTH = 300;
 
 /** Fields the bridge already sends. A note that repeats one is dropped. */
@@ -200,7 +163,7 @@ const TEAM_NOTE_RESERVED_LABELS = new Set(["name", "email", "phone"]);
 
 /**
  * Makes team notes safe to send: plain single lines of `Label: value`, at
- * most `max` lines (40 for team_notes, 60 for team_internal_notes) of at most
+ * most `max` lines (40 for team_notes) of at most
  * 300 characters. A line with no label, an empty value, or a label the bridge
  * already sends (name, email, phone) is dropped. When there are more than
  * `max`, the last line says how many were left out.
@@ -318,13 +281,6 @@ export function buildP5IntakeBody(input: ConsultationBridgeInput): Record<string
   body.team_alert = "confirm";
   const teamNotes = teamNoteLines(input.teamNotes);
   if (teamNotes.length) body.team_notes = teamNotes;
-  const teamInternalNotes = teamNoteLines(input.teamInternalNotes, MAX_TEAM_INTERNAL_NOTES);
-  if (teamInternalNotes.length) body.team_internal_notes = teamInternalNotes;
-  // The planning range as figures: Step 1 with a range only, never a callback
-  // and never Step 2 (the request already carried it).
-  if (input.estimate && input.requestKind !== "callback" && (input.submissionKind ?? "initial") === "initial") {
-    body.estimate = input.estimate;
-  }
   if (input.requestKind) body.request_kind = input.requestKind;
   if (input.preferredContact) {
     body.contact_preference = input.requestKind === "callback" ? "call" : P5_CONTACT_PREFERENCE[input.preferredContact];
