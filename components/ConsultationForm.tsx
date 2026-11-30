@@ -232,7 +232,7 @@ export function ConsultationForm({
     return () => window.removeEventListener(PREFILL_UPDATED_EVENT, applyPrefill);
   }, []);
 
-  // Local estimators retired (owner, 29 November 2026): no planning range rides
+  // Local estimators are retired: no planning range rides
   // along with a request. A range an older visit left in this tab is cleared.
   useEffect(() => {
     try {

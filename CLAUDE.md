@@ -26,14 +26,17 @@ primary pricing call to action on this site.
 * The request form ("Send your list and photos", `#consult`, button
   `components/modals/EstimateCTA.tsx`) is the second path, a written quote from
   a person. Keep a path to a person (form or phone) beside every estimator CTA.
-* Wording. Allowed: "instant estimate", "instant preliminary estimate",
-  "preliminary price range", "in minutes", "free", "any time, day or night",
-  "no appointment", "no waiting for a callback", "no obligation". Not allowed:
-  calling it a quote, bid, final price, firm price or guaranteed price; any
-  promise about how fast a person replies (`scripts/verify-response-language.mjs`
-  stays as it is); "no contact information required" (the estimator asks for
-  name, email and phone before the range); a specific number of minutes or
-  seconds; em dashes; "near me"; invented numbers or reviews.
+* The framed form is intake only. It shows no price on screen. The visitor
+  sends the jobs, the details and photos, with name, email and phone, and the
+  team follows up with a price. Wording. Allowed: "instant estimate" as the
+  name of that form, "intake only", "no on-screen price", "free", "any time,
+  day or night", "no appointment", "no obligation". Not allowed: saying a
+  price or a range appears on screen; calling it a quote, bid, final price,
+  firm price or guaranteed price; any promise about how fast a person replies
+  (`scripts/verify-response-language.mjs` stays as it is); "no contact
+  information required" (the form asks for name, email and phone); a specific
+  number of minutes or seconds; em dashes; "near me"; invented numbers or
+  reviews.
 * The request form, the project request at `/estimate` and `/estimate/scope`
   (the shared document estimator), the RE-10 page and the chat assistant stay
   mounted. None of them runs this site's own pricing engine any more: see
@@ -52,12 +55,14 @@ primary pricing call to action on this site.
 * Guard: `tests/instant-estimate.test.ts` (`npm run verify:instant-estimate`,
   in prebuild).
 
-## Local estimators retired (owner, 29 November 2026)
+## Local estimators retired
 
-Owner: "Absolutely nothing can use the old original estimators." The only
-prices this site can produce come from the instant estimator framed at
-`/instant-estimate` (it runs on p5homeco.com) and the shared document
-estimator in `lib/p5` (the released cost book).
+This site's own pricing engines are retired. Nothing a visitor, the team, the
+chat assistant or an admin screen can reach may run one. The framed form at
+`/instant-estimate` is intake only and shows no price on screen: the visitor
+sends details and photos, and the team follows up with a price. A price on a
+new document estimate comes from the shared document estimator in `lib/p5`
+(the released cost book).
 
 * The engines stay in the repository and nothing can reach them:
   `shared/estimateEngine.ts`, `shared/costCatalog.ts`, `shared/costs/`
@@ -165,11 +170,11 @@ is the one that stays. This site's own team email is the fallback.
   of at most 300 characters, "From the website" in the p5 email): the lead
   dashboard link, the saved request id and the county parcel record. Never a
   price, a cost or a margin.
-* No price travels with a request (local estimators retired, owner, 29
-  November 2026). `team_internal_notes` and `estimate` are no longer built or
+* No price travels with a request. Local estimators are retired.
+  `team_internal_notes` and `estimate` are no longer built or
   sent: both came from this site's own engine, and the bridge has no such
-  field now. A request reaches p5 as a lead with no figure; a price reaches
-  p5 only from the instant estimator or the shared document estimator.
+  field now. A request reaches p5 as a lead with no figure. A priced document
+  estimate reaches p5 from the shared document estimator.
 * The contract belongs to p5homeco.com (`docs/lead-intake-contract.md` there).
   Do not change the field names here alone.
 * Guard: `tests/p5-one-team-email.test.ts`, with `tests/p5-intake-bridge.test.ts`
@@ -551,5 +556,5 @@ book and the bid rules, published by an administrator on p5homeco.com
 * The thirteen files are shared: edit them in p5-home-co only. They were
   copied on their own (`pricingRelease` in `lib/p5/shared-manifest.json`), not
   by a full sync.
-* This site's own planning engines in `shared/` are retired and unreachable
-  (owner, 29 November 2026): see "Local estimators retired".
+* This site's own planning engines in `shared/` are retired and unreachable.
+  See "Local estimators retired".

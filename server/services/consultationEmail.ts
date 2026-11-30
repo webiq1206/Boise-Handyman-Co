@@ -11,10 +11,10 @@ import {
   scheduleIntentFor,
 } from "@/server/services/scheduleEmail";
 /*
- * Local estimators retired (owner, 29 November 2026). These emails once
+ * Local estimators are retired. These emails once
  * carried a planning range, its takeoff and an internal cost breakdown from
- * this site's own engine. A request now carries no price: the only prices
- * come from the instant estimator and the shared document estimator.
+ * this site's own engine. A request now carries no price. A priced document
+ * estimate comes from the shared document estimator.
  */
 
 /** The lead's submitted contact details + note. */
@@ -216,7 +216,7 @@ export function buildAdminEmailHtml(
 
 /**
  * Lead-facing email: a warm acknowledgement and how to book. It carries no
- * price; a preliminary range comes from the instant estimate on the site.
+ * price. The public form is intake only and shows no price on screen.
  */
 export function buildCustomerEmailHtml(lead: LeadContact): string {
   const firstName = firstNameOf(lead.name);

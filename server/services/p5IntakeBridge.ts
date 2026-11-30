@@ -146,8 +146,7 @@ export type ConsultationBridgeInput = {
 };
 
 /*
- * Local estimators retired (owner, 29 November 2026: "Absolutely nothing can
- * use the old original estimators"). This bridge once also carried
+ * Local estimators are retired. This bridge once also carried
  * `team_internal_notes` (this site's cost and margin behind a planning range)
  * and `estimate` (the range as figures, for a QuickBooks estimate). Both came
  * from this site's own engine, so neither field exists here any more: nothing

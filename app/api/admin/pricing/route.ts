@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 
 /**
- * Retired (owner, 29 November 2026: "Absolutely nothing can use the old
- * original estimators"). This route edited the unit costs of this site's own
+ * Retired. Local estimators are retired. This route edited the unit costs of this site's own
  * line-item engine and previewed its ranges. Nothing prices from that engine
  * any more: rates live in the P5 cost book, published at
  * p5homeco.com/admin/pricing, and estimates are built at p5homeco.com/scopes.

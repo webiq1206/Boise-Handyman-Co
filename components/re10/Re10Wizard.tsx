@@ -13,8 +13,8 @@ import styles from "./Re10Wizard.module.css";
  *
  * Screen 1 asks one question: tap the repairs, or send the file. Each path is
  * an engine that already exists, so nothing here computes a price:
- *   - "Tap the repairs" frames the P5 instant estimator (EstimatorFrame), the
- *     one estimator for the family. Its range is the estimator's own output.
+ *   - "Tap the repairs" frames the P5 form (EstimatorFrame). Intake only:
+ *     no on-screen price. The team follows up with a price.
  *   - "Upload" is the shared document intake (P5Estimator, re10), which
  *     reads the RE-10, routes the request and keeps the written-quote promise.
  * Lead delivery for both paths is unchanged: each engine sends its own lead.
@@ -58,7 +58,7 @@ export function Re10Wizard() {
   };
 
   return (
-    <section id="re10-wizard" ref={top} className={styles.wrap} aria-label="Price your RE-10 repairs" data-suppress-sticky-cta data-family-bar-yield>
+    <section id="re10-wizard" ref={top} className={styles.wrap} aria-label="Send your RE-10 repairs" data-suppress-sticky-cta data-family-bar-yield>
       <div className={styles.app} data-screen={screen}>
         <header className={styles.bar}>
           <span className={styles.brand}>RE-10 repairs</span>
@@ -67,14 +67,14 @@ export function Re10Wizard() {
 
         {screen === "start" && (
           <div className={styles.screen}>
-            <h2 ref={heading} tabIndex={-1} className={styles.title}>How do you want to price your RE-10?</h2>
+            <h2 ref={heading} tabIndex={-1} className={styles.title}>How do you want to send your RE-10?</h2>
             <p className={styles.lead}>Pick one. You can switch at any time.</p>
             <div className={styles.choices}>
               <button type="button" className={styles.choice} onClick={() => go("price")} data-testid="re10-choose-price">
                 <span className={styles.icon} aria-hidden="true"><ListChecks size={24} /></span>
                 <span className={styles.choiceText}>
                   <strong>Tap the repairs on my list</strong>
-                  <span>See a price range on screen in about a minute.</span>
+                  <span>Intake only: no on-screen price. The team follows up with a price.</span>
                 </span>
                 <ChevronRight className={styles.chev} size={20} aria-hidden="true" />
               </button>
@@ -95,11 +95,11 @@ export function Re10Wizard() {
           <div className={styles.screen}>
             <h2 ref={heading} tabIndex={-1} className={styles.title}>Tap the repairs on your RE-10</h2>
             <p className={styles.lead}>
-              Choose each item and how many. Your price range shows at the end.
+              Choose each item and how many, then send the list. Intake only: no on-screen price. The team follows up with a price.
             </p>
             <div className={styles.engine}>
               <EstimatorAnalytics />
-              <EstimatorFrame brand="handyman" project="handyman" title={`${SITE_CONFIG.name} RE-10 price range`} headerOffset={HEADER_OFFSET} />
+              <EstimatorFrame brand="handyman" project="handyman" title={`${SITE_CONFIG.name} RE-10 list`} headerOffset={HEADER_OFFSET} />
             </div>
             <p className={styles.note}>
               Item not on the list?{" "}

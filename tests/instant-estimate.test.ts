@@ -5,8 +5,9 @@
  * /instant-estimate and points its primary calls to action there. These tests
  * pin that: the page renders the frame with this site's brand id, the central
  * CTA opens it, the frame file carries no pricing code, a lead is counted only
- * when the estimator reports completion, and the page never calls the
- * preliminary range a quote or a final price.
+ * when the estimator reports completion, and the page is intake only: no
+ * on-screen price. The visitor sends details and photos, and the team follows
+ * up with a price.
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -51,7 +52,7 @@ test('/instant-estimate frames the central estimator with this site\'s brand id'
   assert.match(html, /data-estimator-frame="handyman"/);
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
   // The introduction, then the frame, then the explanation.
-  const order = ['<h1', 'data-estimator-frame', 'How it works', 'A preliminary range now', 'Prefer to talk to us?'].map((part) => html.indexOf(part));
+  const order = ['<h1', 'data-estimator-frame', 'How it works', 'Send the details', 'Prefer to talk to us?'].map((part) => html.indexOf(part));
   assert.ok(order.every((at) => at >= 0), `every part renders: ${order}`);
   assert.deepEqual(order, [...order].sort((a, b) => a - b), 'parts keep their order');
   // The path to a person: the phone and the existing request form.
@@ -61,17 +62,21 @@ test('/instant-estimate frames the central estimator with this site\'s brand id'
   assert.match(await renderPage({ project: '../Not Valid' }), /data-estimator-frame="handyman"/);
 });
 
-test('/instant-estimate describes a preliminary range, never a quote or a final price', async () => {
+test('/instant-estimate is intake only and never promises an on-screen price', async () => {
   const text = visibleText(await renderPage());
-  assert.match(text, /preliminary price range/);
-  assert.match(text, /firm written proposal follows a site visit, measurements and your selections/);
-  assert.doesNotMatch(text, /instant (?:quote|bid)|guaranteed|final price|no contact information|without (?:your )?contact/i);
+  assert.match(text, /Intake only: no on-screen price/);
+  assert.match(text, /The team follows up with a price/);
+  assert.doesNotMatch(text, /preliminary price range|see a price|appears on screen|on screen/i);
+  assert.doesNotMatch(text, /instant (?:quote|bid|price)|guaranteed|final price|firm price|no contact information|without (?:your )?contact/i);
   assert.doesNotMatch(text, /\b\d+ ?(?:seconds?|secs?|minutes?|mins?)\b/i, 'no number of minutes or seconds');
   // Built from its code point so this file passes the dash guard it is checking for.
   assert.equal((text + read(PAGE)).includes(String.fromCharCode(0x2014)), false, 'no long dash');
+  assert.equal((text + read(PAGE)).includes(String.fromCharCode(0x2013)), false, 'no en dash');
   assert.doesNotMatch(text + read(PAGE), /near me/i);
-  // It says plainly that the estimator asks for contact details before the range.
+  // Name, email and phone stay required.
   assert.match(text, /Add your name, email and phone/);
+  assert.match(read(PAGE), /Intake only: no on-screen price/);
+  assert.doesNotMatch(read(PAGE), /preliminary price range/);
 });
 
 test('the central call to action and the service pages open the estimator', async () => {

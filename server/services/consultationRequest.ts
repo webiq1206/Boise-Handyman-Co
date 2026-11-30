@@ -18,7 +18,7 @@ const propertyProfileSchema = z
   .optional()
   .nullable();
 
-// Local estimators retired (owner, 29 November 2026): a posted planning range
+// Local estimators are retired: a posted planning range
 // is accepted so an older cached page still submits, and is never read.
 export const optionalEstimateSchema = z.unknown().optional();
 

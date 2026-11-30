@@ -5,7 +5,7 @@ import {
 } from "@/server/services/consultationEmail";
 
 /*
- * Local estimators retired (owner, 29 November 2026). The CRM record once
+ * Local estimators are retired. The CRM record once
  * carried a planning range, its selections and a cost takeoff from this
  * site's own engine. A request now carries no price, so the record is the
  * contact, the homeowner's own words and the county parcel record.

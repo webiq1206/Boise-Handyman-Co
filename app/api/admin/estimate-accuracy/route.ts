@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 
 /**
- * Retired (owner, 29 November 2026: "Absolutely nothing can use the old
- * original estimators"). This report compared the planning range this site's
+ * Retired. Local estimators are retired. This report compared the planning range this site's
  * own engine gave a visitor with what the job contracted for. The site no
  * longer gives such a range, so there is nothing new to compare; estimates
  * and what became of them are in QuickBooks and at p5homeco.com/scopes.

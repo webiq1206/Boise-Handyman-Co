@@ -1,12 +1,11 @@
 /**
- * Local estimators retired (owner, 29 November 2026): "Absolutely nothing can
- * use the old original estimators."
+ * Local estimators are retired. Nothing a visitor, the team, the chat
+ * assistant or an admin screen can reach may run this site's own engines.
  *
- * The only prices this site can produce come from the instant estimator framed
- * at /instant-estimate (it runs on p5homeco.com) and the shared document
+ * The framed form at /instant-estimate is intake only and shows no price.
+ * A price on a new document estimate comes from the shared document
  * estimator in lib/p5 (the released cost book). This site's own engines stay in
- * the repository, and nothing a visitor, the team, the chat assistant or an
- * admin screen can reach may run one.
+ * the repository.
  *
  * The check walks every import from every file under app/ (each page, layout
  * and API route) and fails when the walk arrives at a local engine. An import

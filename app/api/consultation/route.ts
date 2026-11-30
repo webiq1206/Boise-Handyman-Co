@@ -47,8 +47,7 @@ function listFingerprint(message: string | undefined): string {
 }
 
 /*
- * Local estimators retired (owner, 29 November 2026: "Absolutely nothing can
- * use the old original estimators"). This route once recomputed a planning
+ * Local estimators are retired. This route once recomputed a planning
  * range with this site's own engine and carried it into the saved row, both
  * emails, the lead dashboard and the p5 intake. It no longer reads, computes,
  * stores or forwards any price: a posted `estimate` is ignored. The request,

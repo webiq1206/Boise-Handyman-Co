@@ -12,10 +12,11 @@ import { SITE_CONFIG } from "@/shared/siteConfig";
 /**
  * The homepage block where the planning range slider used to be (owner,
  * 21 November 2026: one source of prices). HandymanPlanningRange ran this
- * site's own engine and showed figures that differed from the P5 instant
- * estimator, so it was retired; the component stays in the repository,
- * unmounted. This block shows no figure: it opens the central estimator on
- * each project it prices for this brand, with the path to a person beside it.
+ * site's own engine and showed figures that differed from the P5 form,
+ * so it was retired; the component stays in the repository,
+ * unmounted. This block shows no figure: it opens the intake form on
+ * each project for this brand, with the path to a person beside it.
+ * Intake only: no on-screen price.
  *
  * `#planning-range` is kept as an anchor at the top of the block so old links
  * from outside the site still land here. Every link inside the site goes to
@@ -41,17 +42,17 @@ export function HomeInstantEstimateProjects() {
               Start with the job.
               <br />
               <em className="not-italic" style={{ color: "var(--ed-accent)" }}>
-                See a preliminary range.
+                Send your list.
               </em>
             </h2>
           </Reveal>
           <Reveal delay={60}>
-            <p className="ed-body">Pick your project and see a preliminary price range from our instant estimate.</p>
+            <p className="ed-body">Pick your project and send the details and photos. Intake only: no on-screen price. The team follows up with a price.</p>
           </Reveal>
         </div>
 
         <Reveal delay={80}>
-          <ul className="hm-estimate-projects" aria-label="Projects our instant estimate prices">
+          <ul className="hm-estimate-projects" aria-label="Projects you can send">
             {HOME_ESTIMATOR_PROJECTS.map((project) => (
               <li key={project.id}>
                 <Link

@@ -13,18 +13,19 @@ import type { Metadata } from "next";
 import styles from "./instant-estimate.module.css";
 
 /**
- * /instant-estimate: the P5 family's central estimator, framed into this site.
+ * /instant-estimate: the P5 family's central form, framed into this site.
  *
- * Owner decision, 13 November 2026: this is the site's primary pricing call to
- * action. The estimator itself (questions, pricing, property lookup, lead
- * delivery) lives on p5homeco.com; this page only frames it and explains it.
- * It gives an on-screen preliminary range. It is never a quote or a final
- * price, and nothing here promises how fast a person replies.
+ * Owner decision, 13 November 2026: this is the site's primary call to
+ * action. The form itself (questions, property lookup, lead delivery) lives
+ * on p5homeco.com; this page only frames it and explains it.
+ * Intake only: no on-screen price. The visitor sends details and photos,
+ * and the team follows up with a price. Nothing here promises how fast a
+ * person replies.
  */
 
-const TITLE = "Instant Handyman Estimate in Boise";
+const TITLE = "Send your handyman list";
 const DESCRIPTION =
-  "Pick the jobs on your list, answer a few questions and see a preliminary price range on screen. Free, any time, with no appointment needed.";
+  "Send your jobs, details and photos. Intake only: no on-screen price. The team follows up with a price. Free, any time, with no appointment needed.";
 
 export const metadata: Metadata = withBrandPageMetadata(
   {
@@ -51,16 +52,16 @@ const HEADER_OFFSET = 76;
 
 const STEPS = [
   {
-    title: "Pick your jobs and answer a few questions",
-    text: "Choose the repairs, installs or touch-ups on your to-do list and tell the estimator a little about each one.",
+    title: "Pick your jobs and add a few details",
+    text: "Choose the repairs, installs or touch-ups on your list and tell us a little about each one. Photos help.",
   },
   {
     title: "We add your home's public record",
     text: "Where the county publishes it, details about your home are filled in from the public record, so there is less to type.",
   },
   {
-    title: "See your preliminary range on screen",
-    text: "Add your name, email and phone, and your preliminary price range appears on screen with the full scope of work it covers.",
+    title: "Send your name, email and phone",
+    text: "Add your name, email and phone, and send the list and photos. Intake only: no on-screen price. The team follows up with a price.",
   },
 ];
 
@@ -92,11 +93,11 @@ export default function InstantEstimatePage() {
         <section className={styles.intro} aria-labelledby="instant-estimate-title">
           <div className={styles.shell}>
             <h1 id="instant-estimate-title" className={styles.title}>
-              Get an instant handyman estimate for your to-do list
+              Send your handyman list and photos
             </h1>
             <p className={styles.support}>
-              Answer a few questions and see a preliminary price range on screen. Free, any time, with no
-              appointment and no waiting for a callback.
+              Add the jobs, the details and your photos, with your name, email and phone. Intake only: no on-screen
+              price. The team follows up with a price. Free, any time, with no appointment needed.
             </p>
           </div>
         </section>
@@ -135,12 +136,11 @@ export default function InstantEstimatePage() {
           <div className="ed-shell">
             <div className={styles.pair}>
               <div>
-                <p className="ed-eyebrow">What the number means</p>
-                <h2 className="ed-h2-sm">A preliminary range now, a firm proposal after we see the work</h2>
+                <p className="ed-eyebrow">What happens next</p>
+                <h2 className="ed-h2-sm">Send the details</h2>
                 <p className="ed-body mt-6">
-                  The instant estimate is a preliminary price range for budgeting, based on what you tell the
-                  estimator. A firm written proposal follows a site visit, measurements and your selections.
-                  Nothing is scheduled until you approve it.
+                  Intake only: no on-screen price. You send the jobs, the details and the photos. The team follows
+                  up with a price. Nothing is scheduled until you approve it.
                 </p>
               </div>
               <div className={styles.talk}>

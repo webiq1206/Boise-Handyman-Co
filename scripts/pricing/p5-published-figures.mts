@@ -22,8 +22,8 @@
  *   - one task at a time, quantity 1, unless a list says otherwise
  *   - the November 24 P5 cost book and current brand labor rate
  *   - a Boise address and no property record (handyman pricing reads neither)
- *   - the customer range is customerEstimate().range, exactly what a visitor
- *     is shown on screen
+ *   - the customer range is customerEstimate().range, the figure this script
+ *     records. The live form is intake only and shows no price on screen.
  */
 
 import { execSync } from "node:child_process";

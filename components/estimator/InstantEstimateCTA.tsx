@@ -20,12 +20,12 @@ interface InstantEstimateCTAProps extends Omit<AnchorHTMLAttributes<HTMLAnchorEl
 }
 
 /**
- * "Get an instant estimate" in page content: the site's primary pricing call
+ * "Get an instant estimate" in page content: the site's primary call
  * to action (owner decision, 13 November 2026). It only links to
- * /instant-estimate, where the family's central estimator is framed; there is
- * no estimator logic or pricing in this repository. Drawn as the family
- * primary button and tracked with the same cta_click event as the request
- * form's button.
+ * /instant-estimate, where the family's form is framed. That form is intake
+ * only and shows no price. There is no estimator logic or pricing in this
+ * repository. Drawn as the family primary button and tracked with the same
+ * cta_click event as the request form's button.
  */
 export function InstantEstimateCTA({ project = null, trackingLocation, size, tone = "light", className, children, ...props }: InstantEstimateCTAProps) {
   const pathname = usePathname();

@@ -25,7 +25,7 @@ const COPY:Record<string,Record<string,Copy>>={
   // The homepage's only title and description source; app/page.tsx sets neither.
   '/':{title:'Boise Handyman Services | Upfront Quotes',description:'Boise handyman for small repairs, installs and home maintenance across the Treasure Valley. One written quote before work starts. Send your list today.'},
   // SEO audit HM-T10: the hub leads with "handyman services Boise".
-  '/services':{title:'Handyman Services in Boise, ID',description:'Handyman services in Boise: drywall, painting, minor plumbing and electrical, carpentry, mounting and upkeep. See what we fix and get an instant estimate.'},
+  '/services':{title:'Handyman Services in Boise, ID',description:'Handyman services in Boise: drywall, painting, minor plumbing and electrical, carpentry, mounting and upkeep. Send your details and photos.'},
   '/about':{title:'About Our Boise Handyman Team',description:'Learn how Boise Handyman Co handles Treasure Valley home repairs and installations, with clear project scopes, scheduling and attention to small jobs.'},
   '/contact':{title:'Contact a Boise Handyman',description:'Contact Boise Handyman Co about your repair list, installation or maintenance project. Call our team or send your scope for a Treasure Valley estimate.'}},
  cabinet:{

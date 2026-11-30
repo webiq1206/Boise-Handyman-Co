@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 
-// The RE-10 app: one question first, then either the framed P5 instant estimator
-// (tap repairs, on-screen range from the estimator itself) or the shared document
+// The RE-10 app: one question first, then either the framed P5 form
+// (tap repairs; intake only, no on-screen price) or the shared document
 // intake. No extraction is called and no lead is submitted.
 for(const width of [320,390,1440])test(`RE-10 app paths at ${width}px`,async({page})=>{
  await page.setViewportSize({width,height:900});
@@ -9,7 +9,7 @@ for(const width of [320,390,1440])test(`RE-10 app paths at ${width}px`,async({pa
  await page.route('https://p5homeco.com/**',route=>route.fulfill({status:200,contentType:'text/html',body:'<html><body>estimator</body></html>'}));
  await page.goto('/re-10-repairs-boise');
  const app=page.locator('#re10-wizard');
- await expect(app.getByRole('heading',{name:'How do you want to price your RE-10?'})).toBeVisible();
+ await expect(app.getByRole('heading',{name:'How do you want to send your RE-10?'})).toBeVisible();
  await expect(app.getByText('Start here')).toBeVisible();
  await expect(app.getByTestId('re10-app-call')).toHaveAttribute('href',/^tel:/);
  await expect(app.getByTestId('re10-app-text')).toHaveAttribute('href',/^sms:/);
@@ -27,7 +27,7 @@ for(const width of [320,390,1440])test(`RE-10 app paths at ${width}px`,async({pa
  await expect(app.getByRole('button',{name:'Attach files',exact:true})).toBeVisible();
 
  await app.getByRole('button',{name:'Back to the first step'}).click();
- await expect(app.getByRole('heading',{name:'How do you want to price your RE-10?'})).toBeVisible();
+ await expect(app.getByRole('heading',{name:'How do you want to send your RE-10?'})).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 

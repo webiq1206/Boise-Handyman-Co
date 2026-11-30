@@ -52,7 +52,7 @@ test("nothing else is in the form: no steps, tabs, footnote, trust bullets, text
   assert.equal(existsSync(new URL("../components/forms/QuoteSteps.tsx", import.meta.url)), false);
   assert.doesNotMatch(css, /hm-form-steps|hm-form-tab|hm-form-footnote|hm-form-talk|hm-form-trust|hm-form-hint|hm-form-next/);
   // The two quiet lines under the button, and nothing else: no attached planning
-  // range (local estimators retired, owner, 29 November 2026).
+  // range (local estimators are retired).
   const afterButton = step1.slice(at(step1, 'data-testid="button-consult-submit"'));
   assert.equal(afterButton.match(/<p className="hm-form-quiet"/g)?.length, 2);
   assert.doesNotMatch(step1, /text-estimate-summary|text-estimate-range|button-drop-estimate|formatPlanningCurrency/, "no planning range in the form");

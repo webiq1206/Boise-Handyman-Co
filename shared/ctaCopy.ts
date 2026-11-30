@@ -1,10 +1,11 @@
 /**
  * Sitewide conversion copy.
  *
- * Owner decision, 13 November 2026: the family's central estimator, framed at
- * /instant-estimate, is the primary pricing call to action on this site. It
- * shows a preliminary price range on screen, so "instant estimate" wording is
- * accurate; it is never a quote, a bid or a final price.
+ * Owner decision, 13 November 2026: the family's central form, framed at
+ * /instant-estimate, is the primary call to action on this site. Intake only:
+ * no on-screen price. The visitor sends details and photos, and the team
+ * follows up with a price. "Instant estimate" is the name of that form. It is
+ * never a quote, a bid or a final price.
  *
  * The request form ("Send your list and photos", #consult) stays as the second
  * path: a written quote from a person.

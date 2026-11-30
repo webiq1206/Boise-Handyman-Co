@@ -23,8 +23,8 @@ import { SITE_TAGLINE } from '../shared/siteContent.ts';
 // Phase 2 family chrome: the shared components read every Handyman fact from
 // lib/familyBrand.ts. These pin that the config says what the site says.
 test('the brand config carries this site’s facts, one CTA and one destination', () => {
-  // Owner decision, 13 November 2026: the central estimator at /instant-estimate gives an
-  // on-screen preliminary range, so instant-estimate wording is accurate and allowed; it must
+  // The header label is "Instant estimate", the name of the intake form at
+  // /instant-estimate. The form shows no price on screen. The label must
   // never be called a quote or a final price. It is the header, menu and sticky bar CTA.
   assert.equal(FAMILY_BRAND.cta.label, 'Instant estimate');
   assert.equal(FAMILY_BRAND.cta.label, CTA_ESTIMATE_SHORT);

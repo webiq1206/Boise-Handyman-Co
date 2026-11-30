@@ -2,10 +2,10 @@ import {estimatorContinuation} from "@/lib/p5/legacyContinuation";
 /**
  * Tool layer for the site's chat assistant.
  *
- * Local estimators retired (owner, 29 November 2026: "Absolutely nothing can
- * use the old original estimators"). The assistant has no pricing tool and
- * this file imports no pricing engine. A preliminary price range comes from
- * the instant estimate at /instant-estimate; a request to a person continues
+ * Local estimators are retired. The assistant has no pricing tool and
+ * this file imports no pricing engine. The form at /instant-estimate is
+ * intake only and shows no price: the visitor sends details and photos, and
+ * the team follows up with a price. A request to a person continues
  * in /estimate, which carries the chat's notes. The assistant can look up
  * business facts and hand the conversation on. Nothing else.
  *
@@ -20,7 +20,7 @@ import { SERVICES, SERVICE_AREA_CITIES, SERVICE_AREA_COUNTIES } from "@/shared/c
 import { HOW_WE_BUILD_STEPS } from "@/shared/siteContent";
 import { SITE_CONFIG } from "@/shared/siteConfig";
 
-/** Where a visitor gets a preliminary price range. The assistant never states one. */
+/** Where a visitor sends details and photos. The assistant never states a price. */
 export const INSTANT_ESTIMATE_PATH = "/instant-estimate";
 
 const businessInfoSchema = z.object({
@@ -40,7 +40,7 @@ export const ASSISTANT_TOOLS: Anthropic.Messages.Tool[] = [
   {
     name: "continue_project",
     description:
-      "Hand the conversation on. Returns where the visitor goes next: the instant estimate for a preliminary price range, or the project request for a person. Returns no price and sends no lead.",
+      "Hand the conversation on. Returns where the visitor goes next: /instant-estimate to send details and photos (intake only, no price on screen; the team follows up with a price), or the project request for a person. Returns no price and sends no lead.",
     input_schema: { type: "object", properties: {} },
   },
   {

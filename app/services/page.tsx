@@ -146,7 +146,7 @@ export default function ServicesIndexPage() {
             </h2>
             <div>
               <p className="ed-body">
-                See a preliminary price range online, send your repair list, or call to discuss the scope and next steps before scheduling.
+                Send your details and photos, or call to discuss the scope and next steps before scheduling. Intake only: no on-screen price. The team follows up with a price.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4 [&>*]:w-full sm:[&>*]:w-auto">
                 {/* Owner decision, 13 November 2026: the estimator is the primary; the request form stays beside it. */}

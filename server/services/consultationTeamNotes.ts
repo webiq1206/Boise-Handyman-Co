@@ -1,17 +1,16 @@
 /**
- * Team notes for the p5 intake (owner decisions, 17 and 29 November 2026).
+ * Team notes for the p5 intake (owner decision, 17 November 2026).
  *
  * When p5 confirms its own team email, this site's team email is not sent to
  * the shared inbox, so what only this site knows travels in the p5 email, as
  * `team_notes` ("From the website"): where this site keeps the request and
  * the county parcel record.
  *
- * Local estimators retired (owner, 29 November 2026: "Absolutely nothing can
- * use the old original estimators"). This file once also built a planning
+ * Local estimators are retired. This file once also built a planning
  * range, its split by trade, an internal cost breakdown and an `estimate` for
  * QuickBooks from this site's own engine. None of that is built or sent any
- * more: a request carries no price. A price reaches p5 only from the instant
- * estimator (it runs there) or the shared document estimator.
+ * more: a request carries no price. A priced document estimate reaches p5
+ * from the shared document estimator.
  *
  * Every line is `Label: value` on one line. Nothing the bridge already sends
  * is repeated (name, phone, email, address, project type, message, timing,

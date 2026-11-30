@@ -180,12 +180,12 @@ test("the estimate wording is the owner's, word for word, and lives in one modul
   for (const file of ["server/services/re10Email.ts"]) {
     assert.match(readFileSync(file, "utf8"), /estimatePostscript\(\)\.html/, file);
   }
-  // Local estimators retired (owner, 29 November 2026): a request confirmation
+  // Local estimators are retired: a request confirmation
   // carries no estimate, so it has no estimate postscript either.
   assert.doesNotMatch(readFileSync("server/services/consultationEmail.ts", "utf8"), /estimatePostscript|estimateScheduleLetter/);
 });
 
-test("a request confirmation carries no planning range, whatever an older caller passes (local estimators retired, 29 November 2026)", () => {
+test("a request confirmation carries no planning range, whatever an older caller passes (local estimators are retired)", () => {
   const stale = { project: "kitchen", finish: "mid-range", sqft: 180, priceLow: 12000, priceHigh: 18000 };
   const html = (buildCustomerEmailHtml as (...args: unknown[]) => string)(lead, stale);
   assert.equal((buildCustomerSubject as (...args: unknown[]) => string)(lead, stale), "We received your request | Boise Handyman Co");

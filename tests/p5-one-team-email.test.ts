@@ -122,7 +122,7 @@ test("team_notes are well formed: single `Label: value` lines, at most 40 of at 
   assert.ok(sent.includes("Parcel: R1234567890"));
   assert.ok(sent.includes("Lot: 0.19 acres (8,276 sq ft)"));
   assert.ok(sent.includes("Permits: City of Boise"));
-  // Local estimators retired (owner, 29 November 2026): no price of any kind.
+  // Local estimators are retired: no price of any kind.
   assert.doesNotMatch(sent.join("\n"), /planning range|trade price|stated budget|selections:/i);
   assert.doesNotMatch(sent.filter((line) => !/^Lot: /.test(line)).join("\n"), /\$\s?\d/, "no dollar figure");
   assert.ok(JSON.stringify(body).length < 32 * 1024, "inside the p5 intake body limit");
@@ -164,7 +164,7 @@ test("teamNoteLines drops what p5 could not print as a labelled line and caps th
 
 /* ───────────── internal pricing: team_internal_notes */
 
-/* ───────────── local estimators retired (owner, 29 November 2026) */
+/* ───────────── local estimators are retired */
 
 test("a request carries no price to p5: no estimate, no internal notes, whatever the caller hands the bridge", () => {
   // The builders that made them from this site's own engine are gone.

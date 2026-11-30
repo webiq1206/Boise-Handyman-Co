@@ -116,11 +116,11 @@ function buildShort(): string {
     `- [About ${SITE_CONFIG.name}](${url('/about')}): locally owned handyman service for the Treasure Valley.`,
   );
   lines.push(`- [Contact](${url('/contact')})`);
-  // Owner decision, 13 November 2026: the central estimator framed at
-  // /instant-estimate gives an on-screen preliminary range. It is described as
-  // that, never as a quote or a final price.
+  // Owner decision, 13 November 2026: the form framed at /instant-estimate
+  // is intake only and shows no price. The visitor sends details and photos,
+  // and the team follows up with a price. Never call it a quote or a final price.
   lines.push(
-    `- [Instant estimate](${url('/instant-estimate')}): free online estimator that shows a preliminary price range on screen. It is for budgeting; a written quote follows once the team has reviewed the work.`,
+    `- [Instant estimate](${url('/instant-estimate')}): send your jobs, details and photos. Intake only: no on-screen price. The team follows up with a price.`,
   );
   lines.push(`- [Request a handyman estimate](${url('/estimate')})`);
   lines.push(`- [Homeowner resources and checklists](${url('/resources')})`, '');
@@ -161,7 +161,7 @@ function buildFull(): string {
   lines.push('- Service model: Scope review, written quotes and an agreed visit plan');
   lines.push(`- Contact: ${url('/contact')}`);
   lines.push(
-    `- Instant estimate: ${url('/instant-estimate')} (free online estimator; shows a preliminary price range on screen for budgeting, not a quote or a final price)`,
+    `- Instant estimate: ${url('/instant-estimate')} (send your jobs, details and photos. Intake only: no on-screen price. The team follows up with a price. Not a quote or a final price)`,
   );
   lines.push(`- Project inquiry: ${url('/estimate')}`, '');
 
