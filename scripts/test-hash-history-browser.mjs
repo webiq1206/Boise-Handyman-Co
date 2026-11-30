@@ -21,7 +21,14 @@ try {
     try {
      await page.goto(base+'/',{waitUntil:'networkidle'});
      const homeHeading=await page.locator('h1').innerText();
-     const entryLink=page.locator(selector).first();
+     // Shared footer groups fold on phones. Exercise the actual user action
+     // to reveal the link before clicking it or testing keyboard activation.
+     if(entry.startsWith('footer-')){
+      const fold=page.locator('footer details').filter({has:page.locator('a[href="/#consult"]')});
+      assert.equal(await fold.count(),1);
+      if(await fold.getAttribute('open')===null)await fold.locator('summary').click();
+     }
+     const entryLink=page.locator(selector+':visible').first();
      if(entry==='footer-contact'){await entryLink.focus();await page.keyboard.press('Enter');}else await entryLink.click();
      const isContact=target==='contact-page';
      await page.waitForURL(u=>isContact?u.pathname==='/contact':u.pathname==='/'&&u.hash==='#'+target);
@@ -33,13 +40,13 @@ try {
      if(width<1024)await page.getByRole('button',{name:'Open navigation menu',exact:true}).click();
      const services=page.locator((width<1024?'[data-testid="mobile-nav-drawer"]':'header')+' a[href="/services"]:visible').first();
      await services.click();await page.waitForURL(u=>u.pathname==='/services');
-     await page.waitForFunction(()=>document.querySelector('h1')?.textContent?.includes('Everything we fix'));
+     await page.getByRole('region',{name:'All services',exact:true}).waitFor({state:'visible'});
      assert.equal(await page.locator('#calculator').count(),0);
      await page.goBack();await page.waitForURL(u=>isContact?u.pathname==='/contact':u.pathname==='/'&&u.hash==='#'+target);
      await page.waitForFunction(h=>document.querySelector('h1')?.innerText===h,expectedHeading);
      assert.equal(await page.locator('#'+actualTarget).count(),1,'Back must restore actual entry-page content, not only URL/scroll');
      await page.goForward();await page.waitForURL(u=>u.pathname==='/services');
-     await page.waitForFunction(()=>document.querySelector('h1')?.textContent?.includes('Everything we fix'));
+     await page.getByRole('region',{name:'All services',exact:true}).waitFor({state:'visible'});
      assert.equal(await page.locator('#calculator').count(),0,'Forward must restore Services content');
      await page.goBack();await page.waitForFunction(h=>document.querySelector('h1')?.innerText===h,expectedHeading);
      assert.equal(await page.locator('#'+actualTarget).count(),1);
