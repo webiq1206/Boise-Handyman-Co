@@ -44,21 +44,21 @@ export function ApprovedFounder(){
  </section>;}
 
 /**
- * The intake form, sold once near the top of the page (owner decision,
+ * The instant estimate, sold once near the top of the page (owner decision,
  * 13 November 2026): a headline, one sentence, three short benefits and the
- * button. It reuses the call-to-action strip; the form itself is framed on
- * /instant-estimate. Intake only: no on-screen price.
+ * button. It reuses the call-to-action strip; the estimator itself is framed on
+ * /instant-estimate. A preliminary range on screen, never a quote or a final price.
  */
 export function ApprovedInstantEstimate(){
  return <section className="fr-cta-strip fr-estimate-strip" aria-labelledby="home-instant-estimate">
   <div className="f-container">
    <div>
-    <h2 id="home-instant-estimate">Send your list and photos.</h2>
-    <p>Add the jobs and the details. Intake only: no on-screen price. The team follows up with a price.</p>
+    <h2 id="home-instant-estimate">An instant estimate for your to-do list.</h2>
+    <p>Pick your jobs, answer a few questions, and see a preliminary price range on screen.</p>
     <ul className="fr-estimate-benefits">
      <li>Free and open day or night</li>
      <li>No appointment needed</li>
-     <li>Add your name, email and phone</li>
+     <li>A written quote before any work starts</li>
     </ul>
    </div>
    <div className="fr-cta-strip-actions"><Link className="f-button f-dark" href={ESTIMATE_HREF} data-testid="link-home-instant-estimate">{CTA_ESTIMATE}</Link><a className="f-link" href={QUOTE_FORM_HREF}>{CTA_QUOTE} <Arrow/></a></div>

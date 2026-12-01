@@ -18,7 +18,8 @@ export default function AdminPricingPage() {
         </CardHeader>
         <CardContent className="space-y-4 text-sm leading-6">
           <p>
-            This site no longer prices anything with its own estimator. The public form is intake only and shows no price. Document estimates are built from the P5 cost book.
+            This site no longer prices anything with its own estimator. Every price comes from the P5 cost book:
+            the instant estimate customers use, and the estimates the team builds.
           </p>
           <p>
             <a className="underline font-medium" href="https://p5homeco.com/scopes" rel="noreferrer">

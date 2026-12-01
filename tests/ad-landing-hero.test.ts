@@ -5,9 +5,9 @@
  *   hero from 19 and 27 October 2026: Call comes before any request action.
  * - Every other service, city and area page leads with the site primary,
  *   "Get an instant estimate", and carries the phone as a text link after it.
- *   The form at /instant-estimate is intake only and shows no price on screen.
- *   The button name must never be called a quote or a final price. Until
- *   13 November 2026 the primary was "Send your list and photos".
+ *   The estimator at /instant-estimate shows a preliminary price range on
+ *   screen, so that wording is accurate. It must never be called a quote or
+ *   a final price. Until 13 November 2026 the primary was "Send your list and photos".
  *
  * The real page components are server-rendered here (CSS stubbed), so the
  * test reads the markup a visitor gets, not the source text.

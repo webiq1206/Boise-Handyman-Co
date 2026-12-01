@@ -216,7 +216,7 @@ export function buildAdminEmailHtml(
 
 /**
  * Lead-facing email: a warm acknowledgement and how to book. It carries no
- * price. The public form is intake only and shows no price on screen.
+ * price; a preliminary range comes from the instant estimate on the site.
  */
 export function buildCustomerEmailHtml(lead: LeadContact): string {
   const firstName = firstNameOf(lead.name);

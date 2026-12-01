@@ -31,7 +31,7 @@ const sharedUnsupported = /planning from|\$145|\$149|\$199|\$60 to \$120|(?:with
 for (const city of CITIES) test(`complete ${city.slug} area data excludes unqualified sales promises`, () => {
  assert.doesNotMatch(JSON.stringify([getAreaCityCopy(city.slug), getAreaIntro(city)]), sharedUnsupported);
 });
-// The form at /instant-estimate is intake only and shows no price on screen.
+// The estimator at /instant-estimate shows a preliminary price range on screen.
 // It must never be called a quote or a final price. The reply-time patterns stay.
 for (const file of ['public/llms.txt','public/llms-full.txt']) test(`${file} excludes placeholder prices and reply-time wording, and never calls the instant estimate a quote`, () => {
  const text=readFileSync(file,'utf8');assert.doesNotMatch(text,sharedUnsupported);assert.doesNotMatch(text,/within the week|two business days/i);

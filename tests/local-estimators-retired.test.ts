@@ -2,10 +2,10 @@
  * Local estimators are retired. Nothing a visitor, the team, the chat
  * assistant or an admin screen can reach may run this site's own engines.
  *
- * The framed form at /instant-estimate is intake only and shows no price.
- * A price on a new document estimate comes from the shared document
- * estimator in lib/p5 (the released cost book). This site's own engines stay in
- * the repository.
+ * The framed estimator at /instant-estimate runs on p5homeco.com and shows a
+ * preliminary price range on screen. A price on a new document estimate
+ * comes from the shared document estimator in lib/p5 (the released cost book).
+ * This site's own engines stay in the repository.
  *
  * The check walks every import from every file under app/ (each page, layout
  * and API route) and fails when the walk arrives at a local engine. An import

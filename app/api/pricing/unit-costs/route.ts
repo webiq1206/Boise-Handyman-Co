@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 /**
  * Retired. Local estimators are retired. This route served unit costs to the
  * on-screen planning range, which ran this site's own engine. That range is
- * gone. The framed form at /instant-estimate is intake only and shows no price.
+ * gone. A preliminary price range comes from the instant estimate.
  */
 export const dynamic = "force-dynamic";
 

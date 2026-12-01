@@ -713,7 +713,7 @@ export function LandingPageTemplate({
             </Reveal>
             <Reveal delay={60}>
               {estimateAvailable ? <>
-                <p className="ed-lede">Send your details and photos. Intake only: no on-screen price. The team follows up with a price.</p>
+                <p className="ed-lede">See a preliminary price range online, or send your task list and photos.</p>
                 <p className="ed-body mt-3">Get an upfront quote and arrange a handyman visit, with no obligation.</p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4 [&>*]:w-full sm:[&>*]:w-auto">
                   <InstantEstimateCTA project={estimateProject} trackingLocation="landing_closing" tone="dark" />

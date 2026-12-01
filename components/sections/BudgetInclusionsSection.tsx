@@ -45,9 +45,9 @@ export function BudgetInclusionsSection() {
           </Reveal>
           <Reveal delay={60}>
             <p className="ed-body">
-              Send your list and photos. Intake only: no on-screen price. The team
-              follows up with a price, and the same standard inclusions apply on
-              every visit, so you always know where things stand.
+              A preliminary range upfront, a written quote before any work starts, and
+              the same standard inclusions on every visit, so you always know
+              where things stand.
             </p>
           </Reveal>
         </div>

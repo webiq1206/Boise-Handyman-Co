@@ -2,9 +2,9 @@
  * The homepage price slider is retired (owner, 21 November 2026: one source
  * of prices). HandymanPlanningRange ran this site's own engine and showed
  * figures that differed from the P5 instant estimator, so the homepage now
- * shows a short intake block in its place: no figure, one link per
- * project the form lists for this brand, and the path to a person
- * beside it. Intake only: no on-screen price. HandymanPlanningRange.tsx stays in the repository, unmounted.
+ * shows a short instant estimate block in its place: no figure, one link per
+ * project the estimator prices for this brand, and the path to a person
+ * beside it. HandymanPlanningRange.tsx stays in the repository, unmounted.
  *
  * These tests render the real homepage and check the block, and check that no
  * page on the site still links to the slider's anchor.

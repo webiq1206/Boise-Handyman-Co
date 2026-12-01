@@ -23,9 +23,9 @@ import { SITE_TAGLINE } from '../shared/siteContent.ts';
 // Phase 2 family chrome: the shared components read every Handyman fact from
 // lib/familyBrand.ts. These pin that the config says what the site says.
 test('the brand config carries this site’s facts, one CTA and one destination', () => {
-  // The header label is "Instant estimate", the name of the intake form at
-  // /instant-estimate. The form shows no price on screen. The label must
-  // never be called a quote or a final price. It is the header, menu and sticky bar CTA.
+  // The central estimator at /instant-estimate shows a preliminary price range
+  // on screen, so "Instant estimate" is accurate. The label must never be
+  // called a quote or a final price. It is the header, menu and sticky bar CTA.
   assert.equal(FAMILY_BRAND.cta.label, 'Instant estimate');
   assert.equal(FAMILY_BRAND.cta.label, CTA_ESTIMATE_SHORT);
   assert.equal(FAMILY_BRAND.cta.href, '/instant-estimate');

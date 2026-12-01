@@ -8,7 +8,7 @@ import {assistantReplyWithoutPrice} from "@/lib/p5/legacyContinuation";
  * Architecture rules this route enforces:
  *  - No pricing. The model has no pricing tool and the reply is stripped of
  *    any money figure. Local estimators are retired.
- *    /instant-estimate is intake only and shows no price. See
+ *    A preliminary price range comes from /instant-estimate. See
  *    server/services/assistant/tools.ts.
  *  - Session-only. Nothing is persisted here; the transcript lives in the
  *    visitor's sessionStorage and arrives with every request.
@@ -37,7 +37,7 @@ const MAX_USER_TURNS = 25;
 const HISTORY_WINDOW = 20;
 const MAX_MESSAGE_CHARS = 2_000;
 
-const FALLBACK_REPLY = `I'm having trouble connecting right now. Send your details and photos at /instant-estimate. Intake only: no on-screen price. The team follows up with a price. You can also send your project at /estimate, or call us at ${SITE_CONFIG.phone}.`;
+const FALLBACK_REPLY = `I'm having trouble connecting right now. You can see a preliminary price range at /instant-estimate, send your project at /estimate, or call us at ${SITE_CONFIG.phone}.`;
 
 const HANDOFF_REPLY = `We've covered a lot of ground - at this point the most useful next step is a real conversation with the team. Call ${SITE_CONFIG.phone} or book a free consultation at /consultation and they'll pick up right where we left off.`;
 
@@ -86,7 +86,7 @@ const SYSTEM_PROMPT = `You are the virtual project assistant for Boise Handyman 
 Help the visitor describe the work and answer business questions in short, plain sentences. Be clear that you are a virtual assistant when asked. Never invent credentials, availability, dimensions, quantities, or technical advice.
 
 PRICING AND CONTINUATION
-You have no pricing tool and you never state a price, a rate, a starting figure or a number from an earlier assistant message. You may acknowledge a budget the customer stated, clearly as their budget. To send details and photos, point the customer to /instant-estimate. That page is intake only and shows no price on screen. The team follows up with a price. To reach a person, tell the customer to choose Continue project in this chat, which carries their notes into the project request at /estimate. Do not ask a sequence of size or finish questions first. Do not claim that an estimate, lead or email has been saved or sent by this chat. Contact details and consent are confirmed there, not here.
+You have no pricing tool and you never state a price, a rate, a starting figure or a number from an earlier assistant message. You may acknowledge a budget the customer stated, clearly as their budget. For a preliminary price range on screen, point the customer to the instant estimate at /instant-estimate. Name, email and phone are required there. An unusual or custom combination is reviewed by the team, and a written quote is confirmed before any work starts. To reach a person, tell the customer to choose Continue project in this chat, which carries their notes into the project request at /estimate. Do not ask a sequence of size or finish questions first. Do not claim that an estimate, lead or email has been saved or sent by this chat. Contact details and consent are confirmed there, not here.
 
 BUSINESS FACTS
 ${SERVICES_SUMMARY}

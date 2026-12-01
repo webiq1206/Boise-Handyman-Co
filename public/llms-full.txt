@@ -17,7 +17,7 @@ Boise Handyman Co is a locally owned handyman service for the Treasure Valley. W
 - Business type: Handyman service (home repairs, installs, and maintenance)
 - Service model: Scope review, written quotes and an agreed visit plan
 - Contact: https://boisehandyman.co/contact
-- Instant estimate: https://boisehandyman.co/instant-estimate (send your jobs, details and photos. Intake only: no on-screen price. The team follows up with a price. Not a quote or a final price)
+- Instant estimate: https://boisehandyman.co/instant-estimate (pick the jobs on your list, add your contact details, and see a preliminary price range on screen; not a quote or a final price)
 - Project inquiry: https://boisehandyman.co/estimate
 
 ## Service area

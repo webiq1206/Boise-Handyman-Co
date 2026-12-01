@@ -16,7 +16,7 @@ for (const file of ['llms.txt', 'llms-full.txt']) {
       assert.ok(line.includes(service.shortDescription), `${service.slug}: source description`);
     }
     assert.match(text, /\/estimate/);
-    // The form at /instant-estimate is intake only and shows no price on screen.
+    // The estimator at /instant-estimate shows a preliminary price range on screen.
     // It must never be called a quote or a final price.
     const estimatorLine = text.split('\n').find(row => row.includes('/instant-estimate'));
     assert.ok(estimatorLine, 'the instant estimate page is listed');

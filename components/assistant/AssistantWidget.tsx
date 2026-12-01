@@ -164,7 +164,7 @@ export function AssistantWidget() {
       const data = (await res.json().catch(() => null)) as { reply?: string } | null;
       const reply =
         data?.reply ??
-        "I'm having trouble connecting right now. Send your details and photos at /instant-estimate. Intake only: no on-screen price. The team follows up with a price. Or call (208) 477-1169.";
+        "I'm having trouble connecting right now. Try our instant estimate at /instant-estimate, or call (208) 477-1169.";
       setMessages((cur) => [...cur, { role: "assistant", content: reply }]);
     } catch {
       setMessages((cur) => [
@@ -172,7 +172,7 @@ export function AssistantWidget() {
         {
           role: "assistant",
           content:
-            "I'm having trouble connecting right now. Send your details and photos at /instant-estimate. Intake only: no on-screen price. The team follows up with a price. Or call (208) 477-1169.",
+            "I'm having trouble connecting right now. Try our instant estimate at /instant-estimate, or call (208) 477-1169.",
         },
       ]);
     } finally {

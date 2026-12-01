@@ -26,17 +26,18 @@ primary pricing call to action on this site.
 * The request form ("Send your list and photos", `#consult`, button
   `components/modals/EstimateCTA.tsx`) is the second path, a written quote from
   a person. Keep a path to a person (form or phone) beside every estimator CTA.
-* The framed form is intake only. It shows no price on screen. The visitor
-  sends the jobs, the details and photos, with name, email and phone, and the
-  team follows up with a price. Wording. Allowed: "instant estimate" as the
-  name of that form, "intake only", "no on-screen price", "free", "any time,
-  day or night", "no appointment", "no obligation". Not allowed: saying a
-  price or a range appears on screen; calling it a quote, bid, final price,
-  firm price or guaranteed price; any promise about how fast a person replies
-  (`scripts/verify-response-language.mjs` stays as it is); "no contact
-  information required" (the form asks for name, email and phone); a specific
-  number of minutes or seconds; em dashes; "near me"; invented numbers or
-  reviews.
+* The framed estimator shows a preliminary price range on screen after the
+  visitor picks the jobs and enters name, email and phone. Photos or files
+  can be attached on that estimate. A written quote is confirmed before any
+  work starts. An unusual or custom combination is reviewed by the team.
+  Wording. Allowed: "instant estimate", "instant preliminary estimate",
+  "preliminary price range", "on screen", "free", "any time, day or night",
+  "no appointment", "no obligation". Not allowed: calling the on-screen range
+  a quote, bid, final price, firm price or guaranteed price; any promise about
+  how fast a person replies (`scripts/verify-response-language.mjs` stays as
+  it is); "no contact information required" (the estimator asks for name,
+  email and phone before the range); a specific number of minutes or seconds;
+  em dashes; "near me"; invented numbers or reviews.
 * The request form, the project request at `/estimate` and `/estimate/scope`
   (the shared document estimator), the RE-10 page and the chat assistant stay
   mounted. None of them runs this site's own pricing engine any more: see
@@ -58,11 +59,10 @@ primary pricing call to action on this site.
 ## Local estimators retired
 
 This site's own pricing engines are retired. Nothing a visitor, the team, the
-chat assistant or an admin screen can reach may run one. The framed form at
-`/instant-estimate` is intake only and shows no price on screen: the visitor
-sends details and photos, and the team follows up with a price. A price on a
-new document estimate comes from the shared document estimator in `lib/p5`
-(the released cost book).
+chat assistant or an admin screen can reach may run one. The framed estimator
+at `/instant-estimate` runs on p5homeco.com and shows a preliminary price
+range on screen. A price on a new document estimate comes from the shared
+document estimator in `lib/p5` (the released cost book).
 
 * The engines stay in the repository and nothing can reach them:
   `shared/estimateEngine.ts`, `shared/costCatalog.ts`, `shared/costs/`
@@ -173,8 +173,8 @@ is the one that stays. This site's own team email is the fallback.
 * No price travels with a request. Local estimators are retired.
   `team_internal_notes` and `estimate` are no longer built or
   sent: both came from this site's own engine, and the bridge has no such
-  field now. A request reaches p5 as a lead with no figure. A priced document
-  estimate reaches p5 from the shared document estimator.
+  field now. A request reaches p5 as a lead with no figure. A price reaches
+  p5 from the instant estimator or the shared document estimator.
 * The contract belongs to p5homeco.com (`docs/lead-intake-contract.md` there).
   Do not change the field names here alone.
 * Guard: `tests/p5-one-team-email.test.ts`, with `tests/p5-intake-bridge.test.ts`

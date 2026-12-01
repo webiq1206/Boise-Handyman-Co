@@ -40,9 +40,9 @@ import {
  * database, which is not something to do as a side effect of shipping a
  * feature.
  *
- * NOTHING HERE CAN FAIL THE REQUEST. The homeowner has already sent the
- * request before any of this runs. A database outage, a bounced email or a
- * CRM timeout is our problem to find in the logs, not theirs to see as an error.
+ * NOTHING HERE CAN FAIL THE REQUEST. The homeowner has their range on screen
+ * before any of this runs. A database outage, a bounced email or a CRM timeout
+ * is our problem to find in the logs, not theirs to see as an error.
  */
 
 export interface Re10DeliveryInput {
