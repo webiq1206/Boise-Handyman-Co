@@ -1,16 +1,14 @@
 import { NextResponse } from "next/server";
 
 /**
- * Legacy server-side pricing for the removed quote wizard. Pricing now lives
- * in shared/estimateEngine.ts (client + server-verified via /api/consultation).
- * The old implementation referenced an undefined PROPERTY_MULTIPLIERS constant
- * and would have crashed at runtime if called.
+ * Retired. This site prices nothing of its own: a preliminary price range
+ * comes from the instant estimate.
  */
 export async function POST() {
   return NextResponse.json(
     {
       message:
-        "This endpoint has been retired. Planning ranges are computed by the project estimator.",
+        "This calculator has moved to the instant estimate.",
     },
     { status: 410 }
   );

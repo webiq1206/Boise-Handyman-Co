@@ -71,7 +71,7 @@ test('Meta: fbevents.js at the window load event, no interaction and no timer, q
   const fbq = s.ctx.fbq as ((...a: unknown[]) => void) & { queue: unknown[][] };
   assert.equal(typeof fbq, 'function');
   const queued = Array.from(fbq.queue, (args) => Array.from(args).slice(0, 2).join(':'));
-  assert.deepEqual(queued, ['set:autoConfig', 'init:2461987544292871', 'track:PageView']);
+  assert.deepEqual(queued, ['set:autoConfig', 'init:1499692835589602', 'track:PageView']);
   fbq('track', 'Lead', { content_category: 'consultation_request' });
   assert.equal(fbq.queue.length, 4, 'Lead queues before the script loads');
   for (const type of THIRD_PARTY_INTERACTION_EVENTS) {
