@@ -270,8 +270,9 @@ export const RE10_FAQS: Re10Faq[] = [
 export const RE10_SERVICE_AREAS = [...SERVICE_AREA_CITY_NAMES];
 
 /**
- * RE-10 intake is document-only on the public path (D5): confirm the list,
- * send it to the team, no on-screen price. Written pricing is a human reply.
+ * Two paths on the RE-10 page: tap the repairs for a preliminary range from
+ * the instant estimate, or upload the documents, confirm the list and send it
+ * to the team. Written pricing for an uploaded list is a human reply.
  */
 export const RE10_PRICING_DISCLAIMER =
-  "Upload the RE-10 and inspection pages so we can confirm every requested item with you. There is no on-screen price. We reply with a written quote for the items we can complete, flag what needs an onsite look, and hold that quote until you approve a scope. No work is scheduled until the list and price are agreed in writing.";
+  "Tap your repairs for a preliminary price range on screen, or upload the RE-10 and inspection pages so we can confirm every requested item with you. For an uploaded list we reply with a written quote for the items we can complete, flag what needs an onsite look, and hold that quote until you approve a scope. No work is scheduled until the list and price are agreed in writing.";

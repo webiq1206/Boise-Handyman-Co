@@ -74,7 +74,7 @@ export function Re10Wizard() {
                 <span className={styles.icon} aria-hidden="true"><ListChecks size={24} /></span>
                 <span className={styles.choiceText}>
                   <strong>Tap the repairs on my list</strong>
-                  <span>See a price range on screen in about a minute.</span>
+                  <span>See a preliminary price range on screen.</span>
                 </span>
                 <ChevronRight className={styles.chev} size={20} aria-hidden="true" />
               </button>
@@ -95,7 +95,7 @@ export function Re10Wizard() {
           <div className={styles.screen}>
             <h2 ref={heading} tabIndex={-1} className={styles.title}>Tap the repairs on your RE-10</h2>
             <p className={styles.lead}>
-              Choose each item and how many. Your price range shows at the end.
+              Choose each item and how many. Your preliminary price range shows at the end.
             </p>
             <div className={styles.engine}>
               <EstimatorAnalytics />

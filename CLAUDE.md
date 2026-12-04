@@ -92,7 +92,7 @@ estimator in `lib/p5` (the released cost book).
   to the instant estimate").
 * Published copy is unchanged: figures from
   `shared/content/p5PublishedFigures.json` are the instant estimator's own,
-  and the "$120 an hour, one-hour minimum" sentence stays.
+  and the labor sentence stays ("$95 per hour, with a $135 minimum per visit", the released fixed selling prices since 25 November 2026).
 * Guard: `tests/local-estimators-retired.test.ts` (`npm run
   verify:local-estimators`, in prebuild) walks every import from every file
   under `app/` and fails when it reaches an engine; type-only imports are not
@@ -109,15 +109,15 @@ clicks "Get an instant estimate" is never shown a different story.
 * `scripts/pricing/p5-published-figures.mts` (`npm run pricing:p5-figures`,
   needs p5-home-co beside this repository or `P5_HOME_CO_DIR`) runs
   `priceEstimate()` then `customerEstimate()` for every handyman task, brand
-  `handyman`, the seed cost book, labor at $120 an hour (owner: the live
-  rate), and writes `shared/content/p5PublishedFigures.json`. The site never
+  `handyman`, the seed cost book, and writes `shared/content/p5PublishedFigures.json`. The site never
   imports p5-home-co; the JSON is committed.
 * Copy states the job ("replacing one faucet you supply"), calls the figure a
   preliminary range from our instant estimate and dates it (November 2026).
   A job the estimator does not price (TV mounting, slow drains, deck work,
   squeaks, wax rings, smart devices) gets no figure: point to the request form.
-* No market hourly band. The only hourly figure is $120 an hour, and only
-  where the copy discusses billing. Single-task results do not move with the
+* No market hourly band. The only hourly figure is the released handyman
+  hour ($95, with the $135 visit minimum; `tests/handyman-rate-sitewide-group1.test.ts`
+  fails on "$120"), and only where the copy discusses billing. Single-task results do not move with the
   labor rate (they are cost book lines), so the JSON says what was run.
 * Guard: `tests/p5-published-figures.test.ts` (`npm run
   verify:published-prices`, in prebuild). A dollar range in copy must be in
@@ -130,8 +130,8 @@ clicks "Get an instant estimate" is never shown a different story.
   not the estimator's.
 * **Labor and the minimum** (owner, 21 November 2026): a job that takes less
   than an hour is billed as one hour at the hourly rate. Every mention says it
-  the same way: "Labor is billed at $120 an hour, with a one-hour minimum per
-  visit." (FAQs, area pages, terms, GBP copy, llms.txt), never in a hero
+  the same way since 25 November 2026: "$95 per hour, with a $135 minimum per
+  visit", the fixed selling prices in the pricing release (FAQs, area pages, terms, GBP copy, llms.txt), never in a hero
   paragraph. The neighborhood guides carry no dollar figure at all
   (`scripts/verify-shared-claims.mjs`), so the Boise guide speaks of a visit's
   fixed cost without naming the minimum.
