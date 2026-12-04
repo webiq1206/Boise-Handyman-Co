@@ -14,3 +14,5 @@ export function GET() {
     { status: 410, headers: { "cache-control": "no-store" } },
   );
 }
+
+export { GET as POST, GET as PUT, GET as PATCH, GET as DELETE };
