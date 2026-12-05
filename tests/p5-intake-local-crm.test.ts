@@ -16,7 +16,7 @@ import {readFileSync} from 'node:fs';
 import {runtimeIntakeTransports} from '../lib/p5/intakeDeliveryRuntime.ts';
 import {validateIntakeLocalCrm} from '../lib/p5/intakeCrmValidation.ts';
 import {canonicalReviewTransport} from '../lib/p5/canonicalReviewTransport.ts';
-import {P5_INTAKE_URL,P5_LEAD_RETRY_WINDOW_MS,PROJECT_REQUEST_LEADS_SINCE,p5LeadIntakeTransport,projectRequestHold,projectRequestIntakeBody} from '../lib/p5/p5LeadIntake.ts';
+import {P5_INTAKE_URL,P5_LEAD_RETRY_WINDOW_MS,PROJECT_REQUEST_LEADS_SINCE,crmDeliveryEnabled,p5LeadIntakeTransport,projectRequestHold,projectRequestIntakeBody} from '../lib/p5/p5LeadIntake.ts';
 import {intakeDeliveryEnvelope,intakeLeadKey} from '../lib/p5/intakeDeliveryPayload.ts';
 import {INTAKE_RUNTIME_PROOF} from '../lib/p5/intakeDeliveryPolicy.ts';
 import {emptyIntakeDetails,type IntakeSnapshot} from '../lib/p5/intakeContract.ts';
@@ -51,13 +51,25 @@ const unexpected=():Response=>{throw new Error('unexpected network call');};
 
 test('the crm channel of this site is the P5 lead transport, and it is crm-disabled without the variable',async()=>{
  const s=snapshot();
- // Not set, or set to anything but "on": disabled, and a send refuses before any post.
- for(const settings of [{},{P5_CRM_DELIVERY:'off'},{P5_CRM_DELIVERY:'true'},{P5_CRM_DELIVERY:'ON'}] as Record<string,string>[]){
+ // Not set, or set to any word but "on": disabled, and a send refuses before any post.
+ for(const settings of [{},{P5_CRM_DELIVERY:'off'},{P5_CRM_DELIVERY:'true'},{P5_CRM_DELIVERY:'1'},{P5_CRM_DELIVERY:''}] as Record<string,string>[]){
   await withSite(settings,unexpected,async calls=>{
+   assert.equal(crmDeliveryEnabled(),false,JSON.stringify(settings));
    const {crm}=await runtimeIntakeTransports();
    assert.equal(await crm.readiness(s),'crm-disabled',JSON.stringify(settings));
    await assert.rejects(crm.send(envelope(s)),/^Error: crm-disabled$/);
    assert.equal(calls.length,0);
+  });
+ }
+ // The switch is the word "on", whatever its letter case and the space around it.
+ for(const value of ['on','ON',' On ']){
+  await withSite({P5_CRM_DELIVERY:value},()=>accepted(),async calls=>{
+   assert.equal(crmDeliveryEnabled(),true,JSON.stringify(value));
+   const {crm}=await runtimeIntakeTransports();
+   assert.equal(await crm.readiness(s),null,JSON.stringify(value));
+   assert.equal(calls.length,0,'readiness never calls the network');
+   assert.equal(await crm.send(envelope(s)),`p5-intake:${envelope(s).leadKey}`,JSON.stringify(value));
+   assert.equal(calls.length,1,'enabled, so the request is posted once');
   });
  }
  // The old settings do not turn it on, and it does not wait on the canonical receiver's gate.
@@ -78,7 +90,10 @@ test('the crm channel of this site is the P5 lead transport, and it is crm-disab
   for(const [token,proof] of [['',null],['offline-only',null],['offline-only','offline-only']] as [string,string|null][])
    assert.notEqual(crm.identityScope,canonicalReviewTransport({enabled:true,token,proof}).identityScope);
   // Requests saved before the lead system began taking them stay out, so old ones do not arrive all at once.
-  assert.equal(await crm.readiness(snapshot('handyman',{savedAt:'2026-11-17T23:59:59.000Z'})),'crm-disabled');
+  // That is its own reason, not the switch: the channel is on, and the request is before the cutoff.
+  const old=snapshot('handyman',{savedAt:'2026-11-17T23:59:59.000Z'});
+  assert.equal(await crm.readiness(old),'crm-before-cutoff');
+  await assert.rejects(crm.send(envelope(old)),/^Error: crm-before-cutoff$/);
   assert.equal(await crm.readiness(snapshot('handyman',{savedAt:PROJECT_REQUEST_LEADS_SINCE})),null);
   // The email channels are as they were.
   assert.equal(customer,team);
@@ -154,7 +169,7 @@ test('a refused post throws a short error after one post, so the delivery worker
  }
 });
 
-test('held before any send: a synthetic request, one nobody can be reached about, and an envelope that is not this request',async()=>{
+test('held before any send: a request nobody can be reached about and an envelope that is not this request; a [QA] request is posted like any other',async()=>{
  const s=snapshot();
  assert.equal(validateIntakeLocalCrm(envelope(s)),null);
  assert.equal(validateIntakeLocalCrm(envelope({...s,contact:{name:'Fictional Phone Person',email:'',phone:'2085550100',preferredContact:'phone'}})),null);
@@ -162,25 +177,46 @@ test('held before any send: a synthetic request, one nobody can be reached about
  assert.equal(validateIntakeLocalCrm({...envelope(s),leadKey:intakeLeadKey(`handyman:${id.replace('1','2')}`)}),'payload-review');
  assert.equal(validateIntakeLocalCrm({...envelope(s),request:undefined}),'payload-review');
  assert.equal(validateIntakeLocalCrm(envelope({...s,contact:{...s.contact,email:'',phone:''}})),'contact-review');
- // A synthetic QA request never becomes a lead, whatever mailbox it names and whatever the allowlist says.
+ // A [QA] request is delivered like any real lead (owner, 5 December 2026), whatever mailbox it names and
+ // whatever the allowlist says: nothing holds it, it is posted once, and the marker stays on the name so
+ // the test lead can be found and deleted.
  const qa={...s,contact:{...s.contact,name:'[QA] Fictional Person',email:'fictional@unapproved.invalid'}};
- for(const allowlist of ['','fictional@unapproved.invalid'])await withSite({P5_CRM_DELIVERY:'on',SYNTHETIC_QA_EMAIL_ALLOWLIST:allowlist},unexpected,async calls=>{
-  assert.equal(validateIntakeLocalCrm(envelope(qa)),'synthetic-suppressed');
+ for(const allowlist of ['','fictional@unapproved.invalid'])await withSite({P5_CRM_DELIVERY:'on',SYNTHETIC_QA_EMAIL_ALLOWLIST:allowlist},()=>accepted(),async calls=>{
+  assert.equal(validateIntakeLocalCrm(envelope(qa)),null);
   const {crm}=await runtimeIntakeTransports();
-  assert.equal(crm.validate!(envelope(qa)),'synthetic-suppressed');
-  await assert.rejects(crm.send(envelope(qa)),/^Error: synthetic-suppressed$/);
+  assert.equal(crm.validate!(envelope(qa)),null);
+  assert.equal(await crm.readiness(qa),null);
+  assert.equal(await crm.send(envelope(qa)),`p5-intake:${envelope(qa).leadKey}`);
+  assert.equal(calls.length,1,'posted once');
+  assert.equal(calls[0].url,P5_INTAKE_URL);
+  assert.equal(calls[0].init.method,'POST');
+  const body=JSON.parse(String(calls[0].init.body));
+  assert.equal(body.name,'[QA] Fictional Person','the marker is kept on the name');
+  assert.equal(body.email,'fictional@unapproved.invalid');
+  assert.equal(body.form,'p5-project-request');
+  assert.equal(body.team_alert,'site');
+  assert.equal(body.external_id,intakeLeadKey(`handyman:${id}`));
+  assert.deepEqual(body,JSON.parse(JSON.stringify(projectRequestIntakeBody(envelope(qa)))),'the same body as any other request');
+  assert.doesNotMatch(String(calls[0].init.body),/synthetic-suppressed/);
+  // An envelope that is not this request is still held, and adds no post.
   await assert.rejects(crm.send(envelope(s,'team')),/^Error: payload-review$/);
-  assert.equal(calls.length,0,'nothing was posted');
+  assert.equal(calls.length,1,'nothing more was posted');
  });
  // The site's check is the transport's check: one rule, not two.
  for(const candidate of [envelope(s),envelope(s,'team'),envelope(qa),envelope({...s,contact:{...s.contact,email:'',phone:''}})])
   assert.equal(validateIntakeLocalCrm(candidate),projectRequestHold(candidate));
+ // Nothing on the request path answers 'synthetic-suppressed' any more.
+ for(const candidate of [envelope(s),envelope(s,'team'),envelope(qa),envelope({...s,contact:{...s.contact,email:'',phone:''}})])
+  assert.notEqual(projectRequestHold(candidate),'synthetic-suppressed');
 });
 
 test('wiring: the runtime names the P5 lead transport and no longer the canonical one, which stays as it was',()=>{
  const read=(file:string)=>readFileSync(new URL(`../${file}`,import.meta.url),'utf8');
  const runtime=read('lib/p5/intakeDeliveryRuntime.ts');
- assert.match(runtime,/const crm=p5LeadIntakeTransport\(\{enabled:process\.env\.P5_CRM_DELIVERY==='on',since:process\.env\.P5_REQUEST_LEADS_SINCE\}\);/);
+ assert.match(runtime,/^import \{crmDeliveryEnabled,p5LeadIntakeTransport\} from '\.\/p5LeadIntake\.ts';$/m);
+ assert.match(runtime,/const crm=p5LeadIntakeTransport\(\{enabled:crmDeliveryEnabled\(\),since:process\.env\.P5_REQUEST_LEADS_SINCE\}\);/);
+ // The switch is read through the shared rule, never compared here by hand.
+ assert.doesNotMatch(runtime,/process\.env\.P5_CRM_DELIVERY/);
  assert.match(runtime,/return \{customer:email,team:email,crm\};/);
  assert.doesNotMatch(runtime,/^import[^\n]*canonicalReviewTransport/m);
  assert.doesNotMatch(runtime,/canonicalReviewTransport\(|process\.env\.P5_CANONICAL_REVIEW_TOKEN|LEAD_DASHBOARD|projectReviewTransport/);
