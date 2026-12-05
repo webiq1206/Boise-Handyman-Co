@@ -2,13 +2,12 @@ import {sitePricing} from "@/lib/p5/pricingReleaseClient";
 import {NET_POLICY_VERSION} from "@/lib/p5/netPricingPolicy";
 import {estimatorModelConfiguration} from '@/lib/p5/modelPolicy';
 import {ESTIMATOR_VERSION,estimatorRelease} from '@/lib/p5/version';
-import {priceBookSummary} from '@/lib/p5/priceBook';
 import {scopeModelSetting} from '@/lib/p5/extraction';
 import {readLearnedLines} from '@/lib/p5/learnedBook';
 import {query} from '@/lib/p5/database';
 export const runtime='nodejs';
 export const dynamic='force-dynamic';
-/** Counts only: which pricing data this deployment holds. No rates, amounts or names. */
+/** The release in scope. Identity comes from sitePricing. A release that is not published is stale and carries no price. */
 async function policySummary(){
   try{
     const [row]=await query("SELECT version,updated_at,payload FROM p5_estimator_policy WHERE id='current'");
@@ -20,16 +19,21 @@ async function policySummary(){
 export async function GET(){
   const pricing=await sitePricing();
   const live=pricing.source==='fetched'||pricing.source==='published';
-  if(!live)console.error('[pricing-release] held for review:', pricing.source, pricing.version);
-  const book=process.env.P5_PRICE_BOOK==='off'?{off:true}:priceBookSummary();
+  if(!live)console.error('[pricing-release] stale. Call for pricing. source='+pricing.source+' version='+pricing.version);
   const reader=scopeModelSetting();
   return Response.json({
     version:ESTIMATOR_VERSION,
     bidPricingVersion:NET_POLICY_VERSION,
     ...estimatorRelease(),
-    release:live?{id:pricing.version,version:pricing.version,digest:pricing.digest,source:pricing.source}:{held:true,message:'Call for pricing',source:pricing.source},
+    release:{
+      id:pricing.version,
+      digest:pricing.digest,
+      source:pricing.source,
+      stale:!live,
+      held:!live,
+      ...(live?{}:{message:'Call for pricing'}),
+    },
     policy:await policySummary(),
-    priceBook:book,
     modelPolicy:estimatorModelConfiguration(),
     scopeReader:{model:reader.model,source:reader.source,ignored:reader.ignored||null},
     learnedBookLines:(await readLearnedLines()).length,
