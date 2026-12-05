@@ -1,5 +1,13 @@
 export async function register() {
   if (process.env.NEXT_RUNTIME === "nodejs" && process.env.NODE_ENV === "production") {
+    // Warm the published release before the first price. A missing release is
+    // Call for pricing. The compiled book is not used for customers.
+    await import('./lib/p5/pricingReleaseClient').then(async (pricing) => {
+      const health = await pricing.warmSitePricing();
+      if (health.mode !== 'release') {
+        console.error('[pricing-release] no published release. Call for pricing. mode=' + health.mode);
+      }
+    }).catch((error) => console.error('[pricing-release] warm failed:', error));
     void import('./lib/p5/backgroundJobs').then(m=>m.bootEstimatorWorker()).catch(()=>console.error('[p5-worker] Startup deferred; estimator requests can resume saved work.'));
     const dbUrl = process.env.DATABASE_URL;
     if (!dbUrl) return;

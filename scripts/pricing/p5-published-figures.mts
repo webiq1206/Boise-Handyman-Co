@@ -40,6 +40,13 @@ const LABOR_RATE = 95;
 const NOW = new Date("2026-11-25T12:00:00Z");
 const ADDRESS = "100 Example Ave, Boise, ID 83702";
 
+// Jared, 4 December 2026 (t2199u): do not publish figures from the compiled book.
+// A live release token is required before this script may price anything.
+if (!process.env.P5_PRICING_RELEASE_TOKEN?.trim()) {
+  console.error("Refusing to price from the compiled book. Set P5_PRICING_RELEASE_TOKEN or remove the figure and link to /instant-estimate.");
+  process.exit(1);
+}
+
 const load = (rel: string) => import(pathToFileURL(path.join(p5Dir, rel)).href);
 const price = await load("app/lib/estimator/price.ts");
 const flows = await load("app/lib/estimator/flows.ts");
