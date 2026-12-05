@@ -1,3 +1,4 @@
+import {sitePricing} from "@/lib/p5/pricingReleaseClient";
 import {NET_POLICY_VERSION} from "@/lib/p5/netPricingPolicy";
 import {estimatorModelConfiguration} from '@/lib/p5/modelPolicy';
 import {ESTIMATOR_VERSION,estimatorRelease} from '@/lib/p5/version';
@@ -17,7 +18,20 @@ async function policySummary(){
   }catch{return {present:null};}
 }
 export async function GET(){
+  const pricing=await sitePricing();
+  const live=pricing.source==='fetched'||pricing.source==='published';
+  if(!live)console.error('[pricing-release] held for review:', pricing.source, pricing.version);
   const book=process.env.P5_PRICE_BOOK==='off'?{off:true}:priceBookSummary();
   const reader=scopeModelSetting();
-  return Response.json({version:ESTIMATOR_VERSION,bidPricingVersion:NET_POLICY_VERSION,...estimatorRelease(),policy:await policySummary(),priceBook:book,modelPolicy:estimatorModelConfiguration(),scopeReader:{model:reader.model,source:reader.source,ignored:reader.ignored||null},learnedBookLines:(await readLearnedLines()).length},{headers:{'cache-control':'no-store'}});
+  return Response.json({
+    version:ESTIMATOR_VERSION,
+    bidPricingVersion:NET_POLICY_VERSION,
+    ...estimatorRelease(),
+    release:live?{id:pricing.version,version:pricing.version,digest:pricing.digest,source:pricing.source}:{held:true,message:'Call for pricing',source:pricing.source},
+    policy:await policySummary(),
+    priceBook:book,
+    modelPolicy:estimatorModelConfiguration(),
+    scopeReader:{model:reader.model,source:reader.source,ignored:reader.ignored||null},
+    learnedBookLines:(await readLearnedLines()).length,
+  },{headers:{'cache-control':'no-store'}});
 }
