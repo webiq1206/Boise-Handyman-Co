@@ -5,13 +5,28 @@
  */
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { ReleasedLaborSentence } from '../components/pricing/ReleasedLaborSentence.tsx';
 import { sitePricing } from '../lib/p5/pricingReleaseClient.ts';
+
+(globalThis as typeof globalThis & { React: typeof React }).React = React;
 
 const FIXED_INPUT = {
   brand: 'handyman',
   project: 'handyman',
   tasks: { outlet: 1 },
 } as const;
+
+test('the labor sentence renders the release rates or is held', async () => {
+  process.env.P5_PRICING_RELEASE = 'off';
+  const { forgetSitePricing } = await import('../lib/p5/pricingReleaseClient.ts');
+  forgetSitePricing();
+  const html = renderToStaticMarkup(await ReleasedLaborSentence());
+  assert.match(html, /Call for pricing/);
+  assert.equal(/\$\d/.test(html), false);
+  delete process.env.P5_PRICING_RELEASE;
+});
 
 test('a missing published release does not become a customer price', async () => {
   const previous = process.env.P5_PRICING_RELEASE_TOKEN;
