@@ -48,7 +48,7 @@ export const FAMILY_BRAND: FamilyBrand = {
   header: {
     // The homepage opens on the full-bleed technician photograph; interior pages open on paper.
     darkOn: ['/'],
-    // Six navigation items, the lockup and the call to action do not fit at 1024px;
+    // The navigation, the lockup and the call to action do not fit at 1024px;
     // 1180 is where this site's navigation and bottom bar have always switched.
     desktopFrom: 1180,
     phoneActions: ['call', 'text', 'chat'],
@@ -60,12 +60,13 @@ export const FAMILY_BRAND: FamilyBrand = {
     { label: 'Guides', href: '/guides' },
     { label: 'Blog', href: '/blog' },
     { label: 'Contact', href: '/contact' },
+    { label: 'Request a quote', href: QUOTE_FORM_HREF },
   ],
   // One label, one destination. Owner decision, 13 November 2026: the family's central
   // estimator is the primary pricing call to action, so the header, the mobile menu and the
   // sticky bar open /instant-estimate, which frames it. The request form (#consult, "Send
-  // your list and photos") stays as the second path: the footer link below, the homepage
-  // request band and the contact page.
+  // your list and photos") stays as the second path: the nav link above, the footer link
+  // below, the homepage request band and the contact page.
   cta: { label: CTA_ESTIMATE_SHORT, href: ESTIMATE_HREF },
   phone: { display: SITE_CONFIG.phone, telHref: SITE_CONFIG.phoneHref, smsHref: SITE_CONFIG.phoneSmsHref },
   // The assistant opens from the menu tile and its own launcher (desktop).
