@@ -88,10 +88,14 @@ test('no page on the site links to the retired slider anchor', () => {
 
 test('every mention of the minimum says the rate and the minimum the same way', () => {
   const terms = readFileSync('app/terms-of-service/page.tsx', 'utf8');
-  assert.match(terms, /Handyman labor and the visit minimum are the selling prices in the published pricing release/);
-  assert.match(terms, /href="\/instant-estimate"/);
+  assert.match(terms, /<ReleasedLaborSentence \/>/);
+  const sentence = readFileSync('components/pricing/ReleasedLaborSentence.tsx', 'utf8');
+  assert.match(sentence, /releasedHandymanHour/);
+  assert.match(sentence, /releasedVisitMinimum/);
   assert.equal(terms.includes('$95'), false);
   assert.equal(terms.includes('$135'), false);
+  assert.equal(sentence.includes('$95'), false);
+  assert.equal(sentence.includes('$135'), false);
   assert.doesNotMatch(terms, /one-hour minimum|\$120 an hour/);
   assert.doesNotMatch(readFileSync('shared/content/locationGuides.ts', 'utf8'), /one-hour minimum/);
 });
