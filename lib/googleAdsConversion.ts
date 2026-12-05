@@ -90,9 +90,9 @@ const sentLeadKeys = new Set<string>();
 export function trackGoogleAdsLeadConversion(
   ctx: LeadContext = {},
   dedupeKey?: string,
-  // The shared estimator passes server acceptance. This site still records one
-  // lead conversion per dedupe key; the labels stay this brand's own.
-  _acceptance?: { accepted?: boolean },
+  // The shared estimator passes server acceptance. Only an accepted request counts.
+  // The conversion labels stay this brand's own.
+  acceptance?: { accepted?: boolean },
 ): boolean {
   if (typeof window === "undefined") return false;
   // The shared estimator passes whether the request was accepted. Only an accepted one counts as a lead.
