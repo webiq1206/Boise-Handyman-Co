@@ -1,6 +1,5 @@
 import {ESTIMATOR_BRAND as brand} from './brand.ts';
 import {phoneHref} from './phoneHref.ts';
-import {BRAND_EMAIL} from './brandEmail.ts';
 import {estimateLinkUrl} from './estimateLinks.ts';
 import {legalIdentityLine} from './brandIdentity.ts';
 import {buildAdminSummary,adminBasis} from './adminEstimate.ts';
