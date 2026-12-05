@@ -1,3 +1,4 @@
+import { PricingUnavailableError } from "@/lib/p5/pricingContext";
 import { withSitePricing } from "@/lib/p5/pricingReleaseClient";
 import { releasedHandymanHour, releasedVisitMinimum } from "@/lib/p5/netPricingPolicy";
 
@@ -7,15 +8,20 @@ import { releasedHandymanHour, releasedVisitMinimum } from "@/lib/p5/netPricingP
  * is held for the team.
  */
 export async function ReleasedLaborSentence() {
-  const rates = await withSitePricing((release) => {
-    const live = release.source === "fetched" || release.source === "published";
-    const charges = release.snapshot.rules.fixedCharges;
-    const hour = charges?.["01-01-01"];
-    const visit = charges?.["01-01-07"];
-    if (!live || typeof hour !== "number" || typeof visit !== "number") return null;
-    if (releasedHandymanHour() !== hour || releasedVisitMinimum() !== visit) return null;
-    return { hour, visit };
-  });
+  let rates: { hour: number; visit: number } | null = null;
+  try {
+    rates = await withSitePricing((release) => {
+      const live = release.source === "fetched" || release.source === "published";
+      const charges = release.snapshot.rules.fixedCharges;
+      const hour = charges?.["01-01-01"];
+      const visit = charges?.["01-01-07"];
+      if (!live || typeof hour !== "number" || typeof visit !== "number") return null;
+      if (releasedHandymanHour() !== hour || releasedVisitMinimum() !== visit) return null;
+      return { hour, visit };
+    });
+  } catch (error) {
+    if (!(error instanceof PricingUnavailableError)) throw error;
+  }
   if (!rates) {
     console.error("[pricing-release] labor sentence held. Call for pricing.");
     return (

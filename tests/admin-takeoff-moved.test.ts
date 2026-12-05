@@ -7,7 +7,8 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import TakeoffPage, { TakeoffMovedNotice } from "../app/admin/takeoff/page.tsx";
+import TakeoffPage from "../app/admin/takeoff/page.tsx";
+import { TakeoffMovedNotice } from "../app/admin/takeoff/notice.tsx";
 
 (globalThis as typeof globalThis & { React: typeof React }).React = React;
 
@@ -29,9 +30,10 @@ test("/admin/takeoff renders the moved notice", () => {
   assert.equal(/\$\s?\d|\bprice|\bcost|\brate\b|\bmargin\b|\bmarkup\b|\boverhead\b|\bcontingency\b|\bprofit\b/i.test(visible), false, visible);
   assert.equal(typeof TakeoffPage, "function");
   const source = readFileSync(new URL("../app/admin/takeoff/page.tsx", import.meta.url), "utf8");
+  const notice = readFileSync(new URL("../app/admin/takeoff/notice.tsx", import.meta.url), "utf8");
   assert.match(source, /<PortalShell variant="admin" title="Takeoff">/);
   assert.match(source, /<TakeoffMovedNotice \/>/);
-  assert.doesNotMatch(source, /estimateEngine|priceBook|HandymanPlanningRange|calculateEstimate|activeBook\(/);
+  assert.doesNotMatch(`${source}\n${notice}`, /estimateEngine|priceBook|HandymanPlanningRange|calculateEstimate|activeBook\(/);
 });
 
 test("the takeoff notice stays under the noindex admin layout", () => {
