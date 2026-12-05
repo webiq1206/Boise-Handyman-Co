@@ -77,6 +77,7 @@ async function mock(context,{interruptions=false,scenario='full'}={}){
    if(state.saved?.status==='submitted'){state.postSubmissionSaves++;return send({error:'Already submitted'},409);}
    if(state.failNextSave){state.failNextSave=false;return send({error:'Temporary answer-save interruption. Please retry.'},503);}
    const input=request.postDataJSON();const old=state.saved;
+   if(input.intake?.attribution)state.attribution=input.intake.attribution;
    if(input.clarification){
     if(state.failClarification){state.failClarification=false;return send({error:'Temporary answer-save interruption. Please retry.'},503);}
     const prompt=instructionPrompts(old.extraction,old.answers).find(q=>q.id===input.clarification.id);
@@ -105,7 +106,8 @@ async function mock(context,{interruptions=false,scenario='full'}={}){
   if(endpoint==='intake'){
    if(request.method()==='GET')return send({receipt:state.receipt});
    state.intakeRequests++;const body=request.postDataJSON();
-   if(isConstruction(brand.id)){assert.equal(body.attribution?.version,1,'Existing Construction intake carries acquisition metadata');assert.equal(body.attribution?.trust,'browser_reported','Browser acquisition is not verified ad/call origin');}
+   // Acquisition travels on the saved draft (browserAttribution.ts), on every site, never as a separate field of this post.
+   assert.equal(typeof state.attribution?.landing_page,'string','The saved draft carries browser acquisition before the request is sent');assert.equal(body.attribution,undefined,'The request post carries no acquisition field of its own');
    if(!state.saved)return send({error:'Save your project before sending it.'},404);
    if(body.revision!==state.saved.revision||body.confirmed!==true)return send({error:'Review and confirm the latest project details before sending.'},409);
    if(!intakeScopeReviewed(state.saved))return send({error:'Confirm the whole project type, supporting work and exclusions against the current description before sending.'},409);
@@ -342,7 +344,7 @@ for(const width of progressOnly||focusOnly?[]:[320,390,430,768,1024,1440,1920]){
    const receipt=await estimator.innerText();noPricePromise(receipt);
    assert.ok(/request p5-synthetic1/i.test(receipt)&&receipt.includes(INTAKE_COPY.next)&&receipt.includes(intakeTeam.teamName),'The receipt names the reference, the responsible team and the review process');
    assert.ok(receipt.includes('Synthetic detail left for the team.'),'Outstanding details are shown to the customer');
-   assert.ok(receipt.includes('Customer confirmation')&&receipt.includes('Awaiting configuration review'),'Notification status is reported separately from the saved request');
+   assert.ok(receipt.includes('Customer confirmation')&&receipt.includes('We will follow up'),'Notification status is reported separately from the saved request');
    await overflow(page);await capture(page,`${width}-request`);
    await page.waitForTimeout(2100);assert.equal(state.postSubmissionSaves,0);await page.reload();await estimator.getByRole('heading',{name:RECEIPT_HEADING,exact:true}).waitFor();assert.equal(state.submissions,1,'Reload shows the saved request without resending it');assert.deepEqual(errors,[]);
    results.push({width,passed:true,checks:['null receipt preserves files','talk to text','typed and uploaded mixed input','failed upload and reload recovery','known facts skipped','visible unobstructed bottom action','back and contact preservation','edited detail is confirmed by explicit Send with no redundant checkboxes','failed send retried without duplicate','no pricing or price promise','receipt names team and open details','request restoration','overflow']});

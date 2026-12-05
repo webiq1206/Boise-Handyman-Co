@@ -87,8 +87,11 @@ const sentLeadKeys = new Set<string>();
  * Fires the Google Ads lead conversion once per dedupe key (per page load and,
  * where storage allows, per browser session). Returns true when it was sent.
  */
-export function trackGoogleAdsLeadConversion(ctx: LeadContext = {}, dedupeKey?: string): boolean {
+export function trackGoogleAdsLeadConversion(ctx: LeadContext = {}, dedupeKey?: string, acceptance?: { accepted?: boolean }): boolean {
   if (typeof window === "undefined") return false;
+  // The shared estimator passes whether the request was accepted. Only an accepted one counts as a lead.
+  const estimatorKey = !!dedupeKey && (dedupeKey.startsWith("intake:") || dedupeKey.startsWith("estimator:"));
+  if (acceptance && estimatorKey && acceptance.accepted !== true) return false;
   const storageKey = dedupeKey ? `google_ads_lead:${dedupeKey}` : undefined;
   if (storageKey) {
     if (sentLeadKeys.has(storageKey)) return false;
