@@ -1,5 +1,4 @@
 import {phoneHref as dialHref} from './phoneHref.ts';
-import {BRAND_EMAIL} from './brandEmail.ts';
 import {intakeContactLabel,intakeChoiceLabel,intakeSavedAt} from './intakeDisplay.ts';
 import {ESTIMATOR_BRAND as brand} from './brand.ts';
 import {INTAKE_SITES,INTAKE_RECIPIENTS} from './intakePolicy.ts';
@@ -20,12 +19,9 @@ export function renderIntakeEmail(s:IntakeSnapshot,team:boolean,files:IntakeEmai
  const fileNote=files.length?'Every saved file is listed below. Attached originals are identified individually. Private download links expire after 14 days; keep them private. If a link expires, contact the team for help.':'No files were submitted.';
  const fileText=files.map(f=>`${f.name} (${f.size.toLocaleString('en-US')} bytes)${f.attached?': attached original':''}${f.url?`\nPrivate download: ${f.url}`:': saved with your request; delivery access is pending'}`).join('\n');
  const conversation=s.details.transcript.map(m=>`${m.role==='user'?(team?'Customer':'You'):'Project assistant'}${m.label?` · ${m.label}`:''}: ${m.text}${m.caption?`\n${m.caption}`:''}${m.files?.length?`\nFiles: ${m.files.join(', ')}`:''}`).join('\n\n');
- const qa=isSyntheticQaName(s.contact.name)||isSyntheticQaName((s.scope.answers as Record<string,unknown>|undefined)?.projectName);
- const title=team?`${qa?'[QA] ':''}New project request`:'Your project request has been received';
+ const title=team?'New project request':'Your project request has been received';
  const phone=brand.phone,phoneHref=dialHref(phone);
- // A site's own scheduling block (brandEmail.ts), for the customer's copy only.
- const schedule=team?null:BRAND_EMAIL.requestSchedule?.({accent})||null;
- const text=[site.name,title,`Request ${ref}`,`Received: ${intakeSavedAt(s.savedAt)}`,'','WHAT HAPPENS NEXT',next,...(schedule?.text?['',schedule.text]:[]),`Call ${phone}: ${phoneHref}`,'',...rows.map(([k,v])=>`${k}: ${v||'Not provided'}`),'','PROJECT SCOPE',s.scope.text||'See submitted answers and files.','',...answers.concat(details).map(([k,v])=>`${k}: ${v}`),'','FILES',fileNote,fileText,...(s.unresolved.length?['','DETAILS TO CONFIRM',...s.unresolved]:[]),...(conversation?['',team?'CUSTOMER SUBMITTED CONVERSATION':'YOUR SUBMITTED CONVERSATION',conversation]:[]),'',`Contact ${INTAKE_RECIPIENTS[s.currentSite]} about this request.`,...(!s.contact.email?['No customer confirmation email was requested; follow up using the supplied phone number.']:[])].join('\n');
+ const text=[site.name,title,`Request ${ref}`,`Received: ${intakeSavedAt(s.savedAt)}`,'','WHAT HAPPENS NEXT',next,`Call ${phone}: ${phoneHref}`,'',...rows.map(([k,v])=>`${k}: ${v||'Not provided'}`),'','PROJECT SCOPE',s.scope.text||'See submitted answers and files.','',...answers.concat(details).map(([k,v])=>`${k}: ${v}`),'','FILES',fileNote,fileText,...(s.unresolved.length?['','DETAILS TO CONFIRM',...s.unresolved]:[]),...(conversation?['',team?'CUSTOMER SUBMITTED CONVERSATION':'YOUR SUBMITTED CONVERSATION',conversation]:[]),'',`Contact ${INTAKE_RECIPIENTS[s.currentSite]} about this request.`,...(!s.contact.email?['No customer confirmation email was requested; follow up using the supplied phone number.']:[])].join('\n');
  const paragraph=(v:string)=>`<p style="margin:0 0 16px;white-space:pre-wrap;overflow-wrap:anywhere">${escape(v)}</p>`;
  const heading=(v:string)=>`<h2 style="font-size:19px;margin:28px 0 12px;color:${brand.ink}">${escape(v)}</h2>`;
  const table=(items:string[][])=>`<table role="presentation" style="width:100%;border-collapse:collapse">${items.map(([k,v])=>`<tr><td style="padding:10px 12px 10px 0;border-bottom:1px solid #e2e4df;vertical-align:top;width:34%;color:#565D58">${escape(k)}</td><td style="padding:10px 0;border-bottom:1px solid #e2e4df;white-space:pre-wrap;overflow-wrap:anywhere">${escape(v||'Not provided')}</td></tr>`).join('')}</table>`;
