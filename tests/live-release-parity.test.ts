@@ -112,12 +112,10 @@ test('the fixture on the active release matches the p5 engine', async () => {
   assert.deepEqual(p5, brand);
 });
 
-test('the release route reports the sitePricing id, digest and source', () => {
+test('the release route reports the sitePricing health, not a compiled book read first', () => {
   const source = readFileSync(new URL('../app/api/p5-estimator/release/route.ts', import.meta.url), 'utf8');
-  assert.match(source, /sitePricing\(/);
-  assert.match(source, /id:pricing\.version/);
-  assert.match(source, /digest:pricing\.digest/);
-  assert.match(source, /source:pricing\.source/);
-  assert.match(source, /stale:!live/);
-  assert.doesNotMatch(source, /priceBookSummary/);
+  assert.match(source, /await sitePricing\(\)/);
+  assert.match(source, /pricingRelease:sitePricingHealth\(\)/);
+  assert.ok(source.indexOf('await sitePricing()') < source.indexOf('priceBookSummary()'));
+  assert.doesNotMatch(source, /P5_PRICING_RELEASE_TOKEN|margin|markup/);
 });
