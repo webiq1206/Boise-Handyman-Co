@@ -360,6 +360,9 @@ test('the transport: readiness, a side-effect free validate, one post, and a pro
   const envelope=envelopeFor(request);
   assert.equal(await transport.readiness(request),null);
   assert.equal(await p5LeadIntakeTransport({enabled:false,fetch:fetcher}).readiness(request),'crm-disabled');
+  process.env.P5_CRM_DELIVERY='on';
+  assert.equal(await p5LeadIntakeTransport({enabled:false,fetch:fetcher}).readiness(request),null,'the site switch turns the channel on by itself');
+  delete process.env.P5_CRM_DELIVERY;
   assert.equal(await transport.readiness(snapshot('remodeling','kitchen',{savedAt:'2026-10-20T12:00:00.000Z'})),'crm-before-cutoff');
   assert.equal(await p5LeadIntakeTransport({enabled:true,fetch:fetcher,since:'2026-10-01T00:00:00Z'}).readiness(snapshot('remodeling','kitchen',{savedAt:'2026-10-20T12:00:00.000Z'})),null);
   // validate is deterministic and never touches the network.
