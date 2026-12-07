@@ -20,20 +20,20 @@ test('Group 1 customer copy does not state the hourly rate or the one-hour minim
   assert.equal(hourly.includes('$120'), false);
   assert.equal(hourly.includes('one-hour minimum'), false);
   assert.match(hourly, /We price each job after reviewing the scope, with a written price before work starts\. Common jobs are priced as flat lines\./);
-  assert.match(hourly, /We do not publish a market average\. Common jobs are priced as flat lines: one outlet or switch on its own comes to a preliminary range from <a href="\/instant-estimate">an instant estimate<\/a>\./);
+  assert.match(hourly, /We do not publish a market average\. Common jobs are priced as flat lines: one outlet or switch on its own is priced in the <a href="\/instant-estimate">instant estimate<\/a>\./);
 
   const small = readFileSync('shared/content/wave2/what-small-home-repairs-cost-boise.ts', 'utf8');
-  assert.match(small, /one outlet or switch on its own comes to a preliminary range from <a href="\/instant-estimate">an instant estimate<\/a>/);
+  assert.match(small, /one outlet or switch on its own is priced in the <a href="\/instant-estimate">instant estimate<\/a>/);
   assert.equal(small.includes('$182'), false);
   assert.equal(small.includes('$120'), false);
   assert.equal(small.includes('one-hour minimum'), false);
 
   const prices = readFileSync('shared/content/wave2/handyman-prices-boise.ts', 'utf8');
-  assert.match(prices, /and a list of nine common jobs at <a href="\/instant-estimate">an instant estimate<\/a>\. Boise Handyman Co then prices each job case by case after reviewing the scope, with a written price before work starts\./);
+  assert.match(prices, /and a list of nine common jobs in the <a href="\/instant-estimate">instant estimate<\/a>\. Boise Handyman Co then prices each job case by case after reviewing the scope, with a written price before work starts\./);
   assert.match(prices, /<p>Those are preliminary ranges, not quotes\. Our own model is case-by-case pricing after we review the scope, with a written price before work starts,/);
 
   const vary = readFileSync('shared/content/wave2/why-handyman-quotes-vary.ts', 'utf8');
-  assert.match(vary, /comes to a preliminary range from <a href="\/instant-estimate">an instant estimate<\/a>/);
+  assert.match(vary, /is priced in the <a href="\/instant-estimate">instant estimate<\/a>/);
   assert.equal(vary.includes('Ours is the reason'), false);
 
   const gbp = readFileSync('shared/gbpProfile.ts', 'utf8');
@@ -69,7 +69,7 @@ test('the visit-priced FAQ states one written price', () => {
 
 test('the finds drop the remaining rate wording', () => {
   const prices = readFileSync('shared/content/wave2/handyman-prices-boise.ts', 'utf8');
-  assert.match(prices, /two outlets or switches on the same visit come to <a href="\/instant-estimate">an instant estimate<\/a>\. We then price each job case by case after reviewing the scope, with a written price before work starts\./);
+  assert.match(prices, /two outlets or switches on the same visit are priced in the <a href="\/instant-estimate">instant estimate<\/a>\. We then price each job case by case after reviewing the scope, with a written price before work starts\./);
   assert.equal(prices.includes('Where our labor is billed by the hour, the rate is $120 an hour'), false);
 
   const stats = readFileSync('shared/siteContent.ts', 'utf8');

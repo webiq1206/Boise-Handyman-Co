@@ -27,10 +27,10 @@ export const whatSmallHomeRepairsCostBoise: BlogPostData = {
   ],
   wordCountTarget: 'cluster',
   quickAnswer:
-    'In our instant estimate (November 2026), one small repair on its own comes to a preliminary range from <a href="/instant-estimate">an instant estimate</a> for an outlet or switch, <a href="/instant-estimate">an instant estimate</a> for a small drywall patch and <a href="/instant-estimate">an instant estimate</a> for a faucet you supply, and a list of nine common jobs to <a href="/instant-estimate">an instant estimate</a>. The final number depends on materials, access, and how many separate tasks you bundle into one trip.',
+    'In our instant estimate (November 2026), one small repair on its own is priced in the <a href="/instant-estimate">instant estimate</a> for an outlet or switch is priced in the <a href="/instant-estimate">instant estimate</a> for a small drywall patch and is priced in the <a href="/instant-estimate">instant estimate</a> for a faucet you supply, and a list of nine common jobs is priced in the <a href="/instant-estimate">instant estimate</a>. The final number depends on materials, access, and how many separate tasks you bundle into one trip.',
   keyTakeaways: [
-    'Our instant estimate gives a preliminary range for each job, and one small job on its own, such as one outlet or switch, comes to <a href="/instant-estimate">an instant estimate</a> (November 2026).',
-    'One small drywall patch is a preliminary range from <a href="/instant-estimate">an instant estimate</a>, one faucet you supply <a href="/instant-estimate">an instant estimate</a>, and one sticking door <a href="/instant-estimate">an instant estimate</a>.',
+    'Our instant estimate gives a preliminary range for each job, and one small job on its own, such as one outlet or switch is priced in the <a href="/instant-estimate">instant estimate</a> (November 2026).',
+    'One small drywall patch is a preliminary range in the <a href="/instant-estimate">instant estimate</a>, one faucet you supply is priced in the <a href="/instant-estimate">instant estimate</a>, and one sticking door is priced in the <a href="/instant-estimate">instant estimate</a>.',
     'The trip is the expensive part. Bundling three or four small tasks into one visit costs far less than three separate bookings.',
     'Materials you supply yourself can cut the bill, but a wrong part turns a one-trip fix into a two-trip fix.',
     'Jobs that touch a panel, a main line, or the structure are not handyman jobs and are priced in a different universe. Expect a referral instead of a quote.',
@@ -47,17 +47,17 @@ export const whatSmallHomeRepairsCostBoise: BlogPostData = {
     {
       question: 'How much does a handyman cost per hour in Boise?',
       answer:
-        'Common jobs are priced as flat lines: one outlet or switch on its own comes to a preliminary range from <a href="/instant-estimate">an instant estimate</a>, one faucet you supply <a href="/instant-estimate">an instant estimate</a>, and one small drywall patch <a href="/instant-estimate">an instant estimate</a>. Flat pricing for defined jobs like these is increasingly common.',
+        'Common jobs are priced as flat lines: one outlet or switch on its own is priced in the <a href="/instant-estimate">instant estimate</a>, one faucet you supply is priced in the <a href="/instant-estimate">instant estimate</a>, and one small drywall patch is priced in the <a href="/instant-estimate">instant estimate</a>. Flat pricing for defined jobs like these is increasingly common.',
     },
     {
       question: 'What does a drywall patch cost in Boise?',
       answer:
-        'In our instant estimate (November 2026), one small patch under 6 inches comes to a preliminary range from <a href="/instant-estimate">an instant estimate</a>, and one medium patch of 1 to 2 square feet <a href="/instant-estimate">an instant estimate</a>. A patch that needs full paint blending across the wall costs more than one hidden behind furniture.',
+        'In our instant estimate (November 2026), one small patch under 6 inches is priced in the <a href="/instant-estimate">instant estimate</a>, and one medium patch of 1 to 2 square feet is priced in the <a href="/instant-estimate">instant estimate</a>. A patch that needs full paint blending across the wall costs more than one hidden behind furniture.',
     },
     {
       question: 'Why do handymen have minimum charges?',
       answer:
-        'Driving to a house, loading tools, and handling billing costs a company roughly the same whether the visit lasts twenty minutes or three hours. A minimum charge covers that fixed cost: in our instant estimate one outlet or switch on its own comes to a preliminary range from <a href="/instant-estimate">an instant estimate</a>, and two on the same visit <a href="/instant-estimate">an instant estimate</a>. It is also why bundling several small tasks into one visit is the single best way to lower your cost per fix.',
+        'Driving to a house, loading tools, and handling billing costs a company roughly the same whether the visit lasts twenty minutes or three hours. A minimum charge covers that fixed cost: in our instant estimate one outlet or switch on its own is priced in the <a href="/instant-estimate">instant estimate</a>, and two on the same visit is priced in the <a href="/instant-estimate">instant estimate</a>. It is also why bundling several small tasks into one visit is the single best way to lower your cost per fix.',
     },
     {
       question: 'Is it cheaper to supply my own materials?',
@@ -77,7 +77,7 @@ export const whatSmallHomeRepairsCostBoise: BlogPostData = {
   ],
   content: `
 <h2 id="the-short-answer">The short answer</h2>
-<p><strong>In our instant estimate, one small repair on its own comes to a preliminary range from <a href="/instant-estimate">an instant estimate</a> for an outlet or switch and <a href="/instant-estimate">an instant estimate</a> for a faucet you supply, and nine common jobs on one list to <a href="/instant-estimate">an instant estimate</a> (November 2026).</strong> The average small job takes one to four hours. The interesting question is not the average but the spread, because the same drywall patch can cost more at one house than at another for reasons that are completely knowable in advance. This article walks through the preliminary ranges by task and the handful of factors that move a bill inside them.</p>
+<p><strong>In our instant estimate, one small repair on its own is priced in the <a href="/instant-estimate">instant estimate</a> for an outlet or switch and is priced in the <a href="/instant-estimate">instant estimate</a> for a faucet you supply, and nine common jobs on one list is priced in the <a href="/instant-estimate">instant estimate</a> (November 2026).</strong> The average small job takes one to four hours. The interesting question is not the average but the spread, because the same drywall patch can cost more at one house than at another for reasons that are completely knowable in advance. This article walks through the preliminary ranges by task and the handful of factors that move a bill inside them.</p>
 
 <h2 id="how-handymen-price">How handyman work is priced</h2>
 <p><strong>You will see two models in the valley: hourly plus materials, and flat rate per task.</strong> Hourly is the traditional model and is fair when the scope is genuinely unknown, like chasing an intermittent leak. Flat rate is better for defined jobs, a faucet swap, a ceiling fan replacement, a door adjustment, because you know the number before anyone starts and the company carries the risk of a slow job.</p>
@@ -86,15 +86,15 @@ export const whatSmallHomeRepairsCostBoise: BlogPostData = {
 <h2 id="typical-ranges">Typical ranges by task</h2>
 <p><strong>These are the preliminary ranges our instant estimate gives for one of each job, as of November 2026, not quotes.</strong> Every house is different, and access, materials, and finish level move each of them.</p>
 <ul>
-  <li><strong>Small drywall patch, under 6 inches:</strong> <a href="/instant-estimate">an instant estimate</a>; a medium patch of 1 to 2 square feet, <a href="/instant-estimate">an instant estimate</a>. See <a href="/services/drywall-repair">drywall repair and patching</a>.</li>
-  <li><strong>Adjusting a sticking door:</strong> <a href="/instant-estimate">an instant estimate</a>.</li>
-  <li><strong>Replacing a faucet you supply:</strong> <a href="/instant-estimate">an instant estimate</a>. Old corroded shutoff valves add to that, which is common in homes from the 1990s and earlier.</li>
-  <li><strong>Fixing a running toilet:</strong> <a href="/instant-estimate">an instant estimate</a>; replacing a toilet you supply, <a href="/instant-estimate">an instant estimate</a>.</li>
-  <li><strong>Swapping a light fixture you supply:</strong> <a href="/instant-estimate">an instant estimate</a>; installing a ceiling fan on an existing fan-rated box, <a href="/instant-estimate">an instant estimate</a>.</li>
+  <li><strong>Small drywall patch, under 6 inches:</strong> priced in the <a href="/instant-estimate">instant estimate</a>; a medium patch of 1 to 2 square feet is priced in the <a href="/instant-estimate">instant estimate</a>. See <a href="/services/drywall-repair">drywall repair and patching</a>.</li>
+  <li><strong>Adjusting a sticking door:</strong> priced in the <a href="/instant-estimate">instant estimate</a>.</li>
+  <li><strong>Replacing a faucet you supply:</strong> priced in the <a href="/instant-estimate">instant estimate</a>. Old corroded shutoff valves add to that, which is common in homes from the 1990s and earlier.</li>
+  <li><strong>Fixing a running toilet:</strong> priced in the <a href="/instant-estimate">instant estimate</a>; replacing a toilet you supply is priced in the <a href="/instant-estimate">instant estimate</a>.</li>
+  <li><strong>Swapping a light fixture you supply:</strong> priced in the <a href="/instant-estimate">instant estimate</a>; installing a ceiling fan on an existing fan-rated box is priced in the <a href="/instant-estimate">instant estimate</a>.</li>
   <li><strong>TV mounting:</strong> priced from your request and photos, because size, wall type, and cable concealment change the job. Our <a href="/blog/tv-mounting-and-anchoring-guide">TV mounting guide</a> breaks this down.</li>
-  <li><strong>Re-caulking a tub or shower:</strong> <a href="/instant-estimate">an instant estimate</a>.</li>
-  <li><strong>Repairing fence boards, one section:</strong> <a href="/instant-estimate">an instant estimate</a>; replacing a fence post, <a href="/instant-estimate">an instant estimate</a>, covered in detail in <a href="/blog/fence-repair-treasure-valley">fence repair in the Treasure Valley</a>.</li>
-  <li><strong>Cleaning gutters, one-story home:</strong> <a href="/instant-estimate">an instant estimate</a>.</li>
+  <li><strong>Re-caulking a tub or shower:</strong> priced in the <a href="/instant-estimate">instant estimate</a>.</li>
+  <li><strong>Repairing fence boards, one section:</strong> priced in the <a href="/instant-estimate">instant estimate</a>; replacing a fence post is priced in the <a href="/instant-estimate">instant estimate</a>, covered in detail in <a href="/blog/fence-repair-treasure-valley">fence repair in the Treasure Valley</a>.</li>
+  <li><strong>Cleaning gutters, one-story home:</strong> priced in the <a href="/instant-estimate">instant estimate</a>.</li>
 </ul>
 
 <h2 id="what-moves-the-number">What moves the number inside the range</h2>

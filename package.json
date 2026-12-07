@@ -33,7 +33,7 @@
     "images:versions": "node scripts/build-image-versions.mjs",
     "verify:instant-estimate": "node --import tsx --test tests/instant-estimate.test.ts tests/home-instant-estimate-block.test.ts",
     "verify:local-estimators": "node --import tsx --test tests/local-estimators-retired.test.ts tests/lead-confirmation-email.test.ts tests/consultation-form-clarity.test.ts",
-    "verify:published-prices": "node --import tsx --test tests/p5-published-figures.test.ts",
+    "verify:published-prices": "node --import tsx --test tests/p5-published-figures.test.ts tests/published-copy-sentences.test.ts",
     "verify:no-dollar-literals": "node scripts/ci/no-dollar-literals.mjs",
     "verify:replit-firewall": "node --import tsx --test tests/replit-firewall-lock.test.ts",
     "pricing:p5-figures": "node --experimental-strip-types scripts/pricing/p5-published-figures.mts",

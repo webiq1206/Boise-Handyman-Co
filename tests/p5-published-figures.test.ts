@@ -248,7 +248,7 @@ test('the cost guide table and the downloadable worksheet point at the instant e
     'Paint a room, walls, about 12 x 12 ft',
   ];
   for (const label of rows) {
-    assert.ok(guide.includes(`<tr><td>${label}</td><td><a href="/instant-estimate">an instant estimate</a></td></tr>`), `cost guide row: ${label}`);
+    assert.ok(guide.includes(`<tr><td>${label}</td><td><a href="/instant-estimate">See the instant estimate</a></td></tr>`), `cost guide row: ${label}`);
   }
   assert.doesNotMatch(guide, /TV mounting<\/td>/, 'the estimator does not price TV mounting, so the table does not either');
 
@@ -264,7 +264,7 @@ test('the cost guide table and the downloadable worksheet point at the instant e
     'Repair fence boards, one section',
     'Clean gutters, one-story home',
   ];
-  for (const label of pdfRows) assert.ok(pdf.includes(`['${label}', 'an instant estimate']`), `worksheet row: ${label}`);
+  for (const label of pdfRows) assert.ok(pdf.includes(`['${label}', 'See the instant estimate']`), `worksheet row: ${label}`);
   assert.match(pdf, /Preliminary ranges from our instant estimate \(November 2026\)/);
 });
 
