@@ -26,9 +26,8 @@ import {crmDeliveryEnabled,p5LeadIntakeTransport} from './p5LeadIntake.ts';
  * The `crm` channel is on only while `P5_CRM_DELIVERY` is `on` (`crm-disabled` otherwise), and only
  * for requests saved since the lead system began taking them (`PROJECT_REQUEST_LEADS_SINCE`;
  * `P5_REQUEST_LEADS_SINCE` sets another moment), so older requests the team already answered by
- * email do not arrive in HubSpot all at once. A [QA] request is delivered like any other, with
- * the marker kept on its name; only the customer confirmation to a reserved test mailbox is skipped.
- * A retry is safe: P5 keeps one lead per id.
+ * email do not arrive in HubSpot all at once. A [QA] name is a real request on this path. A retry
+ * is safe: P5 keeps one lead per id.
  *
  * The canonical review receiver (canonicalReviewTransport.ts) is not used by this runtime. It and
  * its gate (`INTAKE_RUNTIME_PROOF.crm`) are untouched.
@@ -54,10 +53,7 @@ export async function processIntakeDeliveries(limit=2,options?:{budgetMs?:number
 }
 /** How long the save request itself may spend delivering before the background driver takes over. */
 export const INTAKE_INLINE_BUDGET_MS=8_000;
-/**
- * Deliver during the save, then keep the self-triggered driver as the fallback.
- * A channel that finished is not sent again. A channel this pass did not start stays pending for the driver.
- */
+/** Deliver during the save, then keep the self-triggered driver as the fallback. */
 export async function deliverSavedIntake():Promise<void>{
  try{await processIntakeDeliveries(3,{budgetMs:INTAKE_INLINE_BUDGET_MS,timeoutMs:7_000});}
  catch(error){console.error(`[p5-intake] inline delivery stopped: ${error instanceof Error?error.message:error}`);}

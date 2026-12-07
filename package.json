@@ -33,7 +33,9 @@
     "images:versions": "node scripts/build-image-versions.mjs",
     "verify:instant-estimate": "node --import tsx --test tests/instant-estimate.test.ts tests/home-instant-estimate-block.test.ts",
     "verify:local-estimators": "node --import tsx --test tests/local-estimators-retired.test.ts tests/lead-confirmation-email.test.ts tests/consultation-form-clarity.test.ts",
-    "verify:published-prices": "node --import tsx --test tests/p5-published-figures.test.ts",
+    "verify:published-prices": "node --import tsx --test tests/p5-published-figures.test.ts tests/published-copy-sentences.test.ts",
+    "verify:no-dollar-literals": "node scripts/ci/no-dollar-literals.mjs",
+    "verify:replit-firewall": "node --import tsx --test tests/replit-firewall-lock.test.ts",
     "pricing:p5-figures": "node --experimental-strip-types scripts/pricing/p5-published-figures.mts",
     "verify:one-team-email": "node --import tsx --test tests/p5-one-team-email.test.ts tests/p5-intake-bridge.test.ts tests/consultation-details.test.ts",
     "resources:generate": "node --import tsx scripts/generate-resource-pdfs.ts",
@@ -48,7 +50,7 @@
     "brand:preview": "node scripts/brand/generate-brand-assets.mjs --preview",
     "images:optimize": "node scripts/optimize-marketing-images-sharp.mjs",
     "verify:p5-shared": "node --import tsx --test tests/p5-shared-engine.test.ts tests/p5-review-schema.test.mjs tests/warranty-support.test.ts",
-    "prebuild": "npm run verify:db-safety && npm run verify:p5-shared && npm run verify:no-em-dash && npm run verify:response-language && npm run verify:metadata-fit && npm run verify:family-chrome && npm run verify:instant-estimate && npm run verify:local-estimators && npm run verify:published-prices && npm run verify:landing-heroes && npm run verify:one-team-email && npm run verify:service-areas && npm run verify:estimate && npm run verify:golden && npm run verify:lead-payload && npm run verify:estimate-delivery && npm run verify:re10 && npm run verify:re10-delivery && npm run links:generate && npm run audit:links && npm run verify:section-links && npm run verify:redirect-collisions && npm run resources:generate && npm run verify:content && npm run verify:images && npm run verify:image-paths && npm run verify:llms && npm run verify:estimator-recovery && npm run verify:accepted-lead",
+    "prebuild": "npm run verify:db-safety && npm run verify:p5-shared && npm run verify:no-em-dash && npm run verify:response-language && npm run verify:metadata-fit && npm run verify:family-chrome && npm run verify:instant-estimate && npm run verify:local-estimators && npm run verify:published-prices && npm run verify:no-dollar-literals && npm run verify:replit-firewall && npm run verify:landing-heroes && npm run verify:one-team-email && npm run verify:service-areas && npm run verify:estimate && npm run verify:golden && npm run verify:lead-payload && npm run verify:estimate-delivery && npm run verify:re10 && npm run verify:re10-delivery && npm run links:generate && npm run audit:links && npm run verify:section-links && npm run verify:redirect-collisions && npm run resources:generate && npm run verify:content && npm run verify:images && npm run verify:image-paths && npm run verify:llms && npm run verify:estimator-recovery && npm run verify:accepted-lead",
     "backlink:score": "node backlink-engine/src/score.mjs",
     "backlink:run": "node backlink-engine/src/run.mjs",
     "backlink:preflight": "node backlink-engine/src/preflight.mjs",
@@ -126,7 +128,6 @@
     "lru-cache": "^11.2.2",
     "lucide-react": "^0.453.0",
     "mammoth": "^1.12.2",
-    "memoizee": "^0.4.17",
     "next": "15.5.28",
     "next-themes": "^0.4.6",
     "openai": "^6.9.1",
@@ -161,7 +162,6 @@
     "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/typography": "^0.5.15",
     "@types/leaflet": "^1.9.21",
-    "@types/memoizee": "^0.4.12",
     "@types/node": "20.16.11",
     "@types/react": "^18.3.11",
     "@types/react-dom": "^18.3.1",
@@ -177,6 +177,12 @@
     "typescript": "5.6.3"
   },
   "overrides": {
-    "cross-spawn": "^7.1.2"
+    "cross-spawn": "^7.1.2",
+    "@google-cloud/storage": {
+      "p-limit": "2.3.0"
+    },
+    "p-locate": {
+      "p-limit": "2.3.0"
+    }
   }
 }

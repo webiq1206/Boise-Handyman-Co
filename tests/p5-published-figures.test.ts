@@ -24,7 +24,6 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
-import { minimumVisitCharge } from '../shared/estimateEngine';
 
 type Range = { low: number; high: number; label: string; inputs: { tasks: Record<string, number> } };
 type Figures = {
@@ -140,8 +139,6 @@ const NOT_OUR_PRICE: Record<string, Array<{ text: string; why: string }>> = {
 const stripComments = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
 const AMOUNT = String.raw`\d{1,3}(?:,\d{3})+|\d+`;
 const FIGURE = new RegExp(String.raw`\$(${AMOUNT})(?:\.\d+)?(?:\s+to\s+\$(${AMOUNT}))?`, 'g');
-const HOURLY = /^\s*(?:an hour|per hour|\/hr|-per-hour|an hr)/;
-
 const allowedRanges = new Set<string>([
   ...Object.values(figures.tasks).map(range),
   ...Object.values(figures.lists).map(range),
@@ -186,20 +183,19 @@ test('the figures file states its inputs: handyman brand, labor at $95 an hour, 
   for (const [id, t] of Object.entries(figures.tasks)) assert.deepEqual(t.inputs.tasks, { [id]: 1 }, `${id} is one of the task on its own`);
 });
 
-test('every dollar range in published copy is an instant estimate range from the JSON', () => {
+test('published copy does not embed a frozen job price', () => {
+  // Jared, 4 December 2026 (t2199u): a page must not freeze a selling price.
+  // Permit fees, retail parts and the budgeting rule stay on the allowlist.
   const problems: string[] = [];
   for (const file of COPY_FILES) {
     if (!existsSync(file)) continue;
     const { text, found } = figuresIn(file);
     for (const f of found) {
-      if (f.isRange && allowedRanges.has(f.text)) continue;
-      if (!f.isRange && f.value === figures.inputs.laborRatePerHour && HOURLY.test(f.after)) continue;
-      if (!f.isRange && file === 'app/terms-of-service/page.tsx' && f.value === minimumVisitCharge('standard') && text.startsWith(f.text + ' minimum per visit', f.at)) continue;
       if (inAllowlist(file, text, f.at)) continue;
-      problems.push(`${file}: ${f.text}${f.after.slice(0, 8)}`);
+      problems.push(`${file}: ${f.text}${f.after.slice(0, 12)}`);
     }
   }
-  assert.deepEqual(problems, [], 'a figure that is not in p5PublishedFigures.json (re-run the script, or name the job the estimator prices)');
+  assert.deepEqual(problems, [], 'remove the figure and link to /instant-estimate');
 });
 
 test('no market hourly band, and the only hourly figure is the rate the estimator uses', () => {
@@ -233,40 +229,42 @@ test('copy that carries an estimator figure says it is a preliminary instant est
   }
 });
 
-test('the cost guide table and the downloadable worksheet show the JSON figures', () => {
+test('the cost guide table and the downloadable worksheet point at the instant estimate', () => {
   const guide = readFileSync('shared/content/pillars/boise-home-repair-cost-guide.ts', 'utf8');
-  const rows: Array<[string, string]> = [
-    ['Small drywall patch, under 6 inches', 'patch-small'],
-    ['Medium drywall patch, 1 to 2 square feet', 'patch-medium'],
-    ['Adjust a sticking door', 'door-adjust'],
-    ['Replace a faucet you supply', 'faucet'],
-    ['Fix a running toilet', 'toilet-repair'],
-    ['Replace a garbage disposal you supply', 'disposal'],
-    ['Replace an outlet or switch', 'outlet'],
-    ['Swap a light fixture you supply', 'light'],
-    ['Install a ceiling fan on an existing fan-rated box', 'fan'],
-    ['Re-caulk a tub or shower', 'caulk-tub'],
-    ['Repair fence boards, one section', 'fence-boards'],
-    ['Replace a fence post', 'fence-post'],
-    ['Clean gutters, one-story home', 'gutters-1'],
-    ['Paint a room, walls, about 12 x 12 ft', 'paint-room'],
+  const rows = [
+    'Small drywall patch, under 6 inches',
+    'Medium drywall patch, 1 to 2 square feet',
+    'Adjust a sticking door',
+    'Replace a faucet you supply',
+    'Fix a running toilet',
+    'Replace a garbage disposal you supply',
+    'Replace an outlet or switch',
+    'Swap a light fixture you supply',
+    'Install a ceiling fan on an existing fan-rated box',
+    'Re-caulk a tub or shower',
+    'Repair fence boards, one section',
+    'Replace a fence post',
+    'Clean gutters, one-story home',
+    'Paint a room, walls, about 12 x 12 ft',
   ];
-  for (const [label, id] of rows) assert.ok(guide.includes(`<tr><td>${label}</td><td>${task(id)}</td></tr>`), `cost guide row: ${label}`);
+  for (const label of rows) {
+    assert.ok(guide.includes(`<tr><td>${label}</td><td><a href="/instant-estimate">See the instant estimate</a></td></tr>`), `cost guide row: ${label}`);
+  }
   assert.doesNotMatch(guide, /TV mounting<\/td>/, 'the estimator does not price TV mounting, so the table does not either');
 
   const pdf = readFileSync('shared/resourcePdfContent.ts', 'utf8');
-  const pdfRows: Array<[string, string]> = [
-    ['Small drywall patch, under 6 inches', 'patch-small'],
-    ['Replace a faucet you supply', 'faucet'],
-    ['Fix a running toilet', 'toilet-repair'],
-    ['Replace an outlet or switch', 'outlet'],
-    ['Ceiling fan, existing fan-rated box', 'fan'],
-    ['Adjust a sticking door', 'door-adjust'],
-    ['Re-caulk a tub or shower', 'caulk-tub'],
-    ['Repair fence boards, one section', 'fence-boards'],
-    ['Clean gutters, one-story home', 'gutters-1'],
+  const pdfRows = [
+    'Small drywall patch, under 6 inches',
+    'Replace a faucet you supply',
+    'Fix a running toilet',
+    'Replace an outlet or switch',
+    'Ceiling fan, existing fan-rated box',
+    'Adjust a sticking door',
+    'Re-caulk a tub or shower',
+    'Repair fence boards, one section',
+    'Clean gutters, one-story home',
   ];
-  for (const [label, id] of pdfRows) assert.ok(pdf.includes(`['${label}', '${task(id)}']`), `worksheet row: ${label}`);
+  for (const label of pdfRows) assert.ok(pdf.includes(`['${label}', 'See the instant estimate']`), `worksheet row: ${label}`);
   assert.match(pdf, /Preliminary ranges from our instant estimate \(November 2026\)/);
 });
 
@@ -277,8 +275,9 @@ test('the pages people search for prices on carry the estimator figures', async 
   for (const page of [handymanPricesBoise, whatSmallHomeRepairsCostBoise, boiseHomeRepairCostGuide]) {
     const faqText = page.faqs.map((f: { answer: string }) => f.answer).join(' ');
     // The FAQ answers are the FAQPage structured data, so the schema carries the same figures.
-    assert.ok(faqText.includes(task('outlet')), `${page.slug}: FAQ names the outlet range`);
-    assert.ok(`${page.quickAnswer} ${page.content}`.includes(task('faucet')), `${page.slug}: names the faucet range`);
+    assert.equal(faqText.includes(task('outlet')), false, `${page.slug}: FAQ does not freeze the outlet range`);
+    assert.equal(`${page.quickAnswer} ${page.content}`.includes(task('faucet')), false, `${page.slug}: does not freeze the faucet range`);
+    assert.match(`${faqText} ${page.quickAnswer} ${page.content}`, /instant-estimate|instant estimate/);
   }
 });
 
