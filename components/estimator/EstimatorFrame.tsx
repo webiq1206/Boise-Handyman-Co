@@ -10,8 +10,8 @@
  * into this repository.
  *
  * What this file does, and nothing more:
- *   - passes the campaign tags and the page the visitor is on, so the lead is
- *     attributed to this site and this page;
+ *   - passes the visitor's consent state and (only when affirmatively
+ *     consented, without GPC or QA suppression) the campaign tags and page;
  *   - tells the estimator how much room the screen has, so each question fits
  *     the screen with nothing below the fold;
  *   - makes the frame exactly as tall as the estimator's content;
@@ -37,6 +37,21 @@ export type EstimatorEventDetail = { name: string; brand: string; project: strin
 function rememberedTrackingAllowed(): boolean {
   try { return window.sessionStorage.getItem("p5_analytics_disabled") !== "1"; }
   catch { return false; }
+}
+
+/** Affirmative advertising consent check, default denied, honoring GPC and QA suppression. */
+function estimatorConsentAllowed(): boolean {
+  if (typeof navigator !== "undefined") {
+    if (navigator.webdriver === true) return false;
+    if ((navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true) return false;
+  }
+  if (!rememberedTrackingAllowed()) return false;
+  const consent = (window as Window & { p5Consent?: Record<string, string> }).p5Consent;
+  return (
+    consent?.ad_storage === "granted" &&
+    consent?.ad_user_data === "granted" &&
+    consent?.analytics_storage === "granted"
+  );
 }
 
 function remembered(key: string): Record<string, unknown> {
@@ -65,16 +80,16 @@ export default function EstimatorFrame({ brand, project = null, title, headerOff
   const [height, setHeight] = useState(640);
 
   // The address is built in the browser, because it carries the visitor's
-  // campaign tags and the page they are on.
+  // consent state and (only when consented) campaign tags.
   useEffect(() => {
     const here = new URLSearchParams(window.location.search);
     const query = new URLSearchParams({ brand });
     const chosen = project ?? here.get("project");
     if (chosen && /^[a-z0-9-]{1,40}$/.test(chosen)) query.set("project", chosen);
+    // Default optional tracking to denied until an affirmative choice.
+    const allowed = estimatorConsentAllowed();
+    query.set("consent", allowed ? "granted" : "denied");
     // Do not blend the previous ad's click ID with a new campaign.
-    const consent = (window as Window & { p5Consent?: Record<string, string> }).p5Consent;
-    const allowed = consent?.ad_storage !== "denied" && consent?.ad_user_data !== "denied" &&
-      consent?.analytics_storage !== "denied" && rememberedTrackingAllowed();
     const current = CAMPAIGN_KEYS.some((key) => here.has(key));
     const latest: Record<string, unknown> = allowed && !current ? remembered("p5_attribution_latest_v1") : {};
     const first: Record<string, unknown> = allowed ? remembered("p5_attribution_first_v1") : {};
@@ -101,6 +116,11 @@ export default function EstimatorFrame({ brand, project = null, title, headerOff
     let moved = false;
     const room = () => Math.max(480, window.innerHeight - headerOffset);
     const sendRoom = () => frame.current?.contentWindow?.postMessage({ type: "p5-estimator-viewport", height: room() }, ESTIMATOR_ORIGIN);
+    const sendConsent = () =>
+      frame.current?.contentWindow?.postMessage(
+        { type: "p5-consent-update", consent: estimatorConsentAllowed() ? "granted" : "denied" },
+        ESTIMATOR_ORIGIN,
+      );
 
     const onMessage = (event: MessageEvent) => {
       // Only the estimator, in this frame, is listened to.
@@ -109,6 +129,7 @@ export default function EstimatorFrame({ brand, project = null, title, headerOff
       if (!data || typeof data !== "object") return;
       if (data.type === "p5-estimator-ready") {
         sendRoom();
+        sendConsent();
       } else if (data.type === "p5-estimator-height" && typeof data.height === "number" && Number.isFinite(data.height)) {
         setHeight(Math.min(20000, Math.max(480, Math.ceil(data.height))));
       } else if (data.type === "p5-estimator-step") {
@@ -127,9 +148,11 @@ export default function EstimatorFrame({ brand, project = null, title, headerOff
 
     window.addEventListener("message", onMessage);
     window.addEventListener("resize", sendRoom);
+    window.addEventListener("p5:consent", sendConsent);
     return () => {
       window.removeEventListener("message", onMessage);
       window.removeEventListener("resize", sendRoom);
+      window.removeEventListener("p5:consent", sendConsent);
     };
   }, [brand, headerOffset]);
 

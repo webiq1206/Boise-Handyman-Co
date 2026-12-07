@@ -17,6 +17,8 @@ import { GoogleAnalytics } from '@/components/GoogleAnalytics'
 import { MetaPixel } from '@/components/MetaPixel'
 import { MicrosoftClarity } from '@/components/MicrosoftClarity'
 import { clarityFormMaskScript } from '@/lib/clarityFormMask'
+import { advertisingConsentBootstrapScript } from '@/lib/advertisingConsent'
+import { AdvertisingConsentBanner } from '@/components/AdvertisingConsentBanner'
 import { ConversionTracking } from '@/components/ConversionTracking'
 import { AssistantWidget } from '@/components/assistant/AssistantWidget'
 import { SiteBusinessSchema } from '@/components/seo/SiteBusinessSchema'
@@ -169,8 +171,14 @@ export default function RootLayout({
             <SiteActionBar />
           </div></ApprovedShell>
           <Toaster />
+          <AdvertisingConsentBanner />
           <AssistantWidget />
         </Providers>
+        <Script
+          id="p5-consent-default"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: advertisingConsentBootstrapScript() }}
+        />
         <GoogleAnalytics />
         <MetaPixel />
         <Script

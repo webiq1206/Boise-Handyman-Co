@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import { PrivacyChoicesButton } from "@/components/PrivacyChoicesButton";
 import { isAdFunnelPath } from "@/lib/adLandingPaths";
 import { isEstimatorPath } from "@/lib/p5/estimatorRoutes";
 
@@ -17,6 +18,7 @@ function FunnelFooter() {
         <Link href="/terms-of-service" className="underline underline-offset-2 hover:text-foreground">
           Terms
         </Link>
+        <PrivacyChoicesButton className="underline underline-offset-2 hover:text-foreground cursor-pointer bg-transparent border-0 p-0" />
       </p>
     </footer>
   );

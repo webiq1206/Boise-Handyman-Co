@@ -29,7 +29,7 @@ const tags = (async () => {
   return { metaProps, clarityProps, metaCode: metaProps.children as string, clarityCode: clarityProps.dangerouslySetInnerHTML!.__html };
 })();
 
-function sandbox(readyState: 'loading' | 'interactive' | 'complete') {
+function sandbox(readyState: 'loading' | 'interactive' | 'complete', consented = true, opts: { gpc?: boolean; webdriver?: boolean; disabled?: boolean } = {}) {
   const listeners = new Map<string, Set<() => void>>();
   const inserted: { src: string }[] = [];
   const timers: { fn: () => void; ms: number }[] = [];
@@ -41,6 +41,13 @@ function sandbox(readyState: 'loading' | 'interactive' | 'complete') {
   };
   const ctx: Record<string, unknown> = {
     document,
+    navigator: { webdriver: !!opts.webdriver, globalPrivacyControl: !!opts.gpc },
+    sessionStorage: {
+      getItem: (key: string) => (opts.disabled && key === 'p5_analytics_disabled' ? '1' : null),
+    },
+    p5Consent: consented
+      ? { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted', status: 'granted', gpc: false }
+      : { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', status: 'unset', gpc: !!opts.gpc },
     addEventListener: (type: string, fn: () => void) => {
       if (!listeners.has(type)) listeners.set(type, new Set());
       listeners.get(type)!.add(fn);

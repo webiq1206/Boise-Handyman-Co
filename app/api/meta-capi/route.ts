@@ -1,24 +1,34 @@
 import { NextResponse } from 'next/server';
 import { createHash } from 'crypto';
 import { handymanServerDataset } from '@/lib/metaDataset';
+import { AD_CONSENT_COOKIE, sanitizeEventSourceUrl } from '@/lib/advertisingConsent';
 
 /**
  * Meta Conversions API (server-side) endpoint.
  *
  * The browser Pixel (components/MetaPixel.tsx) fires each event with an
- * `eventID`; lib/analytics.ts posts the SAME eventID here, and this route sends
+ * eventID; lib/analytics.ts posts the SAME eventID here, and this route sends
  * the event server-to-server to Meta's Graph API. Meta deduplicates the two by
  * (event_name + event_id), so a single conversion is counted once while the
  * server copy recovers the signal that ad blockers / ITP strip from the browser.
  *
- * No-ops silently unless META_CAPI_ACCESS_TOKEN + a dataset id are configured,
- * so the client never sees an error before setup is complete.
+ * Server-side enforcement:
+ * - Honors Sec-GPC: 1 (Global Privacy Control).
+ * - Requires affirmative consent (body.consent === 'granted', and cookie must
+ *   not be 'denied'). Default is denied.
+ * - Honors test suppression (x-p5-analytics-disabled: 1 or body.testSuppressed).
+ * - Deduplicates repeated (eventName + eventId) deliveries in memory.
+ * - Strips URL query params/hashes and never logs customer payloads or tokens.
+ * - No-ops silently unless META_CAPI_ACCESS_TOKEN + a dataset id are configured.
  */
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 const GRAPH_VERSION = 'v21.0';
+const DEDUPE_TTL_MS = 10 * 60 * 1000;
+const DEDUPE_MAX_ENTRIES = 500;
+const recentEventIds = new Map<string, number>();
 
 const sha256 = (v: string) => createHash('sha256').update(v).digest('hex');
 
@@ -34,11 +44,35 @@ function hashPhone(phone?: unknown): string | undefined {
   return p ? sha256(p) : undefined;
 }
 
+function readConsentCookie(cookieHeader: string | null): string | undefined {
+  if (!cookieHeader) return undefined;
+  const match = cookieHeader.match(new RegExp(`(?:^|; )${AD_CONSENT_COOKIE}=([^;]*)`));
+  return match ? decodeURIComponent(match[1]) : undefined;
+}
+
+function claimEventKey(key: string): boolean {
+  const now = Date.now();
+  const prev = recentEventIds.get(key);
+  if (prev && now - prev < DEDUPE_TTL_MS) return false;
+  if (recentEventIds.size >= DEDUPE_MAX_ENTRIES) {
+    for (const [k, ts] of recentEventIds) {
+      if (now - ts >= DEDUPE_TTL_MS) recentEventIds.delete(k);
+    }
+    if (recentEventIds.size >= DEDUPE_MAX_ENTRIES) {
+      const oldest = recentEventIds.keys().next().value;
+      if (oldest) recentEventIds.delete(oldest);
+    }
+  }
+  recentEventIds.set(key, now);
+  return true;
+}
+
 export async function POST(req: Request) {
-  const token = process.env.META_CAPI_ACCESS_TOKEN;
-  const datasetId = handymanServerDataset(process.env.META_DATASET_ID, process.env.NEXT_PUBLIC_META_PIXEL_ID);
-  if (!token || !datasetId) {
-    return NextResponse.json({ ok: true, skipped: 'capi-not-configured' });
+  if (req.headers.get('sec-gpc') === '1') {
+    return NextResponse.json({ ok: true, skipped: 'gpc' });
+  }
+  if (req.headers.get('x-p5-analytics-disabled') === '1') {
+    return NextResponse.json({ ok: true, skipped: 'test-suppressed' });
   }
 
   let body: Record<string, unknown>;
@@ -48,8 +82,28 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: 'bad-json' }, { status: 400 });
   }
 
+  if (body.testSuppressed === true) {
+    return NextResponse.json({ ok: true, skipped: 'test-suppressed' });
+  }
+
+  const cookieConsent = readConsentCookie(req.headers.get('cookie'));
+  if (cookieConsent === 'denied' || body.consent !== 'granted') {
+    return NextResponse.json({ ok: true, skipped: 'consent-denied' });
+  }
+
   const eventName = typeof body.eventName === 'string' ? body.eventName : '';
   if (!eventName) return NextResponse.json({ ok: false, error: 'missing-event' }, { status: 400 });
+
+  const token = process.env.META_CAPI_ACCESS_TOKEN;
+  const datasetId = handymanServerDataset(process.env.META_DATASET_ID, process.env.NEXT_PUBLIC_META_PIXEL_ID);
+  if (!token || !datasetId) {
+    return NextResponse.json({ ok: true, skipped: 'capi-not-configured' });
+  }
+
+  const eventId = typeof body.eventId === 'string' && body.eventId ? body.eventId.slice(0, 128) : undefined;
+  if (eventId && !claimEventKey(`${eventName}:${eventId}`)) {
+    return NextResponse.json({ ok: true, skipped: 'duplicate' });
+  }
 
   const userDataIn = (body.userData ?? {}) as { email?: unknown; phone?: unknown };
   const ipRaw = req.headers.get('x-forwarded-for') || '';
@@ -72,8 +126,9 @@ export async function POST(req: Request) {
     action_source: typeof body.actionSource === 'string' ? body.actionSource : 'website',
     user_data,
   };
-  if (typeof body.eventId === 'string' && body.eventId) event.event_id = body.eventId;
-  if (typeof body.eventSourceUrl === 'string' && body.eventSourceUrl) event.event_source_url = body.eventSourceUrl;
+  if (eventId) event.event_id = eventId;
+  const cleanSourceUrl = sanitizeEventSourceUrl(body.eventSourceUrl);
+  if (cleanSourceUrl) event.event_source_url = cleanSourceUrl;
   if (body.customData && typeof body.customData === 'object') event.custom_data = body.customData;
 
   const payload: Record<string, unknown> = { data: [event] };
@@ -89,14 +144,13 @@ export async function POST(req: Request) {
       },
     );
     if (!res.ok) {
-      const text = await res.text().catch(() => '');
-      // Log for debugging; never surface Meta's error (or token) to the client.
-      console.error('[meta-capi]', res.status, text.slice(0, 400));
+      // Log status only; never log customer fields, response payloads, or tokens.
+      console.error('[meta-capi]', res.status);
       return NextResponse.json({ ok: false }, { status: 200 });
     }
     return NextResponse.json({ ok: true });
-  } catch (e) {
-    console.error('[meta-capi] fetch failed', (e as Error).message);
+  } catch {
+    console.error('[meta-capi] fetch failed');
     return NextResponse.json({ ok: false }, { status: 200 });
   }
 }

@@ -1,4 +1,5 @@
 import { ContractorCredential } from "@/components/ContractorCredential";
+import { PrivacyChoicesButton } from "@/components/PrivacyChoicesButton";
 import { SiteFooter } from "@/components/family/SiteFooter";
 
 /**
@@ -23,9 +24,14 @@ export function Footer() {
     <SiteFooter
       hideRegistration
       brandExtra={
-        <p className="fam-footer-credential">
-          <ContractorCredential showHolder linkClassName="fam-footer-credential-link" />
-        </p>
+        <>
+          <p className="fam-footer-credential">
+            <ContractorCredential showHolder linkClassName="fam-footer-credential-link" />
+          </p>
+          <p className="fam-footer-credential">
+            <PrivacyChoicesButton className="fam-footer-credential-link underline underline-offset-2 cursor-pointer bg-transparent border-0 p-0 text-left" />
+          </p>
+        </>
       }
     />
   );

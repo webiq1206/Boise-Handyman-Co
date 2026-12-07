@@ -4,11 +4,14 @@ import { estimatorLeadGa4Params, trackGoogleAdsLeadConversion } from "../lib/goo
 
 type Call = unknown[];
 
-function install(): Call[] {
+function install(consented = true): Call[] {
   const calls: Call[] = [];
   const store = new Map<string, string>();
   (globalThis as { window?: unknown }).window = {
     location: { pathname: "/estimate" },
+    p5Consent: consented
+      ? { ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted", analytics_storage: "granted", status: "granted", gpc: false }
+      : { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied", status: "unset", gpc: false },
     sessionStorage: {
       getItem: (key: string) => store.get(key) ?? null,
       setItem: (key: string, value: string) => void store.set(key, value),

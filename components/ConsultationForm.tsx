@@ -370,9 +370,9 @@ export function ConsultationForm({
         typeof json.requestId === "string" && typeof json.token === "string"
           ? { requestId: json.requestId, inquiryId: id, token: json.token }
           : null;
-      return { ...receipt, followUp: next };
+      return { ...receipt, inquiryId: id, followUp: next };
     },
-    onSuccess: (response: { accepted?: boolean; followUp: FollowUp | null }, variables) => {
+    onSuccess: (response: { accepted?: boolean; replayed?: boolean; inquiryId?: string; followUp: FollowUp | null }, variables) => {
       setSuccess(true);
       setFollowUp(response.followUp);
       clearDraft();
@@ -381,18 +381,22 @@ export function ConsultationForm({
       } catch {
         /* Optional browser storage must not hide a saved receipt. */
       }
-      if (response.accepted) {
+      if (response.accepted && !response.replayed) {
+        const dedupeKey = response.inquiryId ? `conv_${response.inquiryId}` : undefined;
         markEstimatorCompleted("consultation");
-        trackAcceptedLeadConversion({ projectType: variables.projectType });
-        trackEvent("generate_lead", {
-          form: "consultation",
-          project_type: variables.projectType,
-          has_estimate: false,
-        });
-        trackMetaEvent("Lead", {
-          content_name: variables.projectType,
-          content_category: "consultation_request",
-        });
+        const sent = trackAcceptedLeadConversion({ projectType: variables.projectType }, dedupeKey);
+        if (sent || !dedupeKey) {
+          trackEvent("generate_lead", {
+            form: "consultation",
+            project_type: variables.projectType,
+            has_estimate: false,
+            ...(dedupeKey ? { event_id: dedupeKey } : {}),
+          });
+          trackMetaEvent("Lead", {
+            content_name: variables.projectType,
+            content_category: "consultation_request",
+          });
+        }
       }
     },
     onError: () => {

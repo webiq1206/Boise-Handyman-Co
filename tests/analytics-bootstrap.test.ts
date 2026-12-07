@@ -4,14 +4,28 @@ import vm from 'node:vm';
 import { googleTagBootstrap } from '../lib/analyticsBootstrap.ts';
 
 const options = { hostname: 'example.com', measurementId: 'G-EXAMPLE', adsId: 'AW-EXAMPLE', phoneConversionLabel: 'PHONE', phoneNumber: '(208) 477-1169' };
-function browser(hostname: string, webdriver = false, disabled = false) {
+function browser(hostname: string, webdriver = false, disabled = false, consented = true, gpc = false) {
   const nodes: Record<string, unknown>[] = [];
   const storage = new Map(disabled ? [['p5_analytics_disabled', '1']] : []);
-  const window = { location: { hostname, pathname: '/quote' }, dataLayer: [['event', 'queued_before_load']] };
-  const context = vm.createContext({ window, navigator: { webdriver }, sessionStorage: {
-    getItem: (key: string) => storage.get(key), setItem: (key: string, value: string) => storage.set(key, value),
-  }, document: { getElementById: (id: string) => nodes.find(n => n.id === id), createElement: () => ({}), head: { appendChild: (n: Record<string, unknown>) => nodes.push(n) } } });
-  return { nodes, window, context, storage };
+  const listeners = new Map<string, Set<() => void>>();
+  const window: Record<string, unknown> = {
+    location: { hostname, pathname: '/quote', search: '' },
+    dataLayer: [['event', 'queued_before_load']],
+    p5Consent: consented
+      ? { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted', status: 'granted', gpc: false }
+      : { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', status: 'unset', gpc },
+    addEventListener: (type: string, fn: () => void) => {
+      if (!listeners.has(type)) listeners.set(type, new Set());
+      listeners.get(type)!.add(fn);
+    },
+  };
+  const context = vm.createContext({ window, navigator: { webdriver, globalPrivacyControl: gpc }, sessionStorage: {
+    getItem: (key: string) => storage.get(key) ?? null,
+    setItem: (key: string, value: string) => storage.set(key, value),
+    removeItem: (key: string) => storage.delete(key),
+  }, document: { referrer: '', getElementById: (id: string) => nodes.find(n => n.id === id), createElement: () => ({}), head: { appendChild: (n: Record<string, unknown>) => nodes.push(n) } } });
+  const fire = (type: string) => [...(listeners.get(type) ?? [])].forEach((fn) => fn());
+  return { nodes, window: window as { dataLayer: unknown[][] } & Record<string, unknown>, context, storage, fire };
 }
 
 test('real apex and www visitors load one tag and preserve conversion configuration', () => {

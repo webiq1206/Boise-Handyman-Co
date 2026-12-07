@@ -81,6 +81,8 @@ export function estimatorLeadGa4Params(ctx: LeadContext, dedupeKey?: string): Re
   };
 }
 
+import { hasAdvertisingConsent } from "./advertisingConsent";
+
 const sentLeadKeys = new Set<string>();
 
 /**
@@ -89,6 +91,7 @@ const sentLeadKeys = new Set<string>();
  */
 export function trackGoogleAdsLeadConversion(ctx: LeadContext = {}, dedupeKey?: string, acceptance?: { accepted?: boolean }): boolean {
   if (typeof window === "undefined") return false;
+  if (!adsClickAllowed()) return false;
   // The shared estimator passes whether the request was accepted. Only an accepted one counts as a lead.
   const estimatorKey = !!dedupeKey && (dedupeKey.startsWith("intake:") || dedupeKey.startsWith("estimator:"));
   if (acceptance && estimatorKey && acceptance.accepted !== true) return false;
@@ -117,15 +120,10 @@ export function trackGoogleAdsLeadConversion(ctx: LeadContext = {}, dedupeKey?: 
   return true;
 }
 
-/** Same visitor gates as the tag bootstrap: no tag, a webdriver, or the QA disable flag. */
+/** Same visitor gates as the tag bootstrap: affirmative consent, no GPC, no webdriver, no QA disable flag. */
 function adsClickAllowed(): boolean {
   if (typeof window === "undefined") return false;
-  if (typeof navigator !== "undefined" && navigator.webdriver === true) return false;
-  try {
-    if (window.sessionStorage.getItem("p5_analytics_disabled") === "1") return false;
-  } catch {
-    // The bootstrap still loads the tag when storage throws.
-  }
+  if (!hasAdvertisingConsent(window)) return false;
   const gtag = (window as unknown as { gtag?: unknown }).gtag;
   return typeof gtag === "function";
 }

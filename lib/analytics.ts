@@ -1,25 +1,40 @@
 /**
- * Thin, safe wrapper over gtag for conversion events. GA is loaded via
- * @next/third-parties, which exposes window.gtag once ready; if it is not
- * present (GA disabled, blocked, or SSR) the call is a no-op.
+ * Thin, safe wrapper over gtag and Meta Pixel/CAPI for conversion events.
+ * Every optional event requires affirmative advertising consent (default
+ * denied), respects Global Privacy Control, and respects webdriver and QA
+ * suppression. Never pass PII here.
  */
-import { googleAdsLeadParams, type GoogleAdsLeadParams, type LeadContext } from "@/lib/googleAdsConversion";
+import {
+  googleAdsLeadParams,
+  trackGoogleAdsLeadConversion,
+  type GoogleAdsLeadParams,
+  type LeadContext,
+} from "./googleAdsConversion";
+import { hasAdvertisingConsent, sanitizeEventSourceUrl } from "./advertisingConsent";
 
 type GtagParams = Record<string, string | number | boolean | undefined>;
 
+const sentMetaKeys = new Set<string>();
+
 export function trackEvent(name: string, params: GtagParams = {}): void {
   if (typeof window === 'undefined') return;
+  if (!hasAdvertisingConsent(window)) return;
   const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
   if (typeof gtag !== 'function') return;
   gtag('event', name, params);
 }
 
 /** Google Ads conversion: only call after the API confirms a new durable lead. */
-export function trackAcceptedLeadConversion(context: LeadContext = {}): void {
-  if (typeof window === "undefined") return;
+export function trackAcceptedLeadConversion(context: LeadContext = {}, dedupeKey?: string): boolean {
+  if (typeof window === "undefined") return false;
+  if (!hasAdvertisingConsent(window)) return false;
+  if (dedupeKey) {
+    return trackGoogleAdsLeadConversion(context, dedupeKey);
+  }
   const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
-  if (typeof gtag !== "function") return;
+  if (typeof gtag !== "function") return false;
   gtag("event", "conversion", googleAdsConversionPayload(context));
+  return true;
 }
 
 /** Kept pure so the conversion contract can be tested without a browser. */
@@ -38,21 +53,38 @@ function readCookie(name: string): string | undefined {
  * Fires a Meta (Facebook) standard event through BOTH the browser Pixel and the
  * server-side Conversions API, sharing one eventID so Meta deduplicates them
  * (counts the conversion once, but keeps the signal that ad blockers / ITP would
- * otherwise strip from the browser). The Pixel is loaded via components/MetaPixel
- * (its stub queues calls until fbevents.js loads at the window load event). Both paths are best-effort no-ops when unavailable:
- * fbq is guarded, and /api/meta-capi silently skips if the CAPI token is unset.
+ * otherwise strip from the browser). Both paths require affirmative consent,
+ * honor GPC and QA suppression, and are best-effort no-ops when unavailable.
  *
  * Pass a standard event name (e.g. 'Lead'). Custom data is a project category
  * only. Names, emails, phones, and typed form fields are not sent to the pixel
  * or the Conversions API.
  */
-export function trackMetaEvent(name: string, params: GtagParams = {}): void {
-  if (typeof window === 'undefined') return;
+export function trackMetaEvent(name: string, params: GtagParams = {}, dedupeKey?: string): boolean {
+  if (typeof window === 'undefined') return false;
+  if (!hasAdvertisingConsent(window)) return false;
+
+  const storageKey = dedupeKey ? `meta_event:${name}:${dedupeKey}` : undefined;
+  if (storageKey) {
+    if (sentMetaKeys.has(storageKey)) return false;
+    try {
+      if (window.sessionStorage.getItem(storageKey) === 'sent') return false;
+    } catch {
+      // Storage unavailable; in-memory guard still applies.
+    }
+    sentMetaKeys.add(storageKey);
+    try {
+      window.sessionStorage.setItem(storageKey, 'sent');
+    } catch {
+      // Ignore.
+    }
+  }
 
   const eventId =
-    typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+    dedupeKey ||
+    (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
       ? crypto.randomUUID()
-      : `${name}-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      : `${name}-${Date.now()}-${Math.random().toString(36).slice(2)}`);
 
   const fbq = (window as unknown as { fbq?: (...args: unknown[]) => void }).fbq;
   if (typeof fbq === 'function') {
@@ -61,6 +93,7 @@ export function trackMetaEvent(name: string, params: GtagParams = {}): void {
 
   // Server-side copy, deduped via eventId. Fire-and-forget; never block or throw.
   try {
+    const cleanUrl = sanitizeEventSourceUrl(window.location.href);
     fetch('/api/meta-capi', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -68,8 +101,9 @@ export function trackMetaEvent(name: string, params: GtagParams = {}): void {
       body: JSON.stringify({
         eventName: name,
         eventId,
-        eventSourceUrl: window.location.href,
+        eventSourceUrl: cleanUrl,
         actionSource: 'website',
+        consent: 'granted',
         customData: params,
         fbp: readCookie('_fbp'),
         fbc: readCookie('_fbc'),
@@ -78,4 +112,5 @@ export function trackMetaEvent(name: string, params: GtagParams = {}): void {
   } catch {
     /* ignore */
   }
+  return true;
 }

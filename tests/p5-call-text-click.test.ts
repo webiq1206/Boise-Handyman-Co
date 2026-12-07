@@ -14,21 +14,28 @@ const TEXT = "AW-18354188204/lTxsCOqahaAdEKzf-q9E";
 
 type ClickFn = (event: { target: unknown }) => void;
 
-function browser(options: { disabled?: boolean; webdriver?: boolean; path?: string } = {}) {
+function browser(options: { disabled?: boolean; webdriver?: boolean; path?: string; consented?: boolean; gpc?: boolean } = {}) {
   const calls: unknown[][] = [];
   const storage = new Map<string, string>();
   if (options.disabled) storage.set("p5_analytics_disabled", "1");
+  const consented = options.consented ?? true;
   const previousWindow = globalThis.window;
   const previousNavigator = Object.getOwnPropertyDescriptor(globalThis, "navigator");
   Object.assign(globalThis, {
     window: {
       gtag: (...args: unknown[]) => calls.push(args),
       location: { pathname: options.path ?? "/contact" },
+      p5Consent: consented
+        ? { ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted", analytics_storage: "granted", status: "granted", gpc: false }
+        : { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied", status: "denied", gpc: !!options.gpc },
       sessionStorage: { getItem: (key: string) => storage.get(key) ?? null, setItem: (key: string, value: string) => storage.set(key, value) },
     },
   });
-  if (options.webdriver) {
-    Object.defineProperty(globalThis, "navigator", { configurable: true, value: { webdriver: true } });
+  if (options.webdriver || options.gpc) {
+    Object.defineProperty(globalThis, "navigator", {
+      configurable: true,
+      value: { webdriver: !!options.webdriver, globalPrivacyControl: !!options.gpc },
+    });
   }
   return {
     calls,
@@ -128,15 +135,37 @@ test("analytics off, a webdriver, a missing tag, and other links send no click c
     assert.equal(trackGoogleAdsContactClick(SITE_CONFIG.phoneSmsHref), false);
     click("mailto:hello@boisehandyman.co");
     assert.equal(disabled.calls.some((call) => call[1] === "conversion"), false);
-    assert.equal((disabled.calls.find((call) => call[1] === "contact_click")?.[2] as { method?: string } | undefined)?.method, "email");
+    assert.equal(disabled.calls.some((call) => call[1] === "contact_click"), false);
   } finally {
     disabled.restore();
+  }
+  const consented = browser({ consented: true });
+  try {
+    click("mailto:hello@boisehandyman.co");
+    assert.equal(consented.calls.some((call) => call[1] === "conversion"), false);
+    assert.equal((consented.calls.find((call) => call[1] === "contact_click")?.[2] as { method?: string } | undefined)?.method, "email");
+  } finally {
+    consented.restore();
+  }
+  const denied = browser({ consented: false });
+  try {
+    click(SITE_CONFIG.phoneHref);
+    assert.equal(denied.calls.length, 0);
+  } finally {
+    denied.restore();
+  }
+  const gpc = browser({ consented: true, gpc: true });
+  try {
+    click(SITE_CONFIG.phoneHref);
+    assert.equal(gpc.calls.length, 0);
+  } finally {
+    gpc.restore();
   }
   const automated = browser({ webdriver: true });
   try {
     click(SITE_CONFIG.phoneHref);
     assert.equal(automated.calls.some((call) => call[1] === "conversion"), false);
-    assert.equal(automated.calls.some((call) => call[1] === "contact_click"), true);
+    assert.equal(automated.calls.some((call) => call[1] === "contact_click"), false);
   } finally {
     automated.restore();
   }
