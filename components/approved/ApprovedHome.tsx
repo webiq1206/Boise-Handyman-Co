@@ -3,6 +3,8 @@
 import Image from '@/components/VersionedImage';
 import { localAlt } from '@/shared/localAlt';
 import { P5_SOCIAL } from '@/shared/gbpProfile';
+import { GOOGLE_REVIEWS } from '@/shared/googleReviews';
+import { ReviewsCarousel } from '@/components/ReviewsCarousel';
 import {ServiceArea} from '@/components/family/ServiceArea';
 import type {ReactNode} from 'react';
 import Link from 'next/link';
@@ -67,26 +69,17 @@ export function ApprovedInstantEstimate(){
  </section>;}
 
 /**
- * One real Google review, beside the primary call to action (owner, 20
- * November 2026; SEO audit HM-T4). It is a review of the parent company, P5
- * Home Co, on its Google Business Profile, and it says so. Quoted verbatim, no
- * rating markup, no star count, no Review or AggregateRating JSON-LD.
+ * The two real Google reviews of the parent company, P5 Home Co, beside the
+ * primary call to action (owner, 20 November 2026; SEO audit HM-T4), and they
+ * say whose they are. Quoted verbatim (shared/googleReviews.ts), no rating
+ * markup, no star count, no Review or AggregateRating JSON-LD. They slide as
+ * one continuous row of same-size cards that open the whole review (owner, 10
+ * December 2026), the same component as p5homeco.com.
  */
-export const PARENT_REVIEW = {
-  author: 'beverly van zandt',
-  text: "We had P5 remodel our bathroom and kitchen, and we couldn't be happier with the work! They do a little bit of everything. No job seems too big or too small. If you're looking for someone reliable who can handle a variety of projects, I highly recommend giving P5 a call. Definitely recommend!",
-} as const;
-
 export function ParentGoogleReview(){
  return <div className="f-container fr-parent-review">
-  <figure>
-   <blockquote><p>&ldquo;{PARENT_REVIEW.text}&rdquo;</p></blockquote>
-   <figcaption>
-    <span className="fr-parent-review-name">{PARENT_REVIEW.author}</span>
-    <span>Google review of P5 Home Co, our parent company</span>
-    <a className="f-link" href={P5_SOCIAL.maps} target="_blank" rel="noopener">See our Google reviews <Arrow/></a>
-   </figcaption>
-  </figure>
+  <p className="f-eyebrow" >GOOGLE REVIEWS OF P5 HOME CO, OUR PARENT COMPANY</p>
+  <ReviewsCarousel reviews={GOOGLE_REVIEWS} profileUrl={P5_SOCIAL.maps} source="Google review" label="Google reviews of P5 Home Co, our parent company"/>
  </div>;}
 
 /** A quiet ask halfway down the page, for the reader who is already convinced. */
