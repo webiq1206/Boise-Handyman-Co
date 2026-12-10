@@ -78,7 +78,7 @@ export function ApprovedInstantEstimate(){
  */
 export function ParentGoogleReview(){
  return <div className="f-container fr-parent-review">
-  <p className="f-eyebrow" >GOOGLE REVIEWS OF P5 HOME CO, OUR PARENT COMPANY</p>
+  <p className="f-eyebrow">GOOGLE REVIEWS OF P5 HOME CO, OUR PARENT COMPANY</p>
   <ReviewsCarousel reviews={GOOGLE_REVIEWS} profileUrl={P5_SOCIAL.maps} source="Google review" label="Google reviews of P5 Home Co, our parent company"/>
  </div>;}
 
