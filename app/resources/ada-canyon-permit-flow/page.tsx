@@ -89,7 +89,7 @@ export default function AdaCanyonPermitFlowPage() {
             <a
               href="/downloads/home-repair-permit-guide.pdf"
               download
-              className="inline-flex items-center gap-2 rounded-md bg-accent text-accent-foreground px-4 py-2 text-sm font-normal hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-md bg-primary text-primary-foreground px-4 py-2 text-sm font-normal hover:opacity-90"
             >
               <Download className="h-4 w-4" />
               Download PDF reference

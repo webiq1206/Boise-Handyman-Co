@@ -66,7 +66,7 @@ export default function StyleGuidePage() {
               />
             </div>
             <div className="rounded-sm border h-full min-h-24 bg-[#CB633B] flex items-end p-2">
-              <span className="text-xs text-[var(--color-charcoal)]">Accent #CB633B</span>
+              <span className="text-xs rounded-sm bg-white px-2 py-1 text-[var(--color-charcoal)]">Accent #CB633B</span>
             </div>
           </div>
           <div className="rounded-sm border bg-[var(--color-charcoal)] p-6">

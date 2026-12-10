@@ -29,8 +29,8 @@ export function DrywallSearchHero({h1, overview, speakableSummary, breadcrumbs, 
         <p className={styles.support}>Tell us what needs repair.</p>
         <div className={styles.actions}>
           {callFirst ? <>
-            <FamilyButton href={SITE_CONFIG.phoneHref} variant="primary" size="lg" aria-label={`Call ${SITE_CONFIG.name}`} data-hero-cta="primary">Call Us</FamilyButton>
-            <FamilyButton href={SITE_CONFIG.phoneSmsHref} variant="secondary" size="lg" aria-label={`Text ${SITE_CONFIG.name}`}>Text Us</FamilyButton>
+            <FamilyButton href={SITE_CONFIG.phoneHref} variant="primary" size="lg" aria-label={`Call Us at ${SITE_CONFIG.name}`} data-hero-cta="primary">Call Us</FamilyButton>
+            <FamilyButton href={SITE_CONFIG.phoneSmsHref} variant="secondary" size="lg" aria-label={`Text Us at ${SITE_CONFIG.name}`}>Text Us</FamilyButton>
           </> : estimateProject
             ? <InstantEstimateCTA project={estimateProject} size="lg" data-testid="button-primary-service-hero" data-hero-cta="primary" trackingLocation="landing_hero">{CTA_ESTIMATE}</InstantEstimateCTA>
             : <ConsultCTA variant="brand" size="lg" data-testid="button-primary-service-hero" data-hero-cta="primary" trackingLocation="landing_hero">{CTA_PRIMARY}</ConsultCTA>}
