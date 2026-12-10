@@ -45,11 +45,11 @@ function ResourceRow({ resource }: { resource: GuideResource }) {
   const isExternalPdf = resource.href.endsWith('.pdf');
 
   return (
-    <div className="flex gap-3 items-start rounded-md border border-border/80 p-3 bg-muted/20">
+    <div className="grid grid-cols-[auto_minmax(0,1fr)] sm:grid-cols-[auto_minmax(0,1fr)_auto] gap-3 items-start rounded-md border border-border/80 p-3 bg-muted/20">
       <div className="flex items-center justify-center w-9 h-9 rounded-md bg-accent/10 shrink-0">
         <Icon className="h-4 w-4 text-accent-legible" />
       </div>
-      <div className="flex-1 min-w-0">
+      <div className="min-w-0 [overflow-wrap:anywhere]">
         <p className="text-sm font-normal text-foreground">{resource.title}</p>
         <p className="text-xs text-muted-foreground mt-0.5">{resource.description}</p>
         {/* Full muted tone: at 80% opacity this 12px meta line fell below AA. */}
@@ -61,7 +61,7 @@ function ResourceRow({ resource }: { resource: GuideResource }) {
         <a
           href={resource.href}
           download
-          className="inline-flex items-center gap-1.5 text-sm text-accent-legible hover:underline shrink-0 font-normal"
+          className="col-span-2 sm:col-auto inline-flex min-h-11 min-w-11 items-center justify-center gap-2 text-sm text-accent-legible hover:underline shrink-0 font-normal"
           data-testid={`download-${resource.id}`}
         >
           <Download className="h-4 w-4" />
@@ -70,7 +70,7 @@ function ResourceRow({ resource }: { resource: GuideResource }) {
       ) : (
         <Link
           href={resource.href}
-          className="inline-flex items-center gap-1.5 text-sm text-accent-legible hover:underline shrink-0 font-normal"
+          className="col-span-2 sm:col-auto inline-flex min-h-11 min-w-11 items-center justify-center gap-2 text-sm text-accent-legible hover:underline shrink-0 font-normal"
         >
           View
           <Download className="h-4 w-4" />
