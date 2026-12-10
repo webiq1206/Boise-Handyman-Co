@@ -515,9 +515,14 @@ ids), with the cross-site items XS-05, XS-06 and XS-08.
   numeric URL is the same page), Instagram `https://www.instagram.com/p5_home_co`,
   and the Google Business Profile by place id; all three sit on the parent
   node's `sameAs` (the profile is also its `hasMap`), never this brand's. The
-  homepage shows one verbatim Google review of P5 Home Co under the instant
-  estimate band, labelled as the parent's, with "See our Google reviews". No
-  rating, Review or AggregateRating markup.
+  homepage shows the two verbatim Google reviews of P5 Home Co
+  (`shared/googleReviews.ts`, the same file as Boise Remodeling Co) under the
+  instant estimate band, labelled as the parent's, with "See our Google
+  reviews". No rating, Review or AggregateRating markup. They slide as one
+  continuous row of same-size cards that open the whole review (owner, 10
+  December 2026): `components/ReviewsCarousel.tsx`, the same file as
+  p5homeco.com; it stops on hover, focus, an open review or Pause, and does not
+  move with reduced motion.
 * **Author.** Articles and guides carry "By Nick Perkins, founder of P5 Home
   Co" linked to `https://p5homeco.com/about`, and a Person author with the
   shared founder `@id`; the Organization stays publisher (`shared/authors.ts`).
