@@ -113,7 +113,7 @@ export default function TermsOfServicePage() {
 
             <h2 id="document-section-9">Workmanship warranty</h2>
             <p>
-              Work performed by our own team carries one year of workmanship coverage from documented Final Completion: the agreed work is complete and recorded as finished. Work performed by subcontractors is covered by that subcontractor&apos;s own warranty, and manufacturer and product warranties are separate and follow their own terms. Full details are on our <a href="/warranty" className="text-primary hover:underline">warranty page</a>. Your signed agreement sets the notice method for a formal warranty claim.
+              Work performed by our own team carries one year of workmanship coverage from documented Final Completion: the agreed work is complete and recorded as finished. Work performed by subcontractors is covered by that subcontractor&apos;s own warranty, and manufacturer and product warranties are separate and follow their own terms. Full details are on our <a href="/warranty" className="text-primary underline underline-offset-2">warranty page</a>. Your signed agreement sets the notice method for a formal warranty claim.
             </p>
 
             <h2 id="document-section-10">Changes to terms</h2>
