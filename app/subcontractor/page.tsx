@@ -95,7 +95,7 @@ export default function SubcontractorPage() {
                   <Shield className="w-6 h-6 text-primary" />
                 </div>
                 <CardTitle>Verified Leads</CardTitle>
-                <CardDescription>
+                <CardDescription className="text-card-foreground">
                   Every lead goes through our review process before becoming available. We verify contact information and project details so you can focus on winning the job.
                 </CardDescription>
               </CardHeader>
@@ -107,7 +107,7 @@ export default function SubcontractorPage() {
                   <Building2 className="w-6 h-6 text-primary" />
                 </div>
                 <CardTitle>Local Service Area</CardTitle>
-                <CardDescription>
+                <CardDescription className="text-card-foreground">
                   We focus on Boise, Meridian, Nampa, Eagle, Kuna, Caldwell, Star, Middleton, and Garden City, plus Ada County and Canyon County. All leads are from property owners in that service area.
                 </CardDescription>
               </CardHeader>
