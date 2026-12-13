@@ -72,6 +72,8 @@ export default function HomePage() {
       {/* The family photo hero renders outside the legacy family frame so the
           frame's heading overrides cannot restyle the shared HeroPhoto. */}
       <ApprovedHomeHero heroClassName={focusedHeroStyles.homeHero} />
+      <details className="p5-extra">
+        <summary>Repair options, our process and service areas</summary>
       <ApprovedFamilyFrame>
         <ApprovedInstantEstimate />
         <HandymanServicesAnswer />
@@ -100,6 +102,9 @@ export default function HomePage() {
         <ApprovedFounder />
         <ApprovedCtaStrip />
         <ApprovedServiceArea />
+      </ApprovedFamilyFrame>
+      </details>
+      <ApprovedFamilyFrame>
         <FAQSection />
       </ApprovedFamilyFrame>
       <div id="contact" className="scroll-mt-24" aria-hidden="true" />

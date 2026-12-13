@@ -1,3 +1,5 @@
+import ProjectStudio from "@/components/studio/ProjectStudio";
+import planningPage from "@/components/studio/handyman.json";
 import ProjectCover, { ProjectPlanner } from "@/components/ProjectCover";
 import type { CSSProperties, ReactNode } from 'react';
 import { ProofStrip } from '@/components/family/ProofStrip';
@@ -19,6 +21,9 @@ export function ApprovedHomeHero({heroClassName}: {heroClassName?: string} = {})
   return (
     <>
       <div className={heroClassName}><ProjectCover brand="handyman" /></div>
+      <ProjectStudio page={planningPage} />
+      <details className="p5-extra">
+        <summary>Handyman services, estimates and credentials</summary>
       {/* The three facts this hero already published: written quote, no trip fee, registration. */}
       <ProofStrip
         items={[
@@ -28,6 +33,7 @@ export function ApprovedHomeHero({heroClassName}: {heroClassName?: string} = {})
         ]}
       />
       <ProjectPlanner brand="handyman" />
+      </details>
     </>
   );
 }
