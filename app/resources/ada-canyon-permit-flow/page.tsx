@@ -72,6 +72,7 @@ export default function AdaCanyonPermitFlowPage() {
           <p className="text-xs font-normal uppercase tracking-wider text-accent-legible mb-3">
             Visual guide
           </p>
+          <p className="text-sm text-muted-foreground mb-4">By Boise Handyman Co · Updated <time dateTime="2026-08-13">August 13, 2026</time></p>
 
           <p className="text-lg text-muted-foreground mb-4 max-w-2xl">
             Home repair permits in Ada County and Canyon County are not needed for most
@@ -80,9 +81,7 @@ export default function AdaCanyonPermitFlowPage() {
             near it.
           </p>
           <p className="text-sm text-muted-foreground mb-8 max-w-2xl">
-            Rules differ slightly by city and change over time, so treat this as orientation,
-            not legal advice: a five-minute call to your building department settles any
-            borderline case for free.
+            Requirements vary by address and can change. When you contact the permitting office, have the property address and a description of the proposed work ready.
           </p>
 
           <div className="flex flex-wrap gap-3 mb-10">

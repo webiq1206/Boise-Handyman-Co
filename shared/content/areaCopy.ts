@@ -53,6 +53,10 @@ export const AREA_CITY_COPY: Record<string, AreaCityCopy> = {
         answer:
           'Two things. Roughly four in ten Boise homes (42%) predate 1980, and older houses tend to show doors that have settled, caulk that has aged, and original fixtures. And in a Boise historic district, the city requires a Certificate of Appropriateness from Planning for many exterior changes, including windows and siding, before that work starts.',
       },
+      {
+        question: "What photos help with a Boise drywall repair quote?",
+        answer: "Send one photo of the full wall and a close view with a ruler beside the damage. Note the ceiling height, surface texture and whether you have matching paint.",
+      },
     ],
   },
   meridian: {
@@ -103,6 +107,10 @@ export const AREA_CITY_COPY: Record<string, AreaCityCopy> = {
         question: 'Can you handle RE-10 inspection repairs on a Meridian home sale?',
         answer:
           'Yes. Meridian is inside our Treasure Valley service area, and RE-10 repairs run the same way here as in Boise: upload the RE-10 and the inspection report, confirm the list with us, and get one written price before work starts. The RE-10 page explains the process for agents and sellers.',
+      },
+      {
+        question: "Can I group several repairs for one Meridian visit?",
+        answer: "Send one room-by-room list with photos and quantities. Flag any missing parts so the team can confirm which jobs fit one visit and which need a return trip.",
       },
     ],
   },
@@ -155,6 +163,10 @@ export const AREA_CITY_COPY: Record<string, AreaCityCopy> = {
         answer:
           'Yes. Nampa is inside our Treasure Valley service area, and RE-10 repairs run the same way here as in Boise: upload the RE-10 and the inspection report, confirm the list with us, and get one written price before work starts. The RE-10 page explains the process for agents and sellers.',
       },
+      {
+        question: "How do I describe a door that sticks in my Nampa home?",
+        answer: "Note where the door rubs, whether it latches and when the problem began. Include a photo of the whole frame and a close view of the uneven gap.",
+      },
     ],
   },
   eagle: {
@@ -195,6 +207,10 @@ export const AREA_CITY_COPY: Record<string, AreaCityCopy> = {
         question: 'How old are homes in Eagle?',
         answer:
           "Mostly newer. Census ACS 2020-2024 estimates put Eagle's median year built at 2007, with 86% of homes detached single-family houses. Even newer homes need regular attention to caulk lines, door adjustments, and exterior touch-ups as they go through freeze-thaw seasons.",
+      },
+      {
+        question: "What should I include when requesting exterior trim repair in Eagle?",
+        answer: "Photograph the full side of the house and the damaged section from ground level. Mention the height, access restrictions and whether you want the repaired trim painted.",
       },
     ],
   },
@@ -247,6 +263,10 @@ export const AREA_CITY_COPY: Record<string, AreaCityCopy> = {
         answer:
           'Yes. Kuna is inside our Treasure Valley service area, and RE-10 repairs run the same way here as in Boise: upload the RE-10 and the inspection report, confirm the list with us, and get one written price before work starts. The RE-10 page explains the process for agents and sellers.',
       },
+      {
+        question: "What details help price a furniture assembly job in Kuna?",
+        answer: "Send the product link or model number, the number of pieces and the room where each item belongs. Mention stairs, boxed deliveries and any requested wall attachment.",
+      },
     ],
   },
   caldwell: {
@@ -298,6 +318,10 @@ export const AREA_CITY_COPY: Record<string, AreaCityCopy> = {
         answer:
           'Yes. Caldwell is inside our Treasure Valley service area, and RE-10 repairs run the same way here as in Boise: upload the RE-10 and the inspection report, confirm the list with us, and get one written price before work starts. The RE-10 page explains the process for agents and sellers.',
       },
+      {
+        question: "What makes a move-out repair list easier to quote in Caldwell?",
+        answer: "Group items by room and separate required repairs from optional touch-ups. Include your handover date, matching paint availability and a photo of each issue.",
+      },
     ],
   },
   star: {
@@ -338,6 +362,10 @@ export const AREA_CITY_COPY: Record<string, AreaCityCopy> = {
         question: 'When should Star homeowners schedule exterior work?',
         answer:
           'Between freezes. The Boise Airport station, the official weather site closest to Star, has a median last spring freeze near April 24 and a first fall freeze near October 21 in NOAA\'s 1991-2020 normals. Gutters are best cleaned in late fall, before that first freeze.',
+      },
+      {
+        question: "What should I send for a wall mounting quote in Star?",
+        answer: "Share the item dimensions, weight, bracket model and a photo of the intended wall. Note the mounting height and whether hardware came with the item.",
       },
     ],
   },
@@ -390,6 +418,10 @@ export const AREA_CITY_COPY: Record<string, AreaCityCopy> = {
         answer:
           'Yes. Middleton is inside our Treasure Valley service area, and RE-10 repairs run the same way here as in Boise: upload the RE-10 and the inspection report, confirm the list with us, and get one written price before work starts. The RE-10 page explains the process for agents and sellers.',
       },
+      {
+        question: "How do I describe a fence repair near Middleton?",
+        answer: "Count the affected posts, panels and gates. Include a wide photo showing access and a closer view of the damage, plus the fence material and approximate height.",
+      },
     ],
   },
   'garden-city': {
@@ -430,6 +462,10 @@ export const AREA_CITY_COPY: Record<string, AreaCityCopy> = {
         question: 'Are there fence rules near the Greenbelt in Garden City?',
         answer:
           'Yes. The city prohibits fences and retaining walls within 5 feet of the Greenbelt or Nature Path travel way, and fences 5 to 15 feet from it, or next to a public park, are limited to 3.5 feet unless screening conditions are met. Fences along a public street or in a front setback are limited to 3.5 feet unless they sit behind a building or are set back at least 10 feet for landscaping, and rear or side yard fences between homes top out at 6 feet.',
+      },
+      {
+        question: "What access details matter for a Garden City condo repair?",
+        answer: "Include parking instructions, stairs or elevator access, building work hours and any check-in requirements. Send the repair photos separately so each item can be scoped.",
       },
     ],
   },

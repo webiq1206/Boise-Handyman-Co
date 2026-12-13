@@ -140,7 +140,7 @@ export default function InstantEstimatePage() {
                 <p className="ed-body mt-6">
                   The instant estimate is a preliminary price range for budgeting, based on what you tell the
                   estimator. A firm written proposal follows a site visit, measurements and your selections.
-                  Nothing is scheduled until you approve it.
+                  Nothing is scheduled until you approve it. For a Treasure Valley repair list, count each item and note which rooms need work so the written scope covers the entire visit.
                 </p>
               </div>
               <div className={styles.talk}>

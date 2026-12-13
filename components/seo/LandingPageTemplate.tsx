@@ -254,7 +254,7 @@ export function LandingPageTemplate({
             <Phone className="h-4 w-4" aria-hidden="true" />
             Call {SITE_CONFIG.phone}
           </a>
-          <p className="mt-2 text-sm text-inverse-foreground/80">Mon to Fri 9 AM to 6 PM, Sat 9 AM to 4 PM</p>
+          <div data-nosnippet="" className="mt-2 text-sm text-inverse-foreground/80">Mon to Fri 9 AM to 6 PM, Sat 9 AM to 4 PM</div>
           <p className="mt-8 max-w-[60ch] text-base md:text-lg leading-relaxed text-inverse-foreground/95">{overview}</p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4 [&>*]:w-full sm:[&>*]:w-auto">
             {estimateAvailable ? (
@@ -302,7 +302,7 @@ export function LandingPageTemplate({
             <Phone className="h-4 w-4" aria-hidden="true" />
             Prefer to talk? Call {SITE_CONFIG.phone}
           </a>
-          <p className="text-sm text-inverse-foreground/80">Mon to Fri 9 AM to 6 PM, Sat 9 AM to 4 PM</p>
+          <div data-nosnippet="" className="text-sm text-inverse-foreground/80">Mon to Fri 9 AM to 6 PM, Sat 9 AM to 4 PM</div>
           <p className="mt-8 max-w-[60ch] text-base md:text-lg leading-relaxed text-inverse-foreground/95">{overview}</p>
           {planningFrom && (
             <p className="mt-8 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-inverse-foreground/80">
