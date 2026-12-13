@@ -156,3 +156,8 @@ html .p5-step a {display:flex;min-height:48px;align-items:center;color:#20231f;t
 
 /* The family header already reserves the full height over this cover. */
 html .site-handyman main div:has(> section.p5-cover) {padding-top:0 !important}
+
+/* Keep next-image and floating chat distinct at the desktop breakpoint. */
+@media (min-width:1180px) {
+  html .p5-cover .p5-rotation {right:max(100px, var(--p5-edge))}
+}
