@@ -164,6 +164,10 @@ export function withBrandPageMetadata(meta:Metadata,routeHint?:string):Metadata{
  const title=resolved.plain;
  const rawDescription=override?.description||(typeof meta.description==='string'?meta.description:undefined);
  const description=rawDescription?fitDescriptionText(rawDescription):undefined;
+ // Keep preview cards on the public page URL even for campaign and calculator variants.
+ const stablePath=routeHint==="__layout__"?"":pagePath(meta,routeHint);
+ const shareUrl=stablePath.startsWith("/")&&!stablePath.startsWith("//")&&!/[?#\\[\]]/.test(stablePath)
+   ?new URL(stablePath, "https://"+brand.domain).href:undefined;
  const image={url:BRAND_PAGE_IMAGE,width:1200,height:630,alt:`${brand.name} brand seal`};
  const icons=routeHint==='__layout__'?{
   ...(typeof meta.icons==='object'&&!Array.isArray(meta.icons)&&!(meta.icons instanceof URL)?meta.icons:{}),
@@ -175,7 +179,7 @@ export function withBrandPageMetadata(meta:Metadata,routeHint?:string):Metadata{
   title:resolved.document,
   ...(description?{description}:{}),
   ...(icons?{icons}:{}),
-  openGraph:{...meta.openGraph,title,description,siteName:brand.name,images:[image]},
+  openGraph:{...meta.openGraph,...(shareUrl?{url:shareUrl}:{}),title,description,siteName:brand.name,images:[image]},
   twitter:{...meta.twitter,card:'summary_large_image',title,description,images:[BRAND_PAGE_IMAGE]},
  } as Metadata;
 }

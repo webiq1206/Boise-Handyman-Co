@@ -131,29 +131,32 @@ test('the footer renders the family row, NAP, hours and the registration, with n
   assert.match(html, /aria-label="Verify registration: Idaho contractor registration 8381215, opens in a new tab"/);
 });
 
-test('the homepage video hero preserves first-response content, poster and sourced proof', () => {
+test('the gallery preserves a first-response photo, local headline, estimate and sourced proof', () => {
   const html = renderToStaticMarkup(React.createElement(ApprovedHomeHero));
+  const hero = html.split('</section>')[0];
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
-  assert.match(html, /<h1 class="fam-hero-title" id="family-hero-title">Boise handyman\. <span class="fam-hero-accent">Your list, handled\.<\/span><\/h1>/);
-  const cta = html.match(/<a [^>]*data-hero-cta="primary"[^>]*>([^<]+)<\/a>/);
+  assert.ok(hero.includes('Handyman Services <em>in Boise, Idaho</em>'));
+  const cta = hero.match(/<a [^>]*data-hero-cta="primary"[^>]*>([^<]+)<\/a>/);
   assert.ok(cta, 'hero primary CTA');
+  // Owner decision, 13 November 2026: the hero action is the central estimator.
   assert.match(cta[0], /href="\/instant-estimate"/);
-  assert.match(cta[0], /fam-btn--hero fam-btn--lg/);
   assert.equal(cta[1], 'Get an instant estimate');
+  assert.equal((hero.match(/data-hero-cta="primary"/g) ?? []).length, 1);
+  assert.match(hero,/data-fit="viewport"/);
+  assert.match(hero,/aria-roledescription="carousel"/);
+  const slides = hero.match(/<img [^>]+>/g) ?? [];
+  assert.equal(slides.length,4);
+  assert.ok(slides[0].includes('/p5-collection/tools.webp'));
+  assert.match(slides[0],/fetchPriority="high"/i);
+  assert.match(slides[0],/data-active="true"/);
+  assert.match(slides[0],/loading="eager"/);
+  for(const img of slides.slice(1)) assert.match(img,/loading="lazy"/);
+  for(const img of slides) assert.match(img,/alt="[^"]+"/);
+  for(const label of ['Previous image','Play slideshow','Next image']) assert.ok(hero.includes('aria-label="'+label+'"'));
+  assert.doesNotMatch(hero, /<video\b|Concept design imagery|Representative imag/);
+  const support = hero.match(/<p class="p5-intro">([^<]+)<\/p>/)?.[1] ?? '';
+  assert.ok(support && support.split(/\s+/).length <= 14, support);
   assert.equal(cta[1], CTA_ESTIMATE);
-  assert.match(html, /<a href="tel:\+12084771169" class="fam-hero-link">Call \(208\) 477-1169<\/a>/);
-  assert.match(html, /<img [^>]*fetchPriority="high"[^>]*class="fam-hero-img"/);
-  assert.match(html, /<img [^>]*src="\/media\/handyman\/boise-handyman-co-poster\.jpg"/);
-  // No-JavaScript uses the approved poster: WebKit can force native controls
-  // onto an SSR video even when its controls attribute is absent.
-  assert.doesNotMatch(html, /<video\b|<source\b[^>]*type="video/, 'video is enhanced only when JavaScript is available');
-  // SEO audit HM-T6: phones up to 480px get the same poster cut to the part
-  // they show, so they do not fetch the 1920px file.
-  assert.match(html, /<source media="\(max-width: 480px\)" srcSet="\/media\/handyman\/boise-handyman-co-poster-phone\.webp" type="image\/webp"/);
-  assert.doesNotMatch(html, /handyman-hero-video-control|aria-controls="handyman-hero-video"/, 'no page-level video controls');
-  assert.doesNotMatch(html, /handyman-hero-door-hinge-branded|front-door-repaint/, 'no superseded image in the final hero');
-  const support = html.match(/<p class="fam-hero-support">([^<]+)<\/p>/)?.[1] ?? '';
-  assert.ok(support.split(/\s+/).length <= 14, support);
   // Proof: the three facts this hero already published, nothing new.
   assert.match(html, /Written quote before work starts/);
   assert.match(html, /No trip fee in Ada and Canyon County/);

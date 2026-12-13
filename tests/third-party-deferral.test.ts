@@ -161,7 +161,8 @@ test('no page or component preloads an image through react-dom', () => {
   assert.deepEqual(offenders, []);
   // The video hero keeps a first-response, high-priority poster rather than
   // imperatively preloading through react-dom before preferences are known.
-  assert.match(readFileSync('components/approved/ApprovedHomeHero.tsx', 'utf8'), /<HandymanHeroVideo\b/);
+  assert.match(readFileSync('components/approved/ApprovedHomeHero.tsx','utf8'), /<ProjectCover brand="handyman"/);
+  assert.ok(readFileSync('components/ProjectCover.tsx','utf8').includes('fetchPriority={n === 0 ? "high" : "low"}'));
   assert.match(readFileSync('components/approved/HandymanHeroVideo.tsx', 'utf8'), /fetchPriority="high"/);
   assert.match(readFileSync('components/family/HeroPhoto.tsx', 'utf8'), /fetchPriority="high"/);
   assert.match(readFileSync('components/approved/InteriorLayout.tsx', 'utf8'), /fetchPriority="high"/);
