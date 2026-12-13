@@ -20,6 +20,10 @@ const COPY:Record<string,Record<string,Copy>>={
   '/about':{title:'About Our Boise Remodeling Team',description:'Learn how Boise Remodeling Co plans and manages Treasure Valley renovations, including project scopes, design decisions, communication and construction.'},
   '/contact':{title:'Contact Our Boise Remodeling Team',description:'Discuss your kitchen, bathroom or whole-home renovation with Boise Remodeling Co. Call our team or request a consultation for your Treasure Valley project.'}},
  handyman:{
+  "/services/plumbing-repairs":{title:"Minor Plumbing Repairs in Boise",description:"Describe the fixture, where it leaks and when the problem started. Find out which minor plumbing repairs fit a Boise handyman visit and request a quote."},
+  "/services/carpentry-trim-repair":{title:"Door & Trim Repair in Boise",description:"Need help with a sticking door, damaged baseboard or loose trim in Boise? See which carpentry repairs fit your project and request a written quote."},
+  "/areas/caldwell":{title:"Handyman Services in Caldwell, ID",description:"Group drywall patches, trim repairs and small installations in Caldwell into one list. Share photos and room details to request a written quote."},
+  "/areas/nampa":{title:"Handyman Services in Nampa, ID",description:"Plan a handyman visit in Nampa for drywall, doors, trim and other home repairs. Send your list and photos to get a written scope before scheduling."},
   "/blog/drywall-repair-cost-boise":{title:"Boise Drywall Repair Costs (2026)",description:"Review Boise drywall repair costs for holes, cracks, texture matching and paint. Learn what affects the price and how to describe your repair for a quote."},
   "/blog/what-small-home-repairs-cost-boise":{title:"Small Home Repair Costs in Boise",description:"Small home repair costs in Boise: budgets for drywall, doors, fixtures and maintenance. Plan your list and understand labor, materials and visit costs."},
   // The homepage's only title and description source; app/page.tsx sets neither.

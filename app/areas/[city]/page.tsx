@@ -43,6 +43,18 @@ export async function generateMetadata(
   })), "/areas/[city]");
 }
 
+const planningQuestions: Record<string, { question: string; answer: string }> = {
+  "boise": {"question": "What photos help with a Boise drywall repair quote?", "answer": "Send one photo of the full wall and a close view with a ruler beside the damage. Note the ceiling height, surface texture and whether you have matching paint."},
+  "meridian": {"question": "Can I group several repairs for one Meridian visit?", "answer": "Send one room-by-room list with photos and quantities. Flag any missing parts so the team can confirm which jobs fit one visit and which need a return trip."},
+  "eagle": {"question": "What should I include when requesting exterior trim repair in Eagle?", "answer": "Photograph the full side of the house and the damaged section from ground level. Mention the height, access restrictions and whether you want the repaired trim painted."},
+  "nampa": {"question": "How do I describe a door that sticks in my Nampa home?", "answer": "Note where the door rubs, whether it latches and when the problem began. Include a photo of the whole frame and a close view of the uneven gap."},
+  "kuna": {"question": "What details help price a furniture assembly job in Kuna?", "answer": "Send the product link or model number, the number of pieces and the room where each item belongs. Mention stairs, boxed deliveries and any requested wall attachment."},
+  "star": {"question": "What should I send for a wall mounting quote in Star?", "answer": "Share the item dimensions, weight, bracket model and a photo of the intended wall. Note the mounting height and whether hardware came with the item."},
+  "middleton": {"question": "How do I describe a fence repair near Middleton?", "answer": "Count the affected posts, panels and gates. Include a wide photo showing access and a closer view of the damage, plus the fence material and approximate height."},
+  "caldwell": {"question": "What makes a move-out repair list easier to quote in Caldwell?", "answer": "Group items by room and separate required repairs from optional touch-ups. Include your handover date, matching paint availability and a photo of each issue."},
+  "garden-city": {"question": "What access details matter for a Garden City condo repair?", "answer": "Include parking instructions, stairs or elevator access, building work hours and any check-in requirements. Send the repair photos separately so each item can be scoped."},
+};
+
 export default async function AreaPage(props: { params: Promise<{ city: string }> }) {
   const params = await props.params;
   const city = getCityBySlug(params.city);
@@ -135,8 +147,10 @@ export default async function AreaPage(props: { params: Promise<{ city: string }
       : undefined;
 
   const h1 = `Handyman in ${city.name}, Idaho`;
-  const faqs = areaPageFaqs(city);
+  const existingFaqs = areaPageFaqs(city);
 
+  const planning = planningQuestions[city.slug];
+  const faqs = planning ? [planning, ...existingFaqs] : existingFaqs;
   const schemas = [
     landingBreadcrumbs([
       { name: 'Home', url: '/' },
