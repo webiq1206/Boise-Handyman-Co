@@ -1426,3 +1426,11 @@ main .ed-cards-3 span.absolute.rounded-full.bg-accent { color:#fff !important; b
 
 .p5-study .scope-options .scope-inner .field{border:0;padding:0;background:none}
 .p5-study .scope-options .scope-inner .btn{margin:0}
+.p5-study #repair-workspace{scroll-margin-top:96px}
+.p5-study .repair-tools{font-size:16px;line-height:1.45;width:100%;overflow-wrap:anywhere}
+.p5-study .repair-tools label{display:block;margin:12px 0;font-weight:600}
+.p5-study .repair-tools :is(input:not([type=checkbox]),select,textarea){display:block;margin-top:4px;background:white;color:#383837;width:100%;font:inherit;min-height:48px;border:1px solid #74695b;padding:8px;border-radius:4px}
+.p5-study .repair-tools input[type=checkbox]{width:20px;height:20px;accent-color:#356463;vertical-align:middle;margin:12px 12px 12px 0}
+.p5-study .repair-tools :is(button,a,summary){min-height:44px;cursor:pointer}
+.p5-study .repair-tools .text-link{display:flex;text-decoration:underline;align-items:center}
+.p5-study .repair-tools [hidden]{display:none}

@@ -269,7 +269,9 @@ function addDetails(){
  else if(brand===3&&optionIndex('run-size'))summary.push('Base cabinets · '+choice('run-size'));
  else if(brand===4){
   repairs.forEach((title,i)=>{const n=optionIndex('job-'+i);if(n)summary.push(title+' × '+n)});
-  if(!transferOptions('handyman'))summary.push('Choose jobs in the repair list or describe your repairs in the quote form.');
+  summary.push(...roomRepairs);
+  for(const [i,b] of all('#previews button').entries())if(b.dataset.task)summary.push('Photo '+(i+1)+' · '+b.dataset.task);
+  if(!roomRepairs.length&&!transferOptions('handyman'))summary.push('Choose jobs in the repair list or describe your repairs in the quote form.');
  }
  if(brand===2)field('scope-options').hidden=!!plan.space;
 }
@@ -280,7 +282,7 @@ function refreshPhotos(){
  preview.replaceChildren();
  if(!files.length)return;
  const tip=document.createElement('p');
- tip.textContent='Preview only. Tap to remove. Attach photos separately in the request form.';
+ tip.textContent='Tap to remove. Confirm photos after sending your quote request.';
  preview.append(tip);
  const list=document.createElement('div');list.className='tray';preview.append(list);
  for(const item of files){
@@ -338,7 +340,40 @@ function useQuote(){
  textarea.focus({preventScroll:true});textarea.scrollIntoView({block:'center',behavior:'instant'});
 }
 
+const roomRepairs=[];
 const optionsPanel=field('scope-options');
+// Planning is opt-in. Only predefined selections and public inspiration images travel.
+const hub=document.createElement('a');
+const tools=['Compare project budgets','Plan a build within budget','Compare remodeling choices','Measure and plan cabinets','Plan a repair visit','Check ADU fit and financing'];
+hub.textContent=tools[brand]+' ↗';
+hub.href='https://p5homeco.com/my-project#team='+brand;
+hub.style.cssText='display:flex;align-items:center;min-height:48px;margin:12px 0;color:var(--accent-ink);text-decoration:underline;text-underline-offset:4px;font-weight:600';
+optionsPanel.after(hub);
+const planSave=document.createElement('a');
+planSave.className='text-link';planSave.textContent='My Project at P5 ↗';
+planSave.href=hub.href;
+planSave.onclick=()=>{
+ const params=new URLSearchParams({team:String(brand)});
+ const add=(project,answers={})=>params.append('option',JSON.stringify({project,answers,tier:'mid'}));
+ if(!brand){
+   const entries=trades().ids.map(i=>['custom-home','bathroom-remodel','kitchen-cabinets',null,'adu','kitchen-remodel'][i]).filter(Boolean);
+   if(entries.length)params.set('compare',JSON.stringify(entries.map(project=>({project,tier:'mid',answers:{}}))));
+ }
+ if(brand===1)add('custom-home',{sqft:Number(value('sqft'))});
+ if(brand===2)add(['kitchen-remodel','bathroom-remodel','whole-home','addition'][plan.space||0],plan.space?{}:{scope:[null,'refresh','replace','redesign'][optionIndex('kitchen-scope')]});
+ if(brand===3)add('kitchen-cabinets',{size:[null,'small','medium','large'][optionIndex('run-size')]});
+ if(brand===4){
+   const counts=transferOptions('handyman');
+   if(counts)add('handyman',{tasks:Object.fromEntries(['door-adjust','shelf','faucet','patch-small'].map((id,i)=>[id,counts[i]]))});
+ }
+ if(brand===5&&plan.Size===1)add('adu',{type:'detached'});
+ for(const i of plan.fav.slice(0,10))params.append('image',location.origin+'/p5-studio/assets/'+images[i][0]+'.webp');
+ planSave.href='https://p5homeco.com/my-project#'+params;
+};
+one('[data-download]').parentElement.append(planSave);
+const caption=document.createElement('small');
+caption.textContent='Only options and inspiration transfer.';
+one('[data-download]').parentElement.after(caption);
 function alignOptions(){
  if(!optionsPanel.open)return;
  const box=optionsPanel.getBoundingClientRect();
@@ -407,17 +442,131 @@ if(brand===4){
   download('P5-repairs.ics',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//P5 Home Co//Project planner//EN','BEGIN:VEVENT','UID:'+Date.now()+'@p5homeco.com','DTSTAMP:'+stamp,'DTSTART:'+when+'0000','DTEND:'+when+'3000','STATUS:TENTATIVE','SUMMARY:Follow up with Boise Handyman Co (unconfirmed)','DESCRIPTION:Personal reminder only. Call (208) 477-1169 to confirm.','END:VEVENT','END:VCALENDAR',''].join('\r\n'),'text/calendar');
   msg.textContent='Personal reminder prepared. No appointment was booked.'
  };
+const workspace=document.createElement('details');
+workspace.id='repair-workspace';workspace.className='scope-options wrap';
+workspace.setAttribute('data-clarity-mask','True');
+workspace.innerHTML=`<summary>Room list, inspection & maintenance</summary>
+<div class="repair-tools">
+<label>Room<select id="repair-area"><option>Kitchen</option><option>Bathroom</option><option>Living room</option><option>Bedroom</option><option>Garage</option><option>Exterior</option><option>Other</option></select></label>
+<label>Repair<input id="repair-note" maxlength="180" placeholder="What needs attention?"></label>
+<button type="button" class="text-link" id="add-job">Add to my list</button>
+<ul id="room-jobs"></ul>
+<details><summary>Review an inspection or RE-10</summary>
+<p>Select a text PDF or paste repair notes. We look for repair language on this device. Scans may need pasted text. Review the original for missed items.</p>
+<label>Report<input type="file" id="local-report" accept="application/pdf,.txt"></label>
+<label>Paste text<textarea id="report-notes" rows="3" maxlength="300000"></textarea></label>
+<button type="button" class="text-link" id="extract-list">Find suggested repairs</button>
+<p role="status" id="extract-note"></p><div id="candidates"></div>
+<button id="use-selected" class="text-link" type="button" hidden>Add selected repairs</button></details>
+<details><summary>Seasonal maintenance</summary>
+<label>Season<select id="season"><option>Spring</option><option>Summer</option><option>Fall</option><option>Winter</option></select></label>
+<div id="season-tasks"></div><label>Reminder date<input id="season-date" type="date"></label>
+<button type="button" class="text-link" id="season-reminder">Save yearly calendar reminder</button>
+<button type="button" class="text-link" id="season-add">Add selected tasks</button></details>
+<p role="status" id="repair-note-status"></p>
+<button class="btn dark" type="button" id="repair-request">Review my quote request</button>
+<a class="text-link" target="_blank" rel="noreferrer" href="https://meetings-na2.hubspot.com/client3">See P5 consultation times ↗</a>
+<p>Choose 15 minutes for a phone call. Repair visits are confirmed separately.</p>
+</div>`;
+hub.after(workspace);
+if(location.hash==='#repair-workspace')workspace.open=true;
+const report=field('local-report'),roomList=field('room-jobs'),candidate=field('candidates'),feedback=field('repair-note-status');
+const jobs=roomRepairs;
+function showJobs(){
+ roomList.replaceChildren();
+ for(const [i,t] of jobs.entries()){
+  const li=document.createElement('li'),remove=document.createElement('button');
+  li.textContent=t+' ';remove.type='button';remove.textContent='Remove';remove.className='text-link';
+  remove.onclick=()=>{jobs.splice(i,1);showJobs()};
+  li.append(remove);roomList.append(li)
+ }
+ feedback.textContent=jobs.length?jobs.length+' tasks. Review and edit before sending.':'';
+ renderPlan();
+}
+function addJobs(lines){
+ for(const t of lines)if(t&&!jobs.includes(t))jobs.push(t);
+ showJobs();roomList.scrollIntoView({block:'center'});
+}
+field('add-job').onclick=()=>{
+ const note=field('repair-note');
+ if(note.value.trim()){addJobs([value('repair-area')+' · '+note.value.trim()]);note.value=''}
+ else note.focus()
+};
+function checks(box,lines){
+ box.replaceChildren();
+ for(const t of lines){
+  const label=document.createElement('label'),input=document.createElement('input');
+  input.type='checkbox';input.value=t;label.append(input,document.createTextNode(t));box.append(label);
+ }
+}
+const selected=box=>all('input:checked',box).map(el=>el.value);
+async function readReport(file){
+ if(file.size>20000000)throw Error('Choose a file under 20 MB.');
+ if(/\.txt$/i.test(file.name))return file.text();
+ const pdf=await import('/repair-reader/pdf.min.mjs');
+ pdf.GlobalWorkerOptions.workerSrc='/repair-reader/pdf.worker.min.mjs';
+ const loading=pdf.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,disableFontFace:true,stopAtErrors:true,useSystemFonts:false});
+ try{
+  const doc=await loading.promise;
+  if(doc.numPages>160)throw Error('Paste the relevant pages for reports over 160 pages.');
+  let text='';
+  for(let i=1;i<=doc.numPages;i++){
+   const page=await doc.getPage(i),content=await page.getTextContent();
+   text+=content.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('')+'\n';page.cleanup();
+   if(text.length>1000000)throw Error('Paste the relevant pages from this long report.');
+  }
+  return text;
+ }finally{await loading.destroy()}
+}
+const extract=field('extract-list'),use=field('use-selected'),note=field('extract-note');
+extract.onclick=async()=>{
+ extract.disabled=true;candidate.replaceChildren();use.hidden=true;note.textContent='Checking text on this device…';
+ try{
+  const pasted=value('report-notes').trim();
+  const raw=pasted||(report.files[0]?await readReport(report.files[0]):'');
+  const lines=Array.from(new Set(raw.split(/\n+|[.!?]\s+/).map(x=>x.trim().replace(/\s+/g,' ')).filter(t=>t.length>9&&/repair|replac|damag|leak|broken|miss(ing)?|loose|fault|crack|recommend|defect|patch|inoperable|deterior|rotte|caulk|adjust|install|not working/i.test(t)&&!/no (defects|repair|damage)|not inspected/i.test(t)).map(t=>t.slice(0,280))));
+  checks(candidate,lines.slice(0,60));use.hidden=!lines.length;
+  note.textContent=lines.length?'Showing '+Math.min(lines.length,60)+' of '+lines.length+' possible excerpts. Check only work you want. Review clipped lines and remove personal details.':'No matches. For a scan, paste the relevant repair text or add a task manually.';
+ }catch{note.textContent='Unable to read this file. Use a text PDF under 20 MB and 160 pages or paste the relevant lines.'}
+ finally{extract.disabled=false}
+};
+use.onclick=()=>{addJobs(selected(candidate));report.value='';field('report-notes').value='';candidate.replaceChildren();use.hidden=true;note.textContent='Review your repair list above.'};
+const seasonal=field('season-tasks');
+field('season').onchange=()=>checks(seasonal,[['Inspect exterior caulk','Check fence and gate alignment','Clean gutters'],['Check deck boards','Inspect exterior paint','Adjust exterior doors'],['Check door weatherstripping','Clean gutters','Inspect window seals'],['Check cabinet hinges','Check bath caulking','Touch up interior paint']][field('season').selectedIndex]);
+field('season').onchange();
+field('season-add').onclick=()=>addJobs(selected(seasonal));
+field('season-reminder').onclick=()=>{
+ const day=value('season-date').replaceAll('-',''),tasks=selected(seasonal);
+ if(!day||!tasks.length){feedback.textContent='Check at least one task and choose a date.';return}
+ download('home-care.ics',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//P5//Maintenance//EN','BEGIN:VEVENT','UID:'+Date.now()+'@boisehandyman.co','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z','DTSTART;VALUE=DATE:'+day,'RRULE:FREQ=YEARLY','SUMMARY:'+value('season')+' home maintenance','DESCRIPTION:'+tasks.join(' / '),'END:VEVENT','END:VCALENDAR',''].join('\r\n'),'text/calendar');
+ feedback.textContent='Import the reminder into your calendar. No visit has been booked.'
+};
+field('repair-request').onclick=()=>{renderPlan();useQuote()};
+
  const input=field('uploads'),tray=field('previews');
+ const mapping=document.createElement('div');mapping.className='repair-tools';tray.after(mapping);
+ const photoFiles=new Map();
+ function describePhotos(){
+  mapping.replaceChildren();
+  for(const [i,button] of all('#previews button').entries()){
+   const label=document.createElement('label'),task=document.createElement('input');
+   label.textContent='Photo '+(i+1)+' · Room or task'; task.value=button.dataset.task||'';task.maxLength=100;
+   task.oninput=()=>{button.dataset.task=task.value.trim();renderPlan()};
+   label.append(task);mapping.append(label);
+  }
+ }
+ bind(window,'p5:collect-repair-photos',e=>{for(const b of all('#previews button')){const file=photoFiles.get(b);if(file)e.detail.push(file)}});
+
  input.onchange=()=>{
   let skipped=0;
   for(const file of input.files){
    if(tray.children.length>=6||!file.type.startsWith('image/')||file.size>20000000){skipped++;continue}
    const url=URL.createObjectURL(file),img=new Image(),button=document.createElement('button');
    disposals.push(()=>URL.revokeObjectURL(url));
-   button.setAttribute('aria-label','Remove '+file.name);button.onclick=()=>{URL.revokeObjectURL(url);button.remove()};
-   img.alt=file.name;img.onerror=()=>{button.click();field('upload-msg').textContent='Couldn’t preview that photo. Try a JPEG or PNG.'};img.src=url;button.append(img);tray.append(button);
+   button.setAttribute('aria-label','Remove '+file.name);photoFiles.set(button,file);button.onclick=()=>{URL.revokeObjectURL(url);photoFiles.delete(button);button.remove();describePhotos();renderPlan()};
+   img.alt=file.name;img.onerror=()=>{button.click();field('upload-msg').textContent='Couldn’t preview that photo. Try a JPEG or PNG.'};img.src=url;button.append(img);tray.append(button);describePhotos();
   }
-  field('upload-msg').textContent=skipped?'Up to six photos, each under 20 MB. Some files were skipped.':'Tap a photo to remove it. Photos clear when you leave.';
+  field('upload-msg').textContent=skipped?'Up to six photos, each under 20 MB. Some files were skipped.':'Tap to remove. Confirm photos after sending the request. Leaving clears them.';
   input.value=''
  }
 }
