@@ -679,6 +679,7 @@ if(brand===2){
     sessionStorage.setItem('p5:estimate-plan',JSON.stringify({at:Date.now(),project,values}));
     destination.hash='from-studio';
    }catch{}
+   if(brand===4 && project==='handyman' && !values)destination.hash='repair-list';
    if(project&&!custom)destination.searchParams.set('project',project);
    location.assign(destination.href);
   };
