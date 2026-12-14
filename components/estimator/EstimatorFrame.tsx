@@ -48,6 +48,29 @@ function remembered(key: string): Record<string, unknown> {
   }
 }
 
+/** Pass only known public planning options. P5 validates catalog availability. */
+function entryFragment(brand: string, project: string | null) {
+  const hash = window.location.hash;
+  if (hash === "#from-studio") return "#newPlan";
+  if (brand === "handyman" && project === "handyman" && hash === "#repair-list") return hash;
+  if (brand !== "cabinet") return "";
+  const input = new URLSearchParams(hash.slice(1));
+  let designs = input.get("cabinet") ?? "";
+  if (!input.has("cabinet")) {
+    try {
+      const saved = JSON.parse(localStorage.getItem("cabinet-comparisons-v1") || "[]");
+      if (Array.isArray(saved)) designs = saved.slice(0, 3).map(look =>
+        [look?.slug, look?.profile, look?.hardware, look?.counter].join("~")
+      ).join("|");
+    } catch { /* Direct links work with storage off. */ }
+  }
+  if (!designs || designs.length > 650) return "";
+  const looks = designs.split("|");
+  const allowed = /^[a-z0-9-]{1,112}~(?:slab|three-piece|modern-shaker|thin-shaker|alpha-shaker|beta-shaker)~(?:Brass|Nickel|Black)?~(?:Quartz|Granite|Butcher block|Laminate)?$/;
+  if (looks.length > 3 || !looks.every(look => allowed.test(look))) return "";
+  return "#cabinet=" + encodeURIComponent(designs);
+}
+
 export type EstimatorFrameProps = {
   /** This site's id in the estimator: remodeling, construction, handyman or cabinet. */
   brand: string;
@@ -94,7 +117,7 @@ export default function EstimatorFrame({ brand, project = null, title, headerOff
         if (/^https?:$/.test(source.protocol) && source.origin !== window.location.origin) query.set("referrer", source.origin);
       } catch { /* Ignore invalid referrers. */ }
     }
-    setSrc(`${ESTIMATOR_ORIGIN}/estimator/embed?${query.toString()}${chosen==="handyman" && window.location.hash==="#repair-list" ? "#repair-list" : window.location.hash==="#from-studio"?"#newPlan":""}`);
+    setSrc(`${ESTIMATOR_ORIGIN}/estimator/embed?${query.toString()}${entryFragment(brand, chosen)}`);
   }, [brand, project]);
 
   useEffect(() => {
