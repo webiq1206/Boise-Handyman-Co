@@ -803,6 +803,16 @@ function DetailsPanel({
   const [email, setEmail] = useState("");
   const [list, setList] = useState("");
   const [files, setFiles] = useState<Upload[]>([]);
+  const checkedPhotos=useRef(false);
+  useEffect(()=>{
+    if(wasCallback||checkedPhotos.current)return;
+    checkedPhotos.current=true;
+    const selected:File[]=[];
+    window.dispatchEvent(new CustomEvent("p5:collect-repair-photos",{detail:selected}));
+    const {accepted,problems}=partitionRequestFiles(selected,[]);
+    if(accepted.length)setFiles(pick(accepted).map(x=>({...x,status:"ready" as const})));
+    if(problems.length)setFileNote(problems.join(" "));
+  },[wasCallback]);
   const [fileNote, setFileNote] = useState("");
   const [error, setError] = useState("");
   const [emailError, setEmailError] = useState("");
@@ -887,7 +897,7 @@ function DetailsPanel({
       <details className="hm-form-more" data-testid="quote-details-disclosure">
         <summary id={ids("title")}>
           <Plus className="hm-form-more-icon" size={16} aria-hidden="true" />
-          <span>Add photos, plans or details (optional)</span>
+          <span>{files.length ? "Review "+files.length+" files and save to attach" : "Add photos, plans or details (optional)"}</span>
         </summary>
     <form className="hm-form-more-body" onSubmit={onSave} noValidate data-quote-details-form="">
 
