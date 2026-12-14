@@ -9,11 +9,9 @@ try {
  for(const [name,engine] of Object.entries({chromium,webkit})) {
   const browser=await engine.launch();
   try { for(const width of [390,1440]) {
-   const entries=[['main','main a[href="/contact"]','contact-page'],['footer-estimate','footer a[href="/#consult"]','consult'],['footer-contact','footer a[href="/#consult"]','consult']];
-   // Owner decision, 13 November 2026: the header call to action opens /instant-estimate, so
-   // the fourth desktop journey enters the request form from the homepage estimate band's
-   // "Send your list and photos" link instead of from the header.
-   if(width===1440)entries.push(['main-form','main a[href="/#consult"]','consult']);
+   const entries=[['main','main #process a[href="/contact"]:visible','contact-page'],['footer-estimate','footer a[href="/#consult"]','consult'],['footer-contact','footer a[href="/#consult"]','consult']];
+   // Cover the visible repair planner and contact links independently of the older disclosures.
+   if(width===1440)entries.push(['main-form','main #planning a[href="/#consult"]:visible','consult']);
    for(const [entry,selector,target] of entries) {
     const context=await browser.newContext({viewport:{width,height:900}});
     await context.route('**/*',r=>{const u=new URL(r.request().url());return u.origin===origin&&!u.pathname.startsWith('/api/')&&r.request().method()==='GET'?r.continue():r.abort('blockedbyclient');});
@@ -32,6 +30,7 @@ try {
       await expect(company).toHaveJSProperty('open',true);
      }
      const entryLink=page.locator(selector).first();
+     await expect(entryLink).toBeVisible();
      if(entry==='footer-contact'){await entryLink.focus();await page.keyboard.press('Enter');}else await entryLink.click();
      const isContact=target==='contact-page';
      await page.waitForURL(u=>isContact?u.pathname==='/contact':u.pathname==='/'&&u.hash==='#'+target);
