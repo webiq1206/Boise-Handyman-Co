@@ -55,7 +55,7 @@ const STEPS = [
     text: "Choose the repairs, installs or touch-ups on your to-do list and tell the estimator a little about each one.",
   },
   {
-    title: "We add your home's public record",
+    title: "Include your address if helpful",
     text: "Where the county publishes it, details about your home are filled in from the public record, so there is less to type.",
   },
   {
