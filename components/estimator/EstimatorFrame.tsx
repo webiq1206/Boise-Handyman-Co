@@ -121,7 +121,10 @@ export default function EstimatorFrame({ brand, project = null, title, headerOff
   }, [brand, project]);
 
   useEffect(() => {
-    let moved = false;
+    // A direct repair-list entry should put the controls in view on the
+    // first question, just as a subsequent step does.
+    let moved = brand === "handyman" && window.location.hash === "#repair-list"
+      && (project ?? new URLSearchParams(window.location.search).get("project")) === "handyman";
     const room = () => Math.max(480, window.innerHeight - headerOffset);
     const sendRoom = () => frame.current?.contentWindow?.postMessage({ type: "p5-estimator-viewport", height: room() }, ESTIMATOR_ORIGIN);
 
@@ -153,7 +156,7 @@ export default function EstimatorFrame({ brand, project = null, title, headerOff
       } else if (data.type === "p5-estimator-height" && typeof data.height === "number" && Number.isFinite(data.height)) {
         setHeight(Math.min(20000, Math.max(480, Math.ceil(data.height))));
       } else if (data.type === "p5-estimator-step") {
-        // The first step is the page loading: leave the visitor where they are.
+        // Normal entry preserves the introduction on initial load.
         // After that, each new question starts at the top of the frame.
         if (moved && frame.current) {
           const top = frame.current.getBoundingClientRect().top + window.scrollY - headerOffset;
