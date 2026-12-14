@@ -97,6 +97,18 @@ export default async function ServicePage(props: { params: Promise<{ slug: strin
     : undefined;
 
   const sections: LandingSection[] = [
+    ...(service.slug === "home-maintenance" ? [{
+      heading: "Which repairs can I group into one visit?",
+      paragraphs: [
+        "For example, list one sticking door, two shelves and a small drywall patch on one request. Note which room each job is in and who has the materials. A patch may need extra drying time, so confirm whether painting will need another visit.",
+        "For inspection repairs, keep the report item numbers and requested completion date with the list. A preferred date is only a request until the team confirms it.",
+      ],
+      links: [
+        { label: "Choose my repair tasks", href: "/instant-estimate?project=handyman" },
+        { label: "Check wall patch sizes", href: "/services/drywall-repair" },
+        { label: "Use the seasonal checklist", href: "/blog/seasonal-home-maintenance-checklist-boise" },
+      ],
+    }] : []),
     ...(service.slug === 'drywall-repair'
       ? [{
           heading: 'What to send for a drywall repair quote',
