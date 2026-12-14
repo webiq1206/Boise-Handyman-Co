@@ -897,7 +897,7 @@ function DetailsPanel({
       <details className="hm-form-more" data-testid="quote-details-disclosure">
         <summary id={ids("title")}>
           <Plus className="hm-form-more-icon" size={16} aria-hidden="true" />
-          <span>{files.length ? "Review "+files.length+" files and save to attach" : "Add photos, plans or details (optional)"}</span>
+          {files.length ? <span>Review {files.length} {files.length === 1 ? "file" : "files"} and save to attach</span> : <span>Add photos, plans or details (optional)</span>}
         </summary>
     <form className="hm-form-more-body" onSubmit={onSave} noValidate data-quote-details-form="">
 
