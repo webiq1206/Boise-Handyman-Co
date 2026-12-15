@@ -1,5 +1,6 @@
+import { ReadingCopy } from '@/components/marketing/GuideContentBlocks';
+import { ExpandDetailsOnAnchor } from '@/components/marketing/ExpandDetailsOnAnchor';
 import { LazyConsultationForm as ConsultationForm } from "@/components/LazyConsultationForm";
-import { ReadMore } from '@/components/marketing/ReadMore';
 import { QuoteFormAnchor } from "@/components/QuoteFormAnchor";
 import { LandingContactActions } from "@/components/marketing/LandingContactActions";
 import { InteriorHero,InteriorProjectAside } from '@/components/approved/InteriorLayout';
@@ -357,7 +358,7 @@ export function LandingPageTemplate({
           </div>
         </Section>
       )}
-{showDetailBody&&<div className="interior-detail-body"><div><p className="interior-eyebrow">A CLEAR SCOPE</p><h2>Plan the details.<br/><em>Know the next step.</em></h2>{inclusions&&inclusions.length>0&&<ul className="interior-scope-list">{inclusions.map((item,i)=><li key={item}><span>{String(i+1).padStart(2,'0')}</span>{item}</li>)}</ul>}</div><InteriorProjectAside>{timeline&&<p className="ed-body mt-6">{timeline}</p>}</InteriorProjectAside></div>}
+{showDetailBody&&<div className="interior-detail-body"><div><p className="interior-eyebrow">A CLEAR SCOPE</p><h2>What’s included</h2>{inclusions&&inclusions.length>0&&<ul className="interior-scope-list">{inclusions.map((item,i)=><li key={item}><span>{String(i+1).padStart(2,'0')}</span>{item}</li>)}</ul>}</div><InteriorProjectAside>{timeline&&!costGuidance&&!showNotesBand&&<p className="ed-body mt-6">{timeline}</p>}</InteriorProjectAside></div>}
 
       {/* ─── Cost and timeline expectation ───
           Cost guidance follows the concise scope and estimate sidebar. */}
@@ -379,7 +380,7 @@ export function LandingPageTemplate({
               </div>
               <Reveal delay={60}>
                 {costGuidance.paragraphs.map((p, i) => (
-                  <p key={i} className={i === 0 ? 'ed-lede' : 'ed-body mt-5'}>{p}</p>
+                  <p key={i} className={i === 0 ? 'ed-lede' : 'ed-body mt-5'}><ReadingCopy text={p} /></p>
                 ))}
                 {costGuidance.links && costGuidance.links.length > 0 && (
                   <ul className="mt-8 flex list-none flex-wrap gap-x-8 gap-y-3 p-0">
@@ -531,7 +532,7 @@ export function LandingPageTemplate({
           <div className="ed-shell">
             <div className="mx-auto grid max-w-3xl gap-10" data-reviewed-search-guide={focusedDrywallHero ? '' : undefined}>
               {/* Keep the guide index above centered copy at every width. */}
-              <aside aria-label="In this guide">
+              <aside aria-label="In this guide" data-reading-index="">
                 <Reveal>
                   <p className="ed-eyebrow">In this guide</p>
                   <ol className="m-0 list-none border-t p-0" style={line}>
@@ -549,7 +550,8 @@ export function LandingPageTemplate({
                   </ol>
                 </Reveal>
               </aside>
-              <div className="space-y-[clamp(48px,6vw,88px)]">
+              <div className="reading-topics reading-planning">
+                <ExpandDetailsOnAnchor label="Project details" />
                 {sections.map((section, i) => {
                   // Mid-guide photography for mobile scroll rhythm: after the first
                   // long-form block, and again near the midpoint on longer pages.
@@ -565,36 +567,37 @@ export function LandingPageTemplate({
                   return (
                     <div key={section.heading}>
                       <Reveal delay={Math.min(i, 4) * 60}>
-                        <h2 id={sectionId(section.heading)} className="ed-h2-sm ed-statement-wide scroll-mt-28">{section.heading}</h2>
-                        {(() => {
-                          const rendered = (section.paragraphs ?? []).map((p, j) => (
-                            <p key={j} className={ledeFirst && j === 0 ? 'ed-lede mt-6 max-w-[52ch]' : j === 0 ? 'ed-body mt-6 max-w-[62ch]' : 'ed-body mt-4 max-w-[62ch]'}>{p}</p>
-                          ));
-                          // Phones: the first paragraph shows and the rest fold behind
-                          // "Read more" (still in the HTML). Paid-traffic pages are left as they are.
-                          if (callFirst || rendered.length < 2) return rendered;
-                          return <>{rendered[0]}<ReadMore>{rendered.slice(1)}</ReadMore></>;
-                        })()}
-                        {section.subsections?.map((sub) => (
-                          <div key={sub.heading} className="mt-8 border-t pt-6" style={line}>
-                            <h3 className="ed-h4">{sub.heading}</h3>
-                            {sub.paragraphs.map((p, k) => (
-                              <p key={k} className="ed-body mt-3 max-w-[62ch]">{p}</p>
+                        <details
+                          className="guide-section-details reading-topic"
+                          open={sections.length === 1 || callFirst || /\b(costs?|pricing|permits?|safety|warnings?|emergency|hazards?)\b/i.test(section.heading)}
+                        >
+                          <summary className="guide-section-summary"><h2 id={sectionId(section.heading)} className="ed-h2-sm ed-statement-wide scroll-mt-28">{section.heading}</h2></summary>
+                          <div className="reading-copy">
+                            {section.paragraphs?.map((p, j) => (
+                                <p key={j} className={ledeFirst && j === 0 ? 'ed-lede mt-6 max-w-[52ch]' : j === 0 ? 'ed-body mt-6 max-w-[62ch]' : 'ed-body mt-4 max-w-[62ch]'}>{p}</p>
+                              ))}
+                            {section.subsections?.map((sub) => (
+                              <div key={sub.heading} className="mt-8 border-t pt-6" style={line}>
+                                <h3 className="ed-h4">{sub.heading}</h3>
+                                {sub.paragraphs.map((p, k) => (
+                                  <p key={k} className="ed-body mt-3 max-w-[62ch]">{p}</p>
+                                ))}
+                              </div>
                             ))}
+                            {section.links && section.links.length > 0 && (
+                              <ul className="ed-rule-list mt-8">
+                                {section.links.map((link) => (
+                                  <li key={link.href}>
+                                    <Link href={link.href} className="ed-rule-link">
+                                      {link.label}
+                                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
                           </div>
-                        ))}
-                        {section.links && section.links.length > 0 && (
-                          <ul className="ed-rule-list mt-8">
-                            {section.links.map((link) => (
-                              <li key={link.href}>
-                                <Link href={link.href} className="ed-rule-link">
-                                  {link.label}
-                                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
+                        </details>
                       </Reveal>
                       {showInlinePhoto && inlineSrc && (
                         <figure className="mt-10 not-prose">
@@ -688,8 +691,8 @@ export function LandingPageTemplate({
             {/* Native disclosure: every answer stays in the HTML for search and
                 assistive technology, and one question is open at a time. */}
             <div className="lx-faq w-full border-t" style={line}>
-              {faqs.map((faq, i) => (
-                <details key={faq.question} name="landing-faq" open={i === 0} className="border-b" style={line}>
+              {faqs.map((faq) => (
+                <details key={faq.question} name="landing-faq" className="border-b" style={line}>
                   <summary><h3 className="ed-h4 text-left">{faq.question}</h3></summary>
                   <p className="ed-body text-[0.9375rem]">{faq.answer}</p>
                 </details>
