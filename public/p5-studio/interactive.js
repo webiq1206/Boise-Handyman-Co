@@ -343,7 +343,9 @@ function useQuote(){
  textarea.focus({preventScroll:true});textarea.scrollIntoView({block:'center',behavior:'instant'});
 }
 
-const roomRepairs=[];
+// Keep only deliberately added items with this tab's plan, never uploaded files or the raw report.
+const roomRepairs=Array.isArray(plan.jobs)?plan.jobs.filter(t=>typeof t==='string').slice(0,100):[];
+plan.jobs=roomRepairs;
 const optionsPanel=field('scope-options');
 // Planning is opt-in. Only predefined selections and public inspiration images travel.
 const bar=one('.study-plan');
@@ -449,6 +451,7 @@ workspace.id='repair-workspace';workspace.className='scope-options wrap';
 workspace.setAttribute('data-clarity-mask','True');
 workspace.innerHTML=`<summary>Add notes, inspection items or maintenance</summary>
 <div class="repair-tools">
+<p>Added notes stay with your plan in this tab. Only common repair quantities transfer to instant pricing.</p>
 <label>Room<select id="repair-area"><option>Kitchen</option><option>Bathroom</option><option>Living room</option><option>Bedroom</option><option>Garage</option><option>Exterior</option><option>Other</option></select></label>
 <label>Repair<input id="repair-note" maxlength="180" placeholder="What needs attention?"></label>
 <button type="button" class="text-link" id="add-job">Add to my list</button>
@@ -544,6 +547,7 @@ field('season-reminder').onclick=()=>{
  feedback.textContent='Import the reminder into your calendar. No visit has been booked.'
 };
 field('repair-request').onclick=()=>{renderPlan();useQuote()};
+if(jobs.length){showJobs();workspace.open=true}
 
  const input=field('uploads'),tray=field('previews');
  const mapping=document.createElement('div');mapping.className='repair-tools';tray.after(mapping);
