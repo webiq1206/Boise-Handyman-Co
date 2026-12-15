@@ -1,6 +1,6 @@
 import ProjectStudio from "@/components/studio/ProjectStudio";
 import planningPage from "@/components/studio/handyman.json";
-import ProjectCover, { ProjectPlanner } from "@/components/ProjectCover";
+import ProjectCover from "@/components/ProjectCover";
 import type { CSSProperties, ReactNode } from 'react';
 import { ProofStrip } from '@/components/family/ProofStrip';
 import { CONTRACTOR_REGISTRATION } from '@/components/ContractorCredential';
@@ -32,7 +32,6 @@ export function ApprovedHomeHero({heroClassName}: {heroClassName?: string} = {})
           { label: 'Registered', text: CONTRACTOR_REGISTRATION },
         ]}
       />
-      <ProjectPlanner brand="handyman" />
       </details>
     </>
   );

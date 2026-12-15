@@ -271,6 +271,9 @@ function addDetails(){
   repairs.forEach((title,i)=>{const n=optionIndex('job-'+i);if(n)summary.push(title+' × '+n)});
   summary.push(...roomRepairs);
   for(const [i,b] of all('#previews button').entries())if(b.dataset.task)summary.push('Photo '+(i+1)+' · '+b.dataset.task);
+  const count=repairs.reduce((total,_,i)=>total+optionIndex('job-'+i),0);
+  one('summary',field('scope-options')).textContent=count?'Common repairs ('+count+')':'Add common repairs';
+  one('[data-start="handyman"]').textContent=count?'Review '+count+' repair'+(count===1?'':'s')+' and estimate':'Open full repair list';
   if(!roomRepairs.length&&!transferOptions('handyman'))summary.push('Choose jobs in the repair list or describe your repairs in the quote form.');
  }
  if(brand===2)field('scope-options').hidden=!!plan.space;
@@ -343,16 +346,14 @@ function useQuote(){
 const roomRepairs=[];
 const optionsPanel=field('scope-options');
 // Planning is opt-in. Only predefined selections and public inspiration images travel.
+const bar=one('.study-plan');
 const hub=document.createElement('a');
-const tools=['Compare project budgets','Plan a build within budget','Compare remodeling choices','Measure and plan cabinets','Plan a repair visit','Check ADU fit and financing'];
-hub.textContent=tools[brand]+' ↗';
-hub.href='https://p5homeco.com/my-project#team='+brand;
-hub.style.cssText='display:flex;align-items:center;min-height:48px;margin:12px 0;color:var(--accent-ink);text-decoration:underline;text-underline-offset:4px;font-weight:600';
-optionsPanel.after(hub);
+hub.className='text-link';
+hub.textContent=brand===4?'Save repair quantities ↗':brand===5?'Compare ADU budgets ↗':'Compare budgets ↗';
+if(bar)bar.append(hub);
 const planSave=document.createElement('a');
 planSave.className='text-link';planSave.textContent='My Project at P5 ↗';
-planSave.href=hub.href;
-planSave.onclick=()=>{
+function syncPlanLink(){
  const params=new URLSearchParams({team:String(brand)});
  const add=(project,answers={})=>params.append('option',JSON.stringify({project,answers,tier:'mid'}));
  if(!brand){
@@ -368,7 +369,7 @@ planSave.onclick=()=>{
  }
  if(brand===5&&plan.Size===1)add('adu',{type:'detached'});
  for(const i of plan.fav.slice(0,10))params.append('image',location.origin+'/p5-studio/assets/'+images[i][0]+'.webp');
- planSave.href='https://p5homeco.com/my-project#'+params;
+ planSave.href=hub.href='https://p5homeco.com/my-project#'+params;
 };
 one('[data-download]').parentElement.append(planSave);
 const caption=document.createElement('small');
@@ -395,6 +396,7 @@ function renderPlan(){
 
  }
  addDetails();
+ syncPlanLink();
  if(plan.idea)summary.unshift('My project · '+plan.idea);
  if(plan.fav.length)summary.push('Saved inspiration · '+plan.fav.map(i=>images[i][1]).join(', '));
  const data=one('.plan-data');data.replaceChildren();
@@ -445,7 +447,7 @@ if(brand===4){
 const workspace=document.createElement('details');
 workspace.id='repair-workspace';workspace.className='scope-options wrap';
 workspace.setAttribute('data-clarity-mask','True');
-workspace.innerHTML=`<summary>Room list, inspection & maintenance</summary>
+workspace.innerHTML=`<summary>Add notes, inspection items or maintenance</summary>
 <div class="repair-tools">
 <label>Room<select id="repair-area"><option>Kitchen</option><option>Bathroom</option><option>Living room</option><option>Bedroom</option><option>Garage</option><option>Exterior</option><option>Other</option></select></label>
 <label>Repair<input id="repair-note" maxlength="180" placeholder="What needs attention?"></label>
@@ -468,7 +470,7 @@ workspace.innerHTML=`<summary>Room list, inspection & maintenance</summary>
 <a class="text-link" target="_blank" rel="noreferrer" href="https://meetings-na2.hubspot.com/client3">See P5 consultation times ↗</a>
 <p>Choose 15 minutes for a phone call. Repair visits are confirmed separately.</p>
 </div>`;
-hub.after(workspace);
+bar.before(workspace);
 if(location.hash==='#repair-workspace')workspace.open=true;
 const report=field('local-report'),roomList=field('room-jobs'),candidate=field('candidates'),feedback=field('repair-note-status');
 const jobs=roomRepairs;
