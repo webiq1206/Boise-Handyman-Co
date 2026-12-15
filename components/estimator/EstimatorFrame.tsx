@@ -117,7 +117,14 @@ export default function EstimatorFrame({ brand, project = null, title, headerOff
         if (/^https?:$/.test(source.protocol) && source.origin !== window.location.origin) query.set("referrer", source.origin);
       } catch { /* Ignore invalid referrers. */ }
     }
-    setSrc(`${ESTIMATOR_ORIGIN}/estimator/embed?${query.toString()}${entryFragment(brand, chosen)}`);
+    const entry = entryFragment(brand, chosen);
+    // The embedded document is created anew even when the visitor reloads
+    // or returns to this page. Pass only the navigation intent, never answers.
+    const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    const returning = navigation && (navigation.type === "reload" || navigation.type === "back_forward")
+      && navigation.name.split("#")[0] === window.location.href.split("#")[0];
+    const resume = returning && (entry === "#repair-list" || entry.startsWith("#cabinet="));
+    setSrc(`${ESTIMATOR_ORIGIN}/estimator/embed?${query.toString()}${entry}${resume ? "&resume=1" : ""}`);
   }, [brand, project]);
 
   useEffect(() => {
