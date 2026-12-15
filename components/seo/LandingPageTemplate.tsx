@@ -1,3 +1,4 @@
+import { ReadingCopy } from '@/components/marketing/GuideContentBlocks';
 import { ExpandDetailsOnAnchor } from '@/components/marketing/ExpandDetailsOnAnchor';
 import { LazyConsultationForm as ConsultationForm } from "@/components/LazyConsultationForm";
 import { QuoteFormAnchor } from "@/components/QuoteFormAnchor";
@@ -379,7 +380,7 @@ export function LandingPageTemplate({
               </div>
               <Reveal delay={60}>
                 {costGuidance.paragraphs.map((p, i) => (
-                  <p key={i} className={i === 0 ? 'ed-lede' : 'ed-body mt-5'}>{p}</p>
+                  <p key={i} className={i === 0 ? 'ed-lede' : 'ed-body mt-5'}><ReadingCopy text={p} /></p>
                 ))}
                 {costGuidance.links && costGuidance.links.length > 0 && (
                   <ul className="mt-8 flex list-none flex-wrap gap-x-8 gap-y-3 p-0">
@@ -550,7 +551,7 @@ export function LandingPageTemplate({
                 </Reveal>
               </aside>
               <div className="reading-topics reading-planning">
-                <ExpandDetailsOnAnchor />
+                <ExpandDetailsOnAnchor label="Project details" />
                 {sections.map((section, i) => {
                   // Mid-guide photography for mobile scroll rhythm: after the first
                   // long-form block, and again near the midpoint on longer pages.
@@ -567,40 +568,37 @@ export function LandingPageTemplate({
                     <div key={section.heading}>
                       <Reveal delay={Math.min(i, 4) * 60}>
                         <details
-                        className="guide-section-details reading-topic"
-                        open={sections.length === 1 || callFirst || /\b(costs?|pricing|permits?|safety|warnings?|emergency|hazards?)\b/i.test(section.heading)}
-                      >
-                        <summary className="guide-section-summary"><h2 id={sectionId(section.heading)} className="ed-h2-sm ed-statement-wide scroll-mt-28">{section.heading}</h2></summary>
-                        <div className="reading-copy">
-                        {(() => {
-                          const rendered = (section.paragraphs ?? []).map((p, j) => (
-                            <p key={j} className={ledeFirst && j === 0 ? 'ed-lede mt-6 max-w-[52ch]' : j === 0 ? 'ed-body mt-6 max-w-[62ch]' : 'ed-body mt-4 max-w-[62ch]'}>{p}</p>
-                          ));
-                          return rendered;
-                        })()}
-                        {section.subsections?.map((sub) => (
-                          <div key={sub.heading} className="mt-8 border-t pt-6" style={line}>
-                            <h3 className="ed-h4">{sub.heading}</h3>
-                            {sub.paragraphs.map((p, k) => (
-                              <p key={k} className="ed-body mt-3 max-w-[62ch]">{p}</p>
+                          className="guide-section-details reading-topic"
+                          open={sections.length === 1 || callFirst || /\b(costs?|pricing|permits?|safety|warnings?|emergency|hazards?)\b/i.test(section.heading)}
+                        >
+                          <summary className="guide-section-summary"><h2 id={sectionId(section.heading)} className="ed-h2-sm ed-statement-wide scroll-mt-28">{section.heading}</h2></summary>
+                          <div className="reading-copy">
+                            {section.paragraphs?.map((p, j) => (
+                                <p key={j} className={ledeFirst && j === 0 ? 'ed-lede mt-6 max-w-[52ch]' : j === 0 ? 'ed-body mt-6 max-w-[62ch]' : 'ed-body mt-4 max-w-[62ch]'}>{p}</p>
+                              ))}
+                            {section.subsections?.map((sub) => (
+                              <div key={sub.heading} className="mt-8 border-t pt-6" style={line}>
+                                <h3 className="ed-h4">{sub.heading}</h3>
+                                {sub.paragraphs.map((p, k) => (
+                                  <p key={k} className="ed-body mt-3 max-w-[62ch]">{p}</p>
+                                ))}
+                              </div>
                             ))}
+                            {section.links && section.links.length > 0 && (
+                              <ul className="ed-rule-list mt-8">
+                                {section.links.map((link) => (
+                                  <li key={link.href}>
+                                    <Link href={link.href} className="ed-rule-link">
+                                      {link.label}
+                                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
                           </div>
-                        ))}
-                        {section.links && section.links.length > 0 && (
-                          <ul className="ed-rule-list mt-8">
-                            {section.links.map((link) => (
-                              <li key={link.href}>
-                                <Link href={link.href} className="ed-rule-link">
-                                  {link.label}
-                                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                        </div>
-                      </details>
-                    </Reveal>
+                        </details>
+                      </Reveal>
                       {showInlinePhoto && inlineSrc && (
                         <figure className="mt-10 not-prose">
                           <div className="relative aspect-[16/10] overflow-hidden" style={{ border: '1px solid var(--ed-line)' }}>
