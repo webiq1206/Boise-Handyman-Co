@@ -204,7 +204,7 @@ export default function Re10RepairsPage() {
           <div className="ed-cards-3 lx-fold-list gap-5">
             {RE10_BENEFITS.map((b, i) => (
               <MarketingCard key={b.title} padding="lg">
-                <PhoneFold open={i === 0} summary={<h3 className="text-base font-normal text-foreground">{b.title}</h3>}>
+                <PhoneFold summary={<h3 className="text-base font-normal text-foreground">{b.title}</h3>}>
                   <p className="text-sm text-muted-foreground leading-relaxed">{b.body}</p>
                 </PhoneFold>
               </MarketingCard>
@@ -230,7 +230,7 @@ export default function Re10RepairsPage() {
           <div className="lx-fold-list grid lg:grid-cols-3 gap-5">
             {RE10_SERVICES.map((group, i) => (
               <MarketingCard key={group.heading} padding="lg">
-                <PhoneFold open={i === 0} summary={<h3 className="text-base font-normal text-foreground">{group.heading}</h3>}>
+                <PhoneFold summary={<h3 className="text-base font-normal text-foreground">{group.heading}</h3>}>
                 <ul className="space-y-2.5">
                   {group.items.map((i) => (
                     <li key={i} className="flex items-start gap-2.5 text-sm text-muted-foreground leading-relaxed">
@@ -341,7 +341,7 @@ export default function Re10RepairsPage() {
             {RE10_PROCESS.map((s, i) => (
               <li key={s.step}>
                 <div className="brc-display-num text-inverse-muted/70 text-2xl mb-2">{s.step}</div>
-                <PhoneFold open={i === 0} summary={<h3 className="text-base font-normal text-inverse-foreground">{s.title}</h3>}>
+                <PhoneFold summary={<h3 className="text-base font-normal text-inverse-foreground">{s.title}</h3>}>
                   <p className="text-sm text-inverse-foreground/70 leading-relaxed">{s.body}</p>
                 </PhoneFold>
               </li>

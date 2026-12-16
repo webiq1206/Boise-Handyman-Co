@@ -66,9 +66,7 @@ export default function SitemapPage() {
             {groups.map((group, index) =>
               group.entries.length === 0 ? null : (
                 <section key={group.heading} aria-labelledby={`sitemap-${group.heading.replace(/\s+/g, "-").toLowerCase()}`}>
-                  {/* Tap-to-open on phones (the first group starts open), always open from tablet up. */}
                   <PhoneFold
-                    open={index === 0}
                     summary={
                       <h2 id={`sitemap-${group.heading.replace(/\s+/g, "-").toLowerCase()}`} className="mobile-keep">
                         {group.heading} <span className="text-muted-foreground font-normal">({group.entries.length})</span>

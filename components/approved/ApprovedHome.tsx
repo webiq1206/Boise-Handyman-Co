@@ -14,7 +14,7 @@ import {SERVICE_AREA_CITY_NAMES} from '@/shared/contentData';
 import {brands} from './family-content';
 import {CTA_ESTIMATE,CTA_QUOTE,ESTIMATE_HREF,QUOTE_FORM_HREF} from '@/shared/ctaCopy';
 const Arrow=()=> <ArrowUpRight size={18} aria-hidden="true"/>;
-function Rows({items,numbered=false}:{items:[string,string][];numbered?:boolean}){return <Accordion type="single" collapsible defaultValue="0" className="f-accordion">{items.map(([title,copy],i)=><AccordionItem value={String(i)} key={title}><AccordionTrigger>{numbered&&<span className="f-number" aria-hidden="true">{String(i+1).padStart(2,"0")}</span>}<span>{title}</span></AccordionTrigger><AccordionContent>{copy}</AccordionContent></AccordionItem>)}</Accordion>}
+function Rows({items,numbered=false}:{items:[string,string][];numbered?:boolean}){return <Accordion type="single" collapsible className="f-accordion">{items.map(([title,copy],i)=><AccordionItem value={String(i)} key={title}><AccordionTrigger>{numbered&&<span className="f-number" aria-hidden="true">{String(i+1).padStart(2,"0")}</span>}<span>{title}</span></AccordionTrigger><AccordionContent>{copy}</AccordionContent></AccordionItem>)}</Accordion>}
 
 /*
  * Homepage sections: each promise is said once. The process (how it works),
