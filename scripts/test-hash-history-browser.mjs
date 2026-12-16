@@ -10,8 +10,8 @@ try {
   const browser=await engine.launch();
   try { for(const width of [390,1440]) {
    const entries=[['main','main #process a[href="/contact"]:visible','contact-page'],['footer-estimate','footer a[href="/#consult"]','consult'],['footer-contact','footer a[href="/#consult"]','consult']];
-   // Cover the visible repair planner and contact links independently of the older disclosures.
-   if(width===1440)entries.push(['main-form','main #planning a[href="/#consult"]:visible','consult']);
+   // The studio now transfers the plan in place. The request link lives in Repair options.
+   entries.push(['main-form','main .fr-estimate-strip a[href="/#consult"]:visible','consult']);
    for(const [entry,selector,target] of entries) {
     const context=await browser.newContext({viewport:{width,height:900}});
     await context.route('**/*',r=>{const u=new URL(r.request().url());return u.origin===origin&&!u.pathname.startsWith('/api/')&&r.request().method()==='GET'?r.continue():r.abort('blockedbyclient');});
@@ -29,6 +29,13 @@ try {
       if(entry==='footer-contact'){await summary.focus();await page.keyboard.press('Enter');}
       else await summary.click();
       await expect(company).toHaveJSProperty('open',true);
+     }
+     if(entry==='main-form') {
+      await expect(page.locator('main #planning')).toBeVisible();
+      const options=page.locator('main details.p5-extra').filter({has:page.locator('.fr-estimate-strip')});
+      await expect(options).toHaveJSProperty('open',false);
+      await options.locator(':scope > summary').click();
+      await expect(options).toHaveJSProperty('open',true);
      }
      const entryLink=page.locator(selector).first();
      await expect(entryLink).toBeVisible();
@@ -59,6 +66,6 @@ try {
   }} finally {await browser.close();}
  }
 } finally {await fs.writeFile('p5-verification/hash-history-results.json',JSON.stringify(results,null,2)+'\n');}
-assert.equal(results.length,14);
+assert.equal(results.length,16);
 console.log(JSON.stringify(results));
-console.log('14 real route/content Back/Forward journeys passed; no submissions or external requests');
+console.log('16 real route/content Back/Forward journeys passed; no submissions or external requests');
