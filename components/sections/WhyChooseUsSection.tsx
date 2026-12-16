@@ -81,7 +81,7 @@ export function WhyChooseUsSection({ limit }: WhyChooseUsSectionProps) {
               at a time, and every paragraph stays in the HTML. */}
           <div className="lx-faq lx-why w-full border-t" style={{ borderColor: "var(--ed-line)" }}>
             {items.map((item, i) => (
-              <details key={item.title} name="why-choose-us" open={i === 0} className="border-b" style={{ borderColor: "var(--ed-line)" }}>
+              <details key={item.title} name="why-choose-us" className="border-b" style={{ borderColor: "var(--ed-line)" }}>
                 <summary>
                   <span className="lx-why-title">
                     <span className="ed-step-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
