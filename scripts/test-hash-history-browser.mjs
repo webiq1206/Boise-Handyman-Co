@@ -19,11 +19,12 @@ try {
     try {
      await page.goto(base+'/',{waitUntil:'networkidle'});
      const homeHeading=await page.locator('h1').innerText();
-     // At phone widths the request link is inside the collapsed Company disclosure.
+     // At every width the request link is inside the collapsed Company disclosure.
      // Exercise the native toggle with the same pointer or keyboard path as the link.
-     if(entry.startsWith('footer-')&&width<1024) {
+     if(entry.startsWith('footer-')) {
       const company=page.locator('footer details').filter({has:page.locator('a[href="/#consult"]')});
       await expect(company).toHaveCount(1);
+      await expect(company).toHaveJSProperty('open',false);
       const summary=company.locator('summary');
       if(entry==='footer-contact'){await summary.focus();await page.keyboard.press('Enter');}
       else await summary.click();
