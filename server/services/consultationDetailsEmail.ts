@@ -1,3 +1,4 @@
+import { managerLink } from "./emailLayout";
 import { EMAIL_BRAND, escapeHtml, wrapEmailHtml } from "@/server/services/emailLayout";
 
 /**
@@ -47,6 +48,7 @@ export function buildDetailsAddedEmailHtml(
         <tr><td style="${LABEL}">Phone</td><td style="${VALUE}">${escapeHtml(lead.phone)}</td></tr>
         ${lead.email ? `<tr><td style="${LABEL}">Email</td><td style="${VALUE}">${escapeHtml(lead.email)}</td></tr>` : ""}
         ${rows}
-      </table>`,
+      </table>
+      ${managerLink()}`,
   });
 }

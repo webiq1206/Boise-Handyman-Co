@@ -90,6 +90,10 @@ export function buildTextLogo(): string {
 }
 
 /** The lead's details live above the message. Company contact links stay in the footer. */
+export function managerLink() {
+  return '<a href="https://p5homeco.com/admin/lead-manager" style="display:block;padding:12px 8px;margin:12px 0 18px;text-align:center;font:600 16px/22px Arial,sans-serif;color:#fbfaf6;border:1px solid #c6c5be;text-decoration:none">Open P5 lead manager</a>';
+}
+
 export function leadActions(contact: Parameters<typeof contactActions>[0], replySubject = "") {
   const links = contactActions(contact, replySubject);
   return links ? `<div style="padding:1px 12px;background:#fbfaf6;border-top:4px solid ${brand.accent};margin:0 0 22px">${links}</div>` : "";
@@ -249,7 +253,6 @@ export function buildEmailFooter(): string {
     <div class="footer" style="background-color:${EMAIL_BRAND.bg};padding:30px;text-align:center;border-top:1px solid ${EMAIL_BRAND.hairline};">
       ${buildTextLogo()}
       <p class="footer-contact" style="font-size:13px;color:${EMAIL_BRAND.textMuted};margin:5px 0;">${escapeHtml(PUBLIC_NAP_LINE)}</p>
-      <p class="footer-contact" style="font-size:13px;color:${EMAIL_BRAND.textMuted};margin:5px 0;">${escapeHtml(`${SITE_CONFIG.address.cityState} · ${SITE_CONFIG.address.serviceArea}`)}</p>
       <p class="footer-contact" style="font-size:13px;color:${EMAIL_BRAND.textMuted};margin:5px 0;">Phone: <a href="${SITE_CONFIG.phoneHref}" style="color:${EMAIL_BRAND.text};text-decoration:none;">${escapeHtml(SITE_CONFIG.phone)}</a></p>
       <p class="footer-contact" style="font-size:13px;color:${EMAIL_BRAND.textMuted};margin:5px 0;">Text: <a href="${SITE_CONFIG.phoneSmsHref}" style="color:${EMAIL_BRAND.text};text-decoration:none;">${escapeHtml(SITE_CONFIG.phone)}</a></p>
       <p class="footer-contact" style="font-size:13px;color:${EMAIL_BRAND.textMuted};margin:5px 0;">Email: <a href="mailto:${escapeHtml(SITE_CONFIG.email)}" style="color:${EMAIL_BRAND.text};text-decoration:none;">${escapeHtml(SITE_CONFIG.email)}</a></p>

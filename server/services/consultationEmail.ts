@@ -1,3 +1,4 @@
+import { managerLink } from "./emailLayout";
 import {
   escapeHtml,
   wrapEmailHtml,
@@ -170,7 +171,8 @@ export function buildAdminEmailHtml(
     content: `
       ${lead.requestKind === "callback" ? `<p style="margin:0 0 20px;font-size:15px;font-weight:600;color:${EMAIL_BRAND.text};line-height:1.6;">Callback request: ${escapeHtml(firstName)} asked us to call ${escapeHtml(lead.phone)}.</p>` : ""}
 
-      <p style="margin:0 0 18px;"><a href="${escapeHtml(LEADS_DASHBOARD_URL)}" style="display:block;padding:12px 8px;text-align:center;font:600 16px/22px Arial,sans-serif;color:#fbfaf6;border:1px solid #c6c5be;text-decoration:none">View in lead dashboard</a></p>
+      ${managerLink()}
+      <p style="margin:0 0 18px;"><a href="${escapeHtml(LEADS_DASHBOARD_URL)}" style="display:block;padding:12px 8px;text-align:center;font:600 16px/22px Arial,sans-serif;color:#fbfaf6;border:1px solid #c6c5be;text-decoration:none">Handyman dashboard</a></p>
 
       <div style="margin:0 0 8px;">
         <p style="${SECTION_TITLE}">Lead contact</p>
