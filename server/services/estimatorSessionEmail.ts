@@ -95,5 +95,5 @@ export function buildCallbackEmail(session: EstimatorSession): { subject: string
     ${sessionFacts(session)}
     <h2 style="margin:22px 0 8px;font-size:15px;">Selections so far</h2>
     ${selectionsTable(session)}`;
-  return { subject, html: wrapEmailHtml({ title: "Callback requested", subtitle: escapeHtml(flowLabel(session.flow)), content }) };
+  return { subject, html: wrapEmailHtml({ contact: {phone:session.contactPhone, email:session.contactEmail}, title: "Callback requested", subtitle: escapeHtml(flowLabel(session.flow)), content }) };
 }

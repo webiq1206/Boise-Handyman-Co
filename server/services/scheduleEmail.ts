@@ -91,6 +91,14 @@ export function contactLine(phone: string | undefined): string {
   return `If you have questions, just reply to this email or call ${shown}.`;
 }
 
+function contactParagraph(phone?: string): string {
+  const shown = phone?.trim() || SITE_CONFIG.phone;
+  const digits = shown.replace(/\D/g, "");
+  if (!/^[+() .\d-]+$/.test(shown) || !/^1?\d{10}$/.test(digits)) return paragraph(contactLine(phone));
+  const number = digits.length === 10 ? "1" + digits : digits;
+  return paragraph(contactLine(phone)).replace(shown + ".", `<a href="tel:+${number}" style="color:inherit;text-decoration:underline">${shown}.</a>`);
+}
+
 /**
  * A full-width button. Primary is charcoal with white text and a brand
  * accent bar. Secondary is an outline on paper, shorter, so it reads as
@@ -201,7 +209,7 @@ export function requestLetter(input: {
     bulletproofButton({ href: SCHEDULE_URL, label: "Schedule now", variant: "primary", accent: input.accent ?? HANDYMAN_ACCENT }),
     `<div style="height:16px;line-height:16px;font-size:0;">&nbsp;</div>`,
     paragraph(SHARED_DISCLAIMER),
-    paragraph(phone),
+    contactParagraph(input.phone),
     paragraph(signoff),
   ].join("");
   return { html, text };
@@ -257,7 +265,7 @@ export function estimateScheduleLetter(input: {
     `<div style="height:16px;line-height:16px;font-size:0;">&nbsp;</div>`,
     paragraph(ESTIMATE_ADJUST_NOTE),
     paragraph(ESTIMATE_DISCLAIMER),
-    paragraph(phone),
+    contactParagraph(input.phone),
     paragraph(signoff),
   ].join("");
   return { html, text };
