@@ -29,11 +29,9 @@ import {
   withPreferredContact,
 } from "@/server/services/consultationRequest";
 import { detailsSecret, issueDetailsToken } from "@/server/services/consultationDetails";
-import { forwardToLeadDashboard } from "@/server/services/leadDashboardForward";
 import { forwardConsultationToP5Intake, type P5BridgeResult } from "@/server/services/p5IntakeBridge";
 import { scheduleTeamEmail } from "@/server/services/teamEmailGate";
 import { buildRequestTeamNotes } from "@/server/services/consultationTeamNotes";
-import { buildLeadPropertyRecord, buildLeadNotes } from "@/server/services/leadRecord";
 
 // The body schema lives in server/services/consultationRequest.ts so the full
 // request and the "Have us call you" callback shape are tested without a
@@ -52,7 +50,7 @@ function listFingerprint(message: string | undefined): string {
  * range with this site's own engine and carried it into the saved row, both
  * emails, the lead dashboard and the p5 intake. It no longer reads, computes,
  * stores or forwards any price: a posted `estimate` is ignored. The request,
- * the emails, the lead dashboard forward, the p5 bridge and the uploads are
+ * the emails, the P5 intake and the uploads are
  * unchanged.
  */
 
@@ -160,39 +158,6 @@ export async function POST(request: NextRequest) {
     // Same complete record as the estimate-gate path, so a lead looks identical
     // in the CRM regardless of which form produced it. Address may be empty when
     // the enquiry is from someone still shopping for a lot.
-    const crmLead = {
-      name: data.name,
-      phone: data.phone,
-      email: data.email,
-      address: data.address,
-      zip: data.zip,
-      projectType: data.projectType,
-      message: data.message,
-      preferredContact: data.preferredContact,
-      requestKind: data.requestKind,
-    };
-    const crmProfile = (data.propertyProfile as PropertyEnrichment | null) ?? null;
-
-    forwardToLeadDashboard({
-      fullName: data.name,
-      email: data.email,
-      phone: data.phone,
-      // Field names must match the dashboard's externalLeadSchema exactly; it
-      // strips anything it does not recognise rather than erroring.
-      propertyAddress: data.address || undefined,
-      city: (data.propertyProfile as { city?: string; state?: string; zip?: string } | null)?.city || undefined,
-      state: (data.propertyProfile as { city?: string; state?: string; zip?: string } | null)?.state || undefined,
-      zip: data.zip || (data.propertyProfile as { city?: string; state?: string; zip?: string } | null)?.zip || undefined,
-      projectTypes: data.projectType ? [data.projectType] : [],
-      finalNotes: data.message || undefined,
-      // Zoning, lot size, assessed value, owner and occupancy as structured
-      // fields, alongside the same rows the admin email renders.
-      property: buildLeadPropertyRecord(crmProfile),
-      // The readable record: contact, the homeowner's words, the parcel.
-      estimateSummary: buildLeadNotes(crmLead, crmProfile),
-      source: "boisehandyman.co",
-    });
-
     if (!data.skipEmail) {
       const lead = {
         name: data.name,

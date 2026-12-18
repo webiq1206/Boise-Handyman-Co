@@ -337,8 +337,8 @@ export async function forwardConsultationToP5Intake(
 ): Promise<P5BridgeResult> {
   try {
     const body = buildP5IntakeBody(input);
-    const res = await fetchImpl(P5_INTAKE_URL, {
-      method: "POST",
+    const post = () => fetchImpl(P5_INTAKE_URL, {
+      method: "POST", redirect: "error",
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
@@ -346,17 +346,28 @@ export async function forwardConsultationToP5Intake(
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(timeoutMs),
     });
+    // Only replay a transient failure when P5 can match the same request.
+    // The external id also keeps a details post attached to the original deal.
+    let retried = false;
+    let res: Response;
+    try {
+      res = await post();
+    } catch (err) {
+      if (!body.external_id || (err instanceof Error && ["AbortError","TimeoutError"].includes(err.name))) throw err;
+      res = await post();
+      retried = true;
+    }
+    if (!retried && body.external_id && [502,503,504].includes(res.status)) res = await post();
     if (!res.ok) {
-      const detail = await res.text().catch(() => "");
-      console.error(
-        `[p5-intake] Bridge rejected: ${res.status} ${detail.slice(0, 300)}`,
-      );
+      console.error("[p5-intake] Intake rejected the submission", res.status);
       return { forwarded: false, alert: "unknown" };
     }
-    // A body that is not JSON, or has no alert, is an answer we cannot read:
-    // the request was forwarded, the team email is not confirmed.
-    const answer: unknown = await res.json().catch(() => null);
-    const alert = readP5TeamAlert(answer);
+    const reply = await res.json().catch(() => null);
+    if (reply?.ok !== true && !(reply?.ok == null && reply?.alert === "sent")) {
+      console.error("[p5-intake] Missing P5 receipt");
+      return { forwarded: false, alert: "unknown" };
+    }
+    const alert = readP5TeamAlert(reply);
     console.info(`[p5-intake] Consultation forwarded (${res.status}), team email: ${alert}.`);
     return { forwarded: true, alert };
   } catch (err) {

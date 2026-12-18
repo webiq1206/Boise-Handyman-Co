@@ -117,7 +117,7 @@ test("team_notes are well formed: single `Label: value` lines, at most 40 of at 
     assert.doesNotMatch(line, P5_INTERNAL_FIGURE, "no line p5 would withhold");
   }
   // What this site's team email carried and the p5 body does not.
-  assert.ok(sent.includes("Lead dashboard: https://leads.boisehandyman.co"));
+  assert.ok(sent.includes("Lead dashboard: https://p5homeco.com/admin/lead-manager"));
   assert.ok(sent.some((line) => /^Site request id: 8d6c1f5e-/.test(line)));
   assert.ok(sent.includes("Parcel: R1234567890"));
   assert.ok(sent.includes("Lot: 0.19 acres (8,276 sq ft)"));
@@ -129,14 +129,14 @@ test("team_notes are well formed: single `Label: value` lines, at most 40 of at 
 });
 
 test("team notes: a request with nothing extra still says where this site keeps it, and Step 2 says only that", () => {
-  assert.deepEqual(buildRequestTeamNotes({}), ["Lead dashboard: https://leads.boisehandyman.co"]);
+  assert.deepEqual(buildRequestTeamNotes({}), ["Lead dashboard: https://p5homeco.com/admin/lead-manager"]);
   assert.deepEqual(buildDetailsTeamNotes({ requestId: "8d6c1f5e-2b1a-4c3d-9e8f-0a1b2c3d4e5f" }), [
-    "Lead dashboard: https://leads.boisehandyman.co",
+    "Lead dashboard: https://p5homeco.com/admin/lead-manager",
     "Site request id: 8d6c1f5e-2b1a-4c3d-9e8f-0a1b2c3d4e5f (boisehandyman.co consultation_requests)",
   ]);
   // A planning range an older caller still hands over is not read: the notes are the same without it.
   const ignored = buildRequestTeamNotes({ estimate: { project: "kitchen", priceLow: 19000, priceHigh: 26000 }, requestId: "r1" } as never);
-  assert.deepEqual(ignored, ["Lead dashboard: https://leads.boisehandyman.co", "Site request id: r1 (boisehandyman.co consultation_requests)"]);
+  assert.deepEqual(ignored, ["Lead dashboard: https://p5homeco.com/admin/lead-manager", "Site request id: r1 (boisehandyman.co consultation_requests)"]);
 });
 
 test("teamNoteLines drops what p5 could not print as a labelled line and caps the rest", () => {
@@ -193,7 +193,7 @@ test("the request route reads, computes, stores and forwards no price", () => {
   assert.doesNotMatch(code, /verifyEstimate|calculateEstimate|resolveQuotedRange|resolveInternalEstimate|estimateEngine|shared\/costs|unitCostOverrides/);
   assert.doesNotMatch(code, /data\.estimate|estimateLow|estimateHigh|estimateRange|budgetRange|teamInternalNotes|\bestimate:/);
   assert.match(code, /saveAcceptedLead\(/, "the request is still saved");
-  assert.match(code, /forwardToLeadDashboard\(/, "the lead dashboard still gets it");
+  assert.doesNotMatch(code, /forwardToLeadDashboard\(/, "no second lead destination");
   assert.match(code, /forwardConsultationToP5Intake\(/, "p5 still gets it");
   assert.match(code, /scheduleTeamEmail\(/, "the team email still goes");
   assert.match(code, /buildCustomerEmailHtml\(lead\)/, "the customer's confirmation still goes");
@@ -231,8 +231,8 @@ test("the bridge reports p5's answer: sent, failed and none are read exactly, an
   }
   // An older p5 (no alert), an answer that is not JSON, and an empty answer.
   assert.deepEqual(await forwardConsultationToP5Intake(CONTACT, answering({ ok: true, accepted: true })), { forwarded: true, alert: "unknown" });
-  assert.deepEqual(await forwardConsultationToP5Intake(CONTACT, answering("<html>ok</html>")), { forwarded: true, alert: "unknown" });
-  assert.deepEqual(await forwardConsultationToP5Intake(CONTACT, answering("")), { forwarded: true, alert: "unknown" });
+  assert.deepEqual(await forwardConsultationToP5Intake(CONTACT, answering("<html>ok</html>")), { forwarded: false, alert: "unknown" });
+  assert.deepEqual(await forwardConsultationToP5Intake(CONTACT, answering("")), { forwarded: false, alert: "unknown" });
   // An HTTP error is never a confirmation, whatever its body claims.
   assert.deepEqual(await forwardConsultationToP5Intake(CONTACT, answering({ alert: "sent" }, 500)), { forwarded: false, alert: "unknown" });
   assert.deepEqual(await forwardConsultationToP5Intake(CONTACT, answering({ alert: "sent" }, 422)), { forwarded: false, alert: "unknown" });
