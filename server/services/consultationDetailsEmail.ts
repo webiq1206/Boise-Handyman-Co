@@ -1,3 +1,4 @@
+import { managerLink } from "./emailLayout";
 import { EMAIL_BRAND, escapeHtml, wrapEmailHtml } from "@/server/services/emailLayout";
 
 /**
@@ -36,6 +37,7 @@ export function buildDetailsAddedEmailHtml(
     .map(({ label, value }) => `<tr><td style="${LABEL}">${escapeHtml(label)}</td><td style="${VALUE}">${valueHtml(label, value)}</td></tr>`)
     .join("");
   return wrapEmailHtml({
+    contact: lead,
     title: "Details added",
     subtitle: lead.name,
     content: `
@@ -46,6 +48,7 @@ export function buildDetailsAddedEmailHtml(
         <tr><td style="${LABEL}">Phone</td><td style="${VALUE}">${escapeHtml(lead.phone)}</td></tr>
         ${lead.email ? `<tr><td style="${LABEL}">Email</td><td style="${VALUE}">${escapeHtml(lead.email)}</td></tr>` : ""}
         ${rows}
-      </table>`,
+      </table>
+      ${managerLink()}`,
   });
 }
