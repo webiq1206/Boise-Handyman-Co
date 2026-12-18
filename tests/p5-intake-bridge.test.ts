@@ -180,7 +180,7 @@ test("consultation success path: the visitor response and the customer email nev
   const response = source.lastIndexOf("NextResponse.json({ success: true, accepted: true");
   assert.ok(acceptedGate >= 0 && bridge > acceptedGate, "bridge runs only after a durable accept");
   assert.ok(keptAlive > bridge, "bridge is kept alive with after(), not awaited");
-  assert.ok(dashboard > acceptedGate, "BRC dashboard forward still runs on accept");
+  assert.equal(dashboard, -1, "the former dashboard cannot receive a second copy");
 
   // The TEAM email is handed to after() with the bridge, and is built and sent
   // nowhere else: every admin send sits inside that one call.

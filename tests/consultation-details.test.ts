@@ -322,7 +322,7 @@ test("the details route validates the token before reading the row and forwards 
   const dup = source.indexOf("if (merged.duplicate)");
   const write = source.indexOf("db.update(consultationRequests)");
   assert.ok(limit > 0 && token > limit && read > token && dup > read && write > dup);
-  for (const destination of ["forwardConsultationToP5Intake(", "forwardToLeadDashboard(", "buildDetailsAddedEmailHtml("]) {
+  for (const destination of ["forwardConsultationToP5Intake(", "buildDetailsAddedEmailHtml("]) {
     assert.ok(source.indexOf(destination) > write, `${destination} runs after the merge is saved`);
   }
   assert.match(source, /submissionKind: "details"/);

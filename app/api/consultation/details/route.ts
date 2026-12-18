@@ -18,7 +18,6 @@ import { buildDetailsAddedEmailHtml, buildDetailsAddedSubject } from "@/server/s
 import { forwardConsultationToP5Intake, type P5BridgeResult } from "@/server/services/p5IntakeBridge";
 import { sendTeamEmailAfterBridge } from "@/server/services/teamEmailGate";
 import { buildDetailsTeamNotes } from "@/server/services/consultationTeamNotes";
-import { forwardToLeadDashboard } from "@/server/services/leadDashboardForward";
 import { getUncachableEmailClient } from "@/server/services/emailTransport";
 import { formatFromAddress, getAdminRecipientEmails, htmlToPlainText } from "@/server/services/emailLayout";
 import { formatLeadReplyTo } from "@/server/services/consultationEmail";
@@ -166,23 +165,6 @@ export async function POST(request: NextRequest) {
     } catch (bridgeErr) {
       console.error("[p5-intake] Could not schedule the details bridge:", bridgeErr);
     }
-
-    // Lead dashboard: it has no update call, so the details arrive as a note
-    // on the same contact, marked as an addition to the earlier request.
-    after(() =>
-      forwardToLeadDashboard({
-        fullName: lead.name,
-        email: lead.email,
-        phone: lead.phone,
-        propertyAddress: lead.address || undefined,
-        city: lead.city || undefined,
-        zip: lead.zip || undefined,
-        projectTypes: lead.projectType ? [lead.projectType] : [],
-        finalNotes: `Added to the request sent earlier.\n\n${merged.block}`,
-        estimateSummary: lead.message ? `${lead.message}\n\n${merged.block}` : merged.block,
-        source: "boisehandyman.co",
-      }).then(() => undefined),
-    );
 
     // Short internal follow-up, after the response so the visitor never waits
     // on mail. It waits for the bridge: p5 confirmed its own "Details added"
