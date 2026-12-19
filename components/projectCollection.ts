@@ -1,7 +1,7 @@
 export const collection = {
   "handyman": {
-    "title": "Handyman Services",
-    "place": "in Boise, Idaho",
+    "title": "Boise Handyman Services for RE-10 Repairs and Home Maintenance",
+    "place": "",
     "intro": "Get help with everyday repairs, installation and RE-10 inspection lists.",
     "eyebrow": "Home repairs",
     "action": "Plan a repair visit",

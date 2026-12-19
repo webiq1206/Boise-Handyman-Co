@@ -73,7 +73,7 @@ export default function ProjectCover({ brand }: { brand: Brand }) {
       </div>
       <div className="p5-cover-text">
         <p className="p5-kicker">{brief.eyebrow}</p>
-        <h1 id="family-hero-title">{brief.title} <em>{brief.place}</em></h1>
+        <h1 id="family-hero-title">{brief.place ? <>{brief.title} <em>{brief.place}</em></> : brief.title}</h1>
         <p className="p5-intro">{brief.intro}</p>
         <div className="p5-actions">
           <a data-hero-cta="primary" data-cta="primary" href={brief.estimate}>Get an instant estimate</a>
