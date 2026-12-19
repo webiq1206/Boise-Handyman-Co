@@ -135,7 +135,7 @@ test('the gallery preserves a first-response photo, local headline, estimate and
   const html = renderToStaticMarkup(React.createElement(ApprovedHomeHero));
   const hero = html.split('</section>')[0];
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
-  assert.ok(hero.includes('Boise Handyman Services for RE-10 Repairs and Home Maintenance'));
+  assert.ok(hero.replace(/<[^>]+>/g,'').includes('Boise Handyman Services for RE-10 Repairs and Home Maintenance'));
   const cta = hero.match(/<a [^>]*data-hero-cta="primary"[^>]*>([^<]+)<\/a>/);
   assert.ok(cta, 'hero primary CTA');
   // Owner decision, 13 November 2026: the hero action is the central estimator.
