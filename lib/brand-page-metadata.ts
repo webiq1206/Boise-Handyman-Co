@@ -27,7 +27,7 @@ const COPY:Record<string,Record<string,Copy>>={
   "/blog/drywall-repair-cost-boise":{title:"Boise Drywall Repair Costs (2026)",description:"Review Boise drywall repair costs for holes, cracks, texture matching and paint. Learn what affects the price and how to describe your repair for a quote."},
   "/blog/what-small-home-repairs-cost-boise":{title:"Small Home Repair Costs in Boise",description:"Small home repair costs in Boise: budgets for drywall, doors, fixtures and maintenance. Plan your list and understand labor, materials and visit costs."},
   // The homepage's only title and description source; app/page.tsx sets neither.
-  '/':{title:'Boise Handyman Services | Upfront Quotes',description:'Boise handyman for small repairs, installs and home maintenance across the Treasure Valley. One written quote before work starts. Send your list today.'},
+  '/':{title:'Boise Handyman Services | RE-10 Repairs & Maintenance',description:'Boise handyman for RE-10 inspection repairs and home maintenance across Ada and Canyon County. No trip fee and one written price before any work starts.'},
   // SEO audit HM-T10: the hub leads with "handyman services Boise".
   '/services':{title:'Handyman Services in Boise, ID',description:'Handyman services in Boise: drywall, painting, minor plumbing and electrical, carpentry, mounting and upkeep. See what we fix and get an instant estimate.'},
   '/about':{title:'About Our Boise Handyman Team',description:'Learn how Boise Handyman Co handles Treasure Valley home repairs and installations, with clear project scopes, scheduling and attention to small jobs.'},
@@ -82,9 +82,16 @@ function fitDescriptionText(description:string):string{
  const fitted=sentence>=70?clean.slice(0,sentence+1).trim():trimAtWord(clean,DESCRIPTION_LIMIT);
  return dropsProtectedClaim(clean,fitted)?clean:fitted;
 }
-function resolveDocumentTitle(meta:Metadata,overrideTitle?:string):{document:Metadata['title'];plain:string}{
+/** Homepage title is already a complete document title (Priya, Week-1 RE-10).
+ * Appending ` | Boise Handyman Co` would make 73 characters and fail the 60-character fit. */
+function overrideDocumentTitle(overrideTitle:string,path:string):string{
+ const authored=overrideTitle.replace(/\s+/g,' ').trim();
+ if(brand.id==='handyman'&&path==='/'&&authored.length<=TITLE_LIMIT)return authored;
+ return `${authored}${BRAND_SUFFIX}`;
+}
+function resolveDocumentTitle(meta:Metadata,overrideTitle?:string,path=''):{document:Metadata['title'];plain:string}{
  if(overrideTitle){
-  const plain=fitAbsoluteTitle(`${overrideTitle}${BRAND_SUFFIX}`);
+  const plain=fitAbsoluteTitle(overrideDocumentTitle(overrideTitle,path));
   return {document:{absolute:plain},plain};
  }
  const original=titleText(meta);
@@ -107,8 +114,8 @@ function resolveDocumentTitle(meta:Metadata,overrideTitle?:string):{document:Met
  return {document:meta.title,plain};
 }
 /** The plain title before any fitting: what the page asked to ship. */
-function requestedTitle(meta:Metadata,overrideTitle?:string):string{
- if(overrideTitle)return `${overrideTitle}${BRAND_SUFFIX}`.replace(/\s+/g,' ').trim();
+function requestedTitle(meta:Metadata,overrideTitle?:string,path=''):string{
+ if(overrideTitle)return overrideDocumentTitle(overrideTitle,path);
  const original=titleText(meta).replace(/\s+/g,' ').trim();
  return original.includes(brand.name)?original:`${original}${BRAND_SUFFIX}`;
 }
@@ -136,7 +143,7 @@ export function metadataFitIssues(meta:Metadata,routeHint?:string):string[]{
  const override=COPY[brand.id]?.[pagePath(meta,routeHint)];
  const issues:string[]=[];
  if(typeof meta.title==='string'||override?.title||(meta.title&&typeof meta.title==='object'&&'absolute' in meta.title)){
-  const title=requestedTitle(meta,override?.title);
+  const title=requestedTitle(meta,override?.title,pagePath(meta,routeHint));
   if(title.length>TITLE_LIMIT)issues.push(`title is ${title.length} characters (limit ${TITLE_LIMIT}): "${title}"`);
  }
  const rawDescription=override?.description||(typeof meta.description==='string'?meta.description:undefined);
@@ -163,8 +170,9 @@ export function withBrandPageMetadata(meta:Metadata,routeHint?:string):Metadata{
    throw new Error(`[metadata-fit] ${where}: ${issues.join('; ')}. Rewrite it by hand: the fitter no longer cuts mid-phrase, and descriptions carry no phone number or exclamation mark.`);
   }
  }
- const override=routeHint==='__layout__'?undefined:COPY[brand.id]?.[pagePath(meta,routeHint)];
- const resolved=resolveDocumentTitle(meta,override?.title);
+ const path=routeHint==='__layout__'?'':pagePath(meta,routeHint);
+ const override=routeHint==='__layout__'?undefined:COPY[brand.id]?.[path];
+ const resolved=resolveDocumentTitle(meta,override?.title,path);
  const title=resolved.plain;
  const rawDescription=override?.description||(typeof meta.description==='string'?meta.description:undefined);
  const description=rawDescription?fitDescriptionText(rawDescription):undefined;
