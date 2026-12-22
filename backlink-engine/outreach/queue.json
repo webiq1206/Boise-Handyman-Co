@@ -5,17 +5,17 @@
     "domain": "homeadvisor.com",
     "submitTo": "homeadvisor.com/spm",
     "fields": {
-      "businessName": "Boise Remodeling Co",
-      "category": "Design-Build Remodeling Contractor / General Contractor",
-      "city": "Meridian",
+      "businessName": "Boise Handyman Co",
+      "category": "Handyman",
+      "city": "Boise",
       "state": "ID",
-      "postalCode": "83646",
+      "postalCode": "83702",
       "phone": "(208) 477-1169",
-      "email": "hello@boiseremodeling.co",
-      "website": "https://boiseremodeling.co",
-      "serviceArea": "Boise, Meridian, Eagle, Nampa, Star, Kuna, Garden City (Ada & Canyon County)",
-      "shortDescription": "Boise Remodeling Co is a design-build remodeling contractor serving Boise, Meridian, Eagle, and the Treasure Valley.",
-      "longDescription": "[ADD LONG DESCRIPTION]",
+      "email": "hello@boisehandyman.co",
+      "website": "https://boisehandyman.co",
+      "serviceArea": "Boise, Meridian, Nampa, Eagle, Kuna, Caldwell, Star, Middleton and Garden City in Ada and Canyon counties",
+      "shortDescription": "Boise Handyman Co handles home repairs, installations and maintenance across the Treasure Valley.",
+      "longDescription": "Boise Handyman Co handles home repairs, installations and routine maintenance throughout Ada and Canyon counties. Send us your list and photos, or call or text our team for a written price before work starts.",
       "photos": []
     },
     "checklist": [
@@ -28,7 +28,8 @@
     "missingInputs": [
       "sender.name",
       "descriptions.long",
-      "portfolioAssets"
+      "portfolioAssets",
+      "Approved Boise Handyman Co photos"
     ],
     "status": "awaiting_approval",
     "id": "homeadvisor",
@@ -112,17 +113,17 @@
     "domain": "topratedlocal.com",
     "submitTo": "topratedlocal.com",
     "fields": {
-      "businessName": "Boise Remodeling Co",
-      "category": "Design-Build Remodeling Contractor / General Contractor",
-      "city": "Meridian",
+      "businessName": "Boise Handyman Co",
+      "category": "Handyman",
+      "city": "Boise",
       "state": "ID",
-      "postalCode": "83646",
+      "postalCode": "83702",
       "phone": "(208) 477-1169",
-      "email": "hello@boiseremodeling.co",
-      "website": "https://boiseremodeling.co",
-      "serviceArea": "Boise, Meridian, Eagle, Nampa, Star, Kuna, Garden City (Ada & Canyon County)",
-      "shortDescription": "Boise Remodeling Co is a design-build remodeling contractor serving Boise, Meridian, Eagle, and the Treasure Valley.",
-      "longDescription": "[ADD LONG DESCRIPTION]",
+      "email": "hello@boisehandyman.co",
+      "website": "https://boisehandyman.co",
+      "serviceArea": "Boise, Meridian, Nampa, Eagle, Kuna, Caldwell, Star, Middleton and Garden City in Ada and Canyon counties",
+      "shortDescription": "Boise Handyman Co handles home repairs, installations and maintenance across the Treasure Valley.",
+      "longDescription": "Boise Handyman Co handles home repairs, installations and routine maintenance throughout Ada and Canyon counties. Send us your list and photos, or call or text our team for a written price before work starts.",
       "photos": []
     },
     "checklist": [
@@ -135,7 +136,8 @@
     "missingInputs": [
       "sender.name",
       "descriptions.long",
-      "portfolioAssets"
+      "portfolioAssets",
+      "Approved Boise Handyman Co photos"
     ],
     "status": "awaiting_approval",
     "id": "topratedlocal",
@@ -149,17 +151,17 @@
     "domain": "houzz.com",
     "submitTo": "houzz.com/pro",
     "fields": {
-      "businessName": "Boise Remodeling Co",
-      "category": "Design-Build Remodeling Contractor / General Contractor",
-      "city": "Meridian",
+      "businessName": "Boise Handyman Co",
+      "category": "Handyman",
+      "city": "Boise",
       "state": "ID",
-      "postalCode": "83646",
+      "postalCode": "83702",
       "phone": "(208) 477-1169",
-      "email": "hello@boiseremodeling.co",
-      "website": "https://boiseremodeling.co",
-      "serviceArea": "Boise, Meridian, Eagle, Nampa, Star, Kuna, Garden City (Ada & Canyon County)",
-      "shortDescription": "Boise Remodeling Co is a design-build remodeling contractor serving Boise, Meridian, Eagle, and the Treasure Valley.",
-      "longDescription": "[ADD LONG DESCRIPTION]",
+      "email": "hello@boisehandyman.co",
+      "website": "https://boisehandyman.co",
+      "serviceArea": "Boise, Meridian, Nampa, Eagle, Kuna, Caldwell, Star, Middleton and Garden City in Ada and Canyon counties",
+      "shortDescription": "Boise Handyman Co handles home repairs, installations and maintenance across the Treasure Valley.",
+      "longDescription": "Boise Handyman Co handles home repairs, installations and routine maintenance throughout Ada and Canyon counties. Send us your list and photos, or call or text our team for a written price before work starts.",
       "photos": []
     },
     "checklist": [
@@ -172,7 +174,8 @@
     "missingInputs": [
       "sender.name",
       "descriptions.long",
-      "portfolioAssets"
+      "portfolioAssets",
+      "Approved Boise Handyman Co photos"
     ],
     "status": "awaiting_approval",
     "id": "houzz-pro",
@@ -186,17 +189,17 @@
     "domain": "angi.com",
     "submitTo": "angi.com business",
     "fields": {
-      "businessName": "Boise Remodeling Co",
-      "category": "Design-Build Remodeling Contractor / General Contractor",
-      "city": "Meridian",
+      "businessName": "Boise Handyman Co",
+      "category": "Handyman",
+      "city": "Boise",
       "state": "ID",
-      "postalCode": "83646",
+      "postalCode": "83702",
       "phone": "(208) 477-1169",
-      "email": "hello@boiseremodeling.co",
-      "website": "https://boiseremodeling.co",
-      "serviceArea": "Boise, Meridian, Eagle, Nampa, Star, Kuna, Garden City (Ada & Canyon County)",
-      "shortDescription": "Boise Remodeling Co is a design-build remodeling contractor serving Boise, Meridian, Eagle, and the Treasure Valley.",
-      "longDescription": "[ADD LONG DESCRIPTION]",
+      "email": "hello@boisehandyman.co",
+      "website": "https://boisehandyman.co",
+      "serviceArea": "Boise, Meridian, Nampa, Eagle, Kuna, Caldwell, Star, Middleton and Garden City in Ada and Canyon counties",
+      "shortDescription": "Boise Handyman Co handles home repairs, installations and maintenance across the Treasure Valley.",
+      "longDescription": "Boise Handyman Co handles home repairs, installations and routine maintenance throughout Ada and Canyon counties. Send us your list and photos, or call or text our team for a written price before work starts.",
       "photos": []
     },
     "checklist": [
@@ -209,7 +212,8 @@
     "missingInputs": [
       "sender.name",
       "descriptions.long",
-      "portfolioAssets"
+      "portfolioAssets",
+      "Approved Boise Handyman Co photos"
     ],
     "status": "awaiting_approval",
     "id": "angi",
@@ -223,17 +227,17 @@
     "domain": "porch.com",
     "submitTo": "porch.com pro",
     "fields": {
-      "businessName": "Boise Remodeling Co",
-      "category": "Design-Build Remodeling Contractor / General Contractor",
-      "city": "Meridian",
+      "businessName": "Boise Handyman Co",
+      "category": "Handyman",
+      "city": "Boise",
       "state": "ID",
-      "postalCode": "83646",
+      "postalCode": "83702",
       "phone": "(208) 477-1169",
-      "email": "hello@boiseremodeling.co",
-      "website": "https://boiseremodeling.co",
-      "serviceArea": "Boise, Meridian, Eagle, Nampa, Star, Kuna, Garden City (Ada & Canyon County)",
-      "shortDescription": "Boise Remodeling Co is a design-build remodeling contractor serving Boise, Meridian, Eagle, and the Treasure Valley.",
-      "longDescription": "[ADD LONG DESCRIPTION]",
+      "email": "hello@boisehandyman.co",
+      "website": "https://boisehandyman.co",
+      "serviceArea": "Boise, Meridian, Nampa, Eagle, Kuna, Caldwell, Star, Middleton and Garden City in Ada and Canyon counties",
+      "shortDescription": "Boise Handyman Co handles home repairs, installations and maintenance across the Treasure Valley.",
+      "longDescription": "Boise Handyman Co handles home repairs, installations and routine maintenance throughout Ada and Canyon counties. Send us your list and photos, or call or text our team for a written price before work starts.",
       "photos": []
     },
     "checklist": [
@@ -246,7 +250,8 @@
     "missingInputs": [
       "sender.name",
       "descriptions.long",
-      "portfolioAssets"
+      "portfolioAssets",
+      "Approved Boise Handyman Co photos"
     ],
     "status": "awaiting_approval",
     "id": "porch",
@@ -311,17 +316,17 @@
     "domain": "birdeye.com",
     "submitTo": "birdeye.com",
     "fields": {
-      "businessName": "Boise Remodeling Co",
-      "category": "Design-Build Remodeling Contractor / General Contractor",
-      "city": "Meridian",
+      "businessName": "Boise Handyman Co",
+      "category": "Handyman",
+      "city": "Boise",
       "state": "ID",
-      "postalCode": "83646",
+      "postalCode": "83702",
       "phone": "(208) 477-1169",
-      "email": "hello@boiseremodeling.co",
-      "website": "https://boiseremodeling.co",
-      "serviceArea": "Boise, Meridian, Eagle, Nampa, Star, Kuna, Garden City (Ada & Canyon County)",
-      "shortDescription": "Boise Remodeling Co is a design-build remodeling contractor serving Boise, Meridian, Eagle, and the Treasure Valley.",
-      "longDescription": "[ADD LONG DESCRIPTION]",
+      "email": "hello@boisehandyman.co",
+      "website": "https://boisehandyman.co",
+      "serviceArea": "Boise, Meridian, Nampa, Eagle, Kuna, Caldwell, Star, Middleton and Garden City in Ada and Canyon counties",
+      "shortDescription": "Boise Handyman Co handles home repairs, installations and maintenance across the Treasure Valley.",
+      "longDescription": "Boise Handyman Co handles home repairs, installations and routine maintenance throughout Ada and Canyon counties. Send us your list and photos, or call or text our team for a written price before work starts.",
       "photos": []
     },
     "checklist": [
@@ -334,7 +339,8 @@
     "missingInputs": [
       "sender.name",
       "descriptions.long",
-      "portfolioAssets"
+      "portfolioAssets",
+      "Approved Boise Handyman Co photos"
     ],
     "status": "awaiting_approval",
     "id": "birdeye",
@@ -397,17 +403,17 @@
     "domain": "alignable.com",
     "submitTo": "alignable.com",
     "fields": {
-      "businessName": "Boise Remodeling Co",
-      "category": "Design-Build Remodeling Contractor / General Contractor",
-      "city": "Meridian",
+      "businessName": "Boise Handyman Co",
+      "category": "Handyman",
+      "city": "Boise",
       "state": "ID",
-      "postalCode": "83646",
+      "postalCode": "83702",
       "phone": "(208) 477-1169",
-      "email": "hello@boiseremodeling.co",
-      "website": "https://boiseremodeling.co",
-      "serviceArea": "Boise, Meridian, Eagle, Nampa, Star, Kuna, Garden City (Ada & Canyon County)",
-      "shortDescription": "Boise Remodeling Co is a design-build remodeling contractor serving Boise, Meridian, Eagle, and the Treasure Valley.",
-      "longDescription": "[ADD LONG DESCRIPTION]",
+      "email": "hello@boisehandyman.co",
+      "website": "https://boisehandyman.co",
+      "serviceArea": "Boise, Meridian, Nampa, Eagle, Kuna, Caldwell, Star, Middleton and Garden City in Ada and Canyon counties",
+      "shortDescription": "Boise Handyman Co handles home repairs, installations and maintenance across the Treasure Valley.",
+      "longDescription": "Boise Handyman Co handles home repairs, installations and routine maintenance throughout Ada and Canyon counties. Send us your list and photos, or call or text our team for a written price before work starts.",
       "photos": []
     },
     "checklist": [
@@ -420,7 +426,8 @@
     "missingInputs": [
       "sender.name",
       "descriptions.long",
-      "portfolioAssets"
+      "portfolioAssets",
+      "Approved Boise Handyman Co photos"
     ],
     "status": "awaiting_approval",
     "id": "alignable",
@@ -566,17 +573,17 @@
     "domain": "chamberofcommerce.com",
     "submitTo": "chamberofcommerce.com add-listing",
     "fields": {
-      "businessName": "Boise Remodeling Co",
-      "category": "Design-Build Remodeling Contractor / General Contractor",
-      "city": "Meridian",
+      "businessName": "Boise Handyman Co",
+      "category": "Handyman",
+      "city": "Boise",
       "state": "ID",
-      "postalCode": "83646",
+      "postalCode": "83702",
       "phone": "(208) 477-1169",
-      "email": "hello@boiseremodeling.co",
-      "website": "https://boiseremodeling.co",
-      "serviceArea": "Boise, Meridian, Eagle, Nampa, Star, Kuna, Garden City (Ada & Canyon County)",
-      "shortDescription": "Boise Remodeling Co is a design-build remodeling contractor serving Boise, Meridian, Eagle, and the Treasure Valley.",
-      "longDescription": "[ADD LONG DESCRIPTION]",
+      "email": "hello@boisehandyman.co",
+      "website": "https://boisehandyman.co",
+      "serviceArea": "Boise, Meridian, Nampa, Eagle, Kuna, Caldwell, Star, Middleton and Garden City in Ada and Canyon counties",
+      "shortDescription": "Boise Handyman Co handles home repairs, installations and maintenance across the Treasure Valley.",
+      "longDescription": "Boise Handyman Co handles home repairs, installations and routine maintenance throughout Ada and Canyon counties. Send us your list and photos, or call or text our team for a written price before work starts.",
       "photos": []
     },
     "checklist": [
@@ -589,7 +596,8 @@
     "missingInputs": [
       "sender.name",
       "descriptions.long",
-      "portfolioAssets"
+      "portfolioAssets",
+      "Approved Boise Handyman Co photos"
     ],
     "status": "awaiting_approval",
     "id": "chamberofcommerce-com",
@@ -603,17 +611,17 @@
     "domain": "yelp.com",
     "submitTo": "biz.yelp.com",
     "fields": {
-      "businessName": "Boise Remodeling Co",
-      "category": "Design-Build Remodeling Contractor / General Contractor",
-      "city": "Meridian",
+      "businessName": "Boise Handyman Co",
+      "category": "Handyman",
+      "city": "Boise",
       "state": "ID",
-      "postalCode": "83646",
+      "postalCode": "83702",
       "phone": "(208) 477-1169",
-      "email": "hello@boiseremodeling.co",
-      "website": "https://boiseremodeling.co",
-      "serviceArea": "Boise, Meridian, Eagle, Nampa, Star, Kuna, Garden City (Ada & Canyon County)",
-      "shortDescription": "Boise Remodeling Co is a design-build remodeling contractor serving Boise, Meridian, Eagle, and the Treasure Valley.",
-      "longDescription": "[ADD LONG DESCRIPTION]",
+      "email": "hello@boisehandyman.co",
+      "website": "https://boisehandyman.co",
+      "serviceArea": "Boise, Meridian, Nampa, Eagle, Kuna, Caldwell, Star, Middleton and Garden City in Ada and Canyon counties",
+      "shortDescription": "Boise Handyman Co handles home repairs, installations and maintenance across the Treasure Valley.",
+      "longDescription": "Boise Handyman Co handles home repairs, installations and routine maintenance throughout Ada and Canyon counties. Send us your list and photos, or call or text our team for a written price before work starts.",
       "photos": []
     },
     "checklist": [
@@ -626,7 +634,8 @@
     "missingInputs": [
       "sender.name",
       "descriptions.long",
-      "portfolioAssets"
+      "portfolioAssets",
+      "Approved Boise Handyman Co photos"
     ],
     "status": "awaiting_approval",
     "id": "yelp",
@@ -692,17 +701,17 @@
     "domain": "clutch.co",
     "submitTo": "clutch.co get-listed",
     "fields": {
-      "businessName": "Boise Remodeling Co",
-      "category": "Design-Build Remodeling Contractor / General Contractor",
-      "city": "Meridian",
+      "businessName": "Boise Handyman Co",
+      "category": "Handyman",
+      "city": "Boise",
       "state": "ID",
-      "postalCode": "83646",
+      "postalCode": "83702",
       "phone": "(208) 477-1169",
-      "email": "hello@boiseremodeling.co",
-      "website": "https://boiseremodeling.co",
-      "serviceArea": "Boise, Meridian, Eagle, Nampa, Star, Kuna, Garden City (Ada & Canyon County)",
-      "shortDescription": "Boise Remodeling Co is a design-build remodeling contractor serving Boise, Meridian, Eagle, and the Treasure Valley.",
-      "longDescription": "[ADD LONG DESCRIPTION]",
+      "email": "hello@boisehandyman.co",
+      "website": "https://boisehandyman.co",
+      "serviceArea": "Boise, Meridian, Nampa, Eagle, Kuna, Caldwell, Star, Middleton and Garden City in Ada and Canyon counties",
+      "shortDescription": "Boise Handyman Co handles home repairs, installations and maintenance across the Treasure Valley.",
+      "longDescription": "Boise Handyman Co handles home repairs, installations and routine maintenance throughout Ada and Canyon counties. Send us your list and photos, or call or text our team for a written price before work starts.",
       "photos": []
     },
     "checklist": [
@@ -715,7 +724,8 @@
     "missingInputs": [
       "sender.name",
       "descriptions.long",
-      "portfolioAssets"
+      "portfolioAssets",
+      "Approved Boise Handyman Co photos"
     ],
     "status": "awaiting_approval",
     "id": "clutch",
@@ -729,17 +739,17 @@
     "domain": "multiple",
     "submitTo": "each directory add-business form",
     "fields": {
-      "businessName": "Boise Remodeling Co",
-      "category": "Design-Build Remodeling Contractor / General Contractor",
-      "city": "Meridian",
+      "businessName": "Boise Handyman Co",
+      "category": "Handyman",
+      "city": "Boise",
       "state": "ID",
-      "postalCode": "83646",
+      "postalCode": "83702",
       "phone": "(208) 477-1169",
-      "email": "hello@boiseremodeling.co",
-      "website": "https://boiseremodeling.co",
-      "serviceArea": "Boise, Meridian, Eagle, Nampa, Star, Kuna, Garden City (Ada & Canyon County)",
-      "shortDescription": "Boise Remodeling Co is a design-build remodeling contractor serving Boise, Meridian, Eagle, and the Treasure Valley.",
-      "longDescription": "[ADD LONG DESCRIPTION]",
+      "email": "hello@boisehandyman.co",
+      "website": "https://boisehandyman.co",
+      "serviceArea": "Boise, Meridian, Nampa, Eagle, Kuna, Caldwell, Star, Middleton and Garden City in Ada and Canyon counties",
+      "shortDescription": "Boise Handyman Co handles home repairs, installations and maintenance across the Treasure Valley.",
+      "longDescription": "Boise Handyman Co handles home repairs, installations and routine maintenance throughout Ada and Canyon counties. Send us your list and photos, or call or text our team for a written price before work starts.",
       "photos": []
     },
     "checklist": [
@@ -752,7 +762,8 @@
     "missingInputs": [
       "sender.name",
       "descriptions.long",
-      "portfolioAssets"
+      "portfolioAssets",
+      "Approved Boise Handyman Co photos"
     ],
     "status": "awaiting_approval",
     "id": "citation-pack-core",
@@ -816,17 +827,17 @@
     "domain": "merchantcircle.com",
     "submitTo": "merchantcircle.com",
     "fields": {
-      "businessName": "Boise Remodeling Co",
-      "category": "Design-Build Remodeling Contractor / General Contractor",
-      "city": "Meridian",
+      "businessName": "Boise Handyman Co",
+      "category": "Handyman",
+      "city": "Boise",
       "state": "ID",
-      "postalCode": "83646",
+      "postalCode": "83702",
       "phone": "(208) 477-1169",
-      "email": "hello@boiseremodeling.co",
-      "website": "https://boiseremodeling.co",
-      "serviceArea": "Boise, Meridian, Eagle, Nampa, Star, Kuna, Garden City (Ada & Canyon County)",
-      "shortDescription": "Boise Remodeling Co is a design-build remodeling contractor serving Boise, Meridian, Eagle, and the Treasure Valley.",
-      "longDescription": "[ADD LONG DESCRIPTION]",
+      "email": "hello@boisehandyman.co",
+      "website": "https://boisehandyman.co",
+      "serviceArea": "Boise, Meridian, Nampa, Eagle, Kuna, Caldwell, Star, Middleton and Garden City in Ada and Canyon counties",
+      "shortDescription": "Boise Handyman Co handles home repairs, installations and maintenance across the Treasure Valley.",
+      "longDescription": "Boise Handyman Co handles home repairs, installations and routine maintenance throughout Ada and Canyon counties. Send us your list and photos, or call or text our team for a written price before work starts.",
       "photos": []
     },
     "checklist": [
@@ -839,7 +850,8 @@
     "missingInputs": [
       "sender.name",
       "descriptions.long",
-      "portfolioAssets"
+      "portfolioAssets",
+      "Approved Boise Handyman Co photos"
     ],
     "status": "awaiting_approval",
     "id": "merchantcircle",
@@ -876,17 +888,17 @@
     "domain": "neustarlocaleze.biz",
     "submitTo": "neustarlocaleze.biz",
     "fields": {
-      "businessName": "Boise Remodeling Co",
-      "category": "Design-Build Remodeling Contractor / General Contractor",
-      "city": "Meridian",
+      "businessName": "Boise Handyman Co",
+      "category": "Handyman",
+      "city": "Boise",
       "state": "ID",
-      "postalCode": "83646",
+      "postalCode": "83702",
       "phone": "(208) 477-1169",
-      "email": "hello@boiseremodeling.co",
-      "website": "https://boiseremodeling.co",
-      "serviceArea": "Boise, Meridian, Eagle, Nampa, Star, Kuna, Garden City (Ada & Canyon County)",
-      "shortDescription": "Boise Remodeling Co is a design-build remodeling contractor serving Boise, Meridian, Eagle, and the Treasure Valley.",
-      "longDescription": "[ADD LONG DESCRIPTION]",
+      "email": "hello@boisehandyman.co",
+      "website": "https://boisehandyman.co",
+      "serviceArea": "Boise, Meridian, Nampa, Eagle, Kuna, Caldwell, Star, Middleton and Garden City in Ada and Canyon counties",
+      "shortDescription": "Boise Handyman Co handles home repairs, installations and maintenance across the Treasure Valley.",
+      "longDescription": "Boise Handyman Co handles home repairs, installations and routine maintenance throughout Ada and Canyon counties. Send us your list and photos, or call or text our team for a written price before work starts.",
       "photos": []
     },
     "checklist": [
@@ -899,7 +911,8 @@
     "missingInputs": [
       "sender.name",
       "descriptions.long",
-      "portfolioAssets"
+      "portfolioAssets",
+      "Approved Boise Handyman Co photos"
     ],
     "status": "awaiting_approval",
     "id": "neustar-localeze",

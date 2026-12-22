@@ -163,7 +163,7 @@ test('the gallery preserves a first-response photo, local headline, estimate and
   assert.match(html, /Idaho Registered Contractor #8381215/);
 });
 
-test('citation packets publish Meridian, ID 83646 and no street', () => {
+test('citation packets publish Boise, ID 83702 and no street', () => {
   const files = [
     "backlink-engine/config/scoring.json",
     "backlink-engine/outreach/queue.json",
@@ -177,9 +177,9 @@ test('citation packets publish Meridian, ID 83646 and no street', () => {
     assert.doesNotMatch(text, /streetAddress/i, file);
   }
   const nap = JSON.parse(readFileSync("backlink-engine/config/scoring.json", "utf8")).site.nap;
-  assert.equal(nap.city, "Meridian");
+  assert.equal(nap.city, "Boise");
   assert.equal(nap.state, "ID");
-  assert.equal(nap.postalCode, "83646");
+  assert.equal(nap.postalCode, "83702");
   assert.equal(Object.hasOwn(nap, "street"), false);
 });
 

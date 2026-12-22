@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { buildBusinessVCard } from '../lib/vcard.ts';
 import { generateLocalBusinessSchema, generateOrganizationSchema, publicPostalAddress } from '../lib/schema.ts';
 import { BUSINESS_INFO } from '../lib/seo.ts';
-import { SITE_CONFIG } from '../shared/siteConfig.ts';
+import { MAILING_LINE, SITE_CONFIG } from '../shared/siteConfig.ts';
 import { getAreaCityCopy } from '../shared/content/areaCopy.ts';
 import { landingFAQSchema } from '../lib/landing-schema.ts';
 
@@ -80,10 +80,12 @@ test('the service-area vCard preserves locality without publishing a street-addr
   const unfolded = card.replace(/\r\n[ \t]/g, '');
   const { city, state, postalCode } = SITE_CONFIG.address;
   assert.deepEqual(
-    card.split('\r\n').filter((line) => line.startsWith('ADR;TYPE=WORK:')),
-    [`ADR;TYPE=WORK:;;;${city};${state};${postalCode};USA`],
+    unfolded.split('\r\n').filter((line) => line.startsWith('ADR;TYPE=WORK')),
+    [MAILING_LINE ? `ADR;TYPE=WORK,POSTAL:;;800 W Main Street\\, Suite 1460;${city};${state};${postalCode};USA` : `ADR;TYPE=WORK:;;;${city};${state};${postalCode};USA`],
   );
-  assert.match(unfolded, /ADR;TYPE=WORK:;;;Meridian;ID;83646;USA/);
+  assert.match(unfolded.replace(/\r\n /g, ""), MAILING_LINE
+    ? /ADR;TYPE=WORK,POSTAL:;;800 W Main Street\\, Suite 1460;Boise;ID;83702;USA/
+    : /ADR;TYPE=WORK:;;;Boise;ID;83702;USA/);
   assert.match(unfolded, /ORG:Boise Handyman Co\r\n/);
   assert.match(unfolded, /FN:Nick Perkins\r\n/);
   assert.match(unfolded, /TEL;TYPE=WORK,VOICE:\+12084771169/);
@@ -91,7 +93,7 @@ test('the service-area vCard preserves locality without publishing a street-addr
   assert.equal(unfolded.includes('P5 Home Co.'), false);
   assert.equal(Object.hasOwn(SITE_CONFIG.address, 'street'), false);
   assert.equal(Object.hasOwn(SITE_CONFIG.address, 'streetAddress'), false);
-  assert.equal(postalCode, '83646');
+  assert.equal(postalCode, '83702');
   assert.equal(card.includes('LABEL;TYPE=WORK:'), false);
   assert.equal(card.includes('streetAddress'), false);
 });
@@ -110,9 +112,9 @@ test('visible phone, schema telephone, and schema email match the brand', () => 
   const address = publicPostalAddress();
   assert.deepEqual(address, {
     '@type': 'PostalAddress',
-    addressLocality: 'Meridian',
+    addressLocality: 'Boise',
     addressRegion: 'ID',
-    postalCode: '83646',
+    postalCode: '83702',
     addressCountry: 'US',
   });
   assert.equal(Object.hasOwn(address, 'streetAddress'), false);

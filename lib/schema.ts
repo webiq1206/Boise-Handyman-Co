@@ -124,9 +124,9 @@ const founderPerson = {
 };
 
 /**
- * Public locality only. The website does not publish a street address or
+ * Public locality only. The graph does not publish a street address or
  * precise premises coordinates; the owner retains verification records.
- * Region and country stay ISO codes. The ZIP is 83646. areaServed lists the
+ * Region and country stay ISO codes. The ZIP is 83702. areaServed lists the
  * service-area cities, then Ada County and Canyon County. Nothing on this graph
  * publishes a street.
  */

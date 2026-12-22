@@ -4,43 +4,18 @@
   "domain": "porch.com",
   "submitTo": "porch.com pro",
   "fields": {
-    "businessName": "Boise Remodeling Co",
-    "category": "Design-Build Remodeling Contractor / General Contractor",
-    "city": "Meridian",
+    "businessName": "Boise Handyman Co",
+    "category": "Handyman",
+    "city": "Boise",
     "state": "ID",
-    "postalCode": "83646",
+    "postalCode": "83702",
     "phone": "(208) 477-1169",
-    "email": "hello@boiseremodeling.co",
-    "website": "https://boiseremodeling.co",
-    "serviceArea": "Boise, Meridian, Eagle, Nampa, Star, Kuna, Garden City (Ada & Canyon County)",
-    "shortDescription": "Boise Remodeling Co is a design-build remodeling contractor serving Boise, Meridian, Eagle, and the Treasure Valley.",
-    "longDescription": "Boise Remodeling Co is a design-build remodeling contractor serving Boise, Meridian, Eagle, and the wider Treasure Valley across Ada and Canyon County. We handle kitchen and bathroom remodels, home additions, accessory dwelling units, basement finishing, and whole-home renovations under one roof, taking each project from design through construction with a single accountable team and a written scope before work begins.",
-    "photos": [
-      {
-        "url": "https://boiseremodeling.co/images/gallery/gallery-kitchen-after.webp",
-        "caption": "Completed kitchen remodel, Treasure Valley"
-      },
-      {
-        "url": "https://boiseremodeling.co/images/gallery/gallery-bathroom-after.webp",
-        "caption": "Completed bathroom remodel, Treasure Valley"
-      },
-      {
-        "url": "https://boiseremodeling.co/images/gallery/gallery-whole-home-after.webp",
-        "caption": "Whole-home renovation, Treasure Valley"
-      },
-      {
-        "url": "https://boiseremodeling.co/images/gallery/gallery-addition-after.webp",
-        "caption": "Home addition, Treasure Valley"
-      },
-      {
-        "url": "https://boiseremodeling.co/images/gallery/gallery-basement-after.webp",
-        "caption": "Finished basement, Treasure Valley"
-      },
-      {
-        "url": "https://boiseremodeling.co/images/gallery/gallery-outdoor-after.webp",
-        "caption": "Outdoor living project, Treasure Valley"
-      }
-    ]
+    "email": "hello@boisehandyman.co",
+    "website": "https://boisehandyman.co",
+    "serviceArea": "Boise, Meridian, Nampa, Eagle, Kuna, Caldwell, Star, Middleton and Garden City in Ada and Canyon counties",
+    "shortDescription": "Boise Handyman Co handles home repairs, installations and maintenance across the Treasure Valley.",
+    "longDescription": "Boise Handyman Co handles home repairs, installations and routine maintenance throughout Ada and Canyon counties. Send us your list and photos, or call or text our team for a written price before work starts.",
+    "photos": []
   },
   "checklist": [
     "Claim/verify listing",
@@ -49,7 +24,9 @@
     "Upload 3-5 portfolio photos",
     "Confirm the profile links back to the website"
   ],
-  "missingInputs": [],
+  "missingInputs": [
+    "Approved Boise Handyman Co photos"
+  ],
   "status": "awaiting_approval",
   "id": "porch",
   "name": "Porch.com - home-services pro profile",

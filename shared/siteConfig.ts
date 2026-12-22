@@ -21,6 +21,10 @@ const DEFAULT_EMAIL = "hello@boisehandyman.co";
 // this value.
 const DEFAULT_SITE_URL = "https://boisehandyman.co";
 
+// Use the parent company for mail. No visitor or map directions.
+const MAILING_ACTIVE = false;
+export const MAILING_LINE = MAILING_ACTIVE ? "800 W Main Street, Suite 1460" : "";
+
 export const SITE_CONFIG = {
   name: "Boise Handyman Co",
   // NEEDS: confirm the registered legal entity name for Boise Handyman before
@@ -42,14 +46,12 @@ export const SITE_CONFIG = {
   email: process.env.NEXT_PUBLIC_EMAIL ?? DEFAULT_EMAIL,
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? DEFAULT_SITE_URL,
   founderName: "Nick Perkins",
-  // Public locality and service coverage. Street/verification records stay
-  // with the business-profile owner, outside website output.
+  // Service-area locality only. Correspondence is kept separate from map data.
   address: {
-    city: "Meridian",
+    city: "Boise",
     state: "ID",
-    // City, state, and ZIP only. No street is published on the site.
-    postalCode: "83646",
-    cityState: "Meridian, ID",
+    postalCode: "83702",
+    cityState: "Boise, ID",
     serviceArea: SERVICE_AREA_LINE,
   },
 } as const;
