@@ -30,7 +30,7 @@ import { BUSINESS_INFO } from '@/lib/seo';
 import { areaPath } from '@/lib/seo-routes';
 import { SERVICE_AREA_CITIES, SERVICE_AREA_LINE } from '@/shared/contentData';
 import { CTA_PRIMARY,CTA_SECONDARY } from '@/shared/ctaCopy';
-import { PUBLIC_NAP_LINE, SITE_CONFIG } from '@/shared/siteConfig';
+import { PUBLIC_NAP_LINE, MAILING_LINE, SITE_CONFIG } from '@/shared/siteConfig';
 import { CONSULT_BULLETS,HERO_STATS } from '@/shared/siteContent';
 import { SITE_IMAGES } from '@/shared/siteImages';
 import { ArrowRight,Check,ChevronRight,Mail,MapPin,MessageSquare,Phone } from 'lucide-react';
@@ -328,8 +328,12 @@ export default function ContactPage() {
                   subtext="The same fair pricing across the whole Treasure Valley"
                 >
                   <address className="not-italic leading-relaxed">
-                    {/* SEO audit XS-06: the public locality, as in the JSON-LD (no street). */}
-                    <span className="block">{`${SITE_CONFIG.address.cityState} ${SITE_CONFIG.address.postalCode}`}</span>
+                    <span className="block">{MAILING_LINE && (<>
+                      <strong>Mailing address</strong><br />
+                      P5 Home Co<br />
+                      {MAILING_LINE}<br />
+                    </>)}
+                    {`${SITE_CONFIG.address.cityState} ${SITE_CONFIG.address.postalCode}`}</span>
                     {PUBLIC_NAP_LINE}
                   </address>
                 </ContactChannel>
