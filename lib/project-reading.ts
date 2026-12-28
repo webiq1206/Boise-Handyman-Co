@@ -19,9 +19,9 @@ export const projectReading: Readonly<Partial<Record<string, Reading>>> = {
     after: " with repainting the wall from corner to corner. Side light makes a change in sheen easier to spot.",
   },
   "/blog/how-to-budget-home-repairs-boise": {
-    before: "Budgeting for ",
+    before: "For a ",
     label: "drywall repair", href: "/services/drywall-repair",
-    after: "? Count the holes, note which ones are overhead and photograph the texture. That gives the person pricing the work more than a single wall measurement.",
+    after: " quote, count and measure the holes. Include a photo of the texture and flag any ceiling damage.",
   },
   "/blog/what-to-expect-first-handyman-visit": {
     before: "Group your list by room, then check the ",
