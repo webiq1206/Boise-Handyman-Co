@@ -15,7 +15,7 @@
 import fs from 'fs';
 import path from 'path';
 import { SITE_CONFIG } from '../shared/siteConfig';
-import { SERVICES, CITIES, SERVICE_AREA_CITIES, SERVICE_AREA_LINE } from '../shared/contentData';
+import { SERVICES, SERVICE_AREA_CITIES, SERVICE_AREA_LINE } from '../shared/contentData';
 import { P5_SOCIAL } from '../shared/gbpProfile';
 import { GUIDE_PAGES } from '../shared/guideContent';
 import { CONTENT_HUBS, isCategoryHubIndexable } from '../shared/contentHubs';
@@ -61,11 +61,29 @@ const CONTACT =
   `Serving ${SERVICE_AREA_LINE}. ` +
   `Phone ${SITE_CONFIG.phone}. Email ${SITE_CONFIG.email}.`;
 
+// Keep the partner and referral boundary aligned with shared/seoContent.ts.
+const TRADE_SCOPE =
+  `Boise Handyman Co schedules licensed trade partners for minor plumbing and electrical ` +
+  `repairs on your list. Their work is part of the same written quote and visit plan. ` +
+  `We refer larger jobs such as repipes and electrical panel work to specialists. ` +
+  `Full remodels and additions need a general contractor.`;
+
 const POSITIONING =
   `Every job gets a written quote before work starts. The team reviews the repair list, ` +
   `materials and access, then confirms scope, pricing and the visit plan before scheduling. ` +
-  `Work that needs a general contractor or a licensed trade, such as full remodels, additions, ` +
-  `repipes, or panel work, is out of scope and referred out honestly.`;
+  TRADE_SCOPE;
+
+// The service and area directories remain public even when a city and service pair is excluded.
+const DIRECTORIES = [
+  `- [All Services](${url('/services')})`,
+  `- [Service Areas](${url('/areas')})`,
+];
+
+// The estimator gives a preliminary range. The separate inquiry form starts a quote review.
+const ESTIMATE_OPTIONS = [
+  `- [Instant estimate](${url('/instant-estimate')}) is free and shows a preliminary price range on screen for budgeting.`,
+  `- [Request a written quote](${url('/estimate')}) by sending your repair list and photos for review.`,
+];
 
 function buildShort(): string {
   const lines: string[] = [];
@@ -84,10 +102,7 @@ function buildShort(): string {
   lines.push(
     `- [RE-10 / Inspection Repairs](${url('/re-10-repairs-boise')}): repairs from an Idaho RE-10 inspection response, completed and documented before closing, for real estate agents, buyers and sellers.`,
   );
-  lines.push(
-    `- [All Services](${url('/services')}): plus city pages at /services/{service}/{city} and [Service Areas](${url('/areas')}).`,
-    '',
-  );
+  lines.push(...DIRECTORIES, '');
 
   lines.push('## Authoritative guides', '');
   for (const g of pillarGuides) lines.push(`- [${g.title}](${url(`/guides/${g.slug}`)})`);
@@ -116,13 +131,7 @@ function buildShort(): string {
     `- [About ${SITE_CONFIG.name}](${url('/about')}): locally owned handyman service for the Treasure Valley.`,
   );
   lines.push(`- [Contact](${url('/contact')})`);
-  // Owner decision, 13 November 2026: the central estimator framed at
-  // /instant-estimate gives an on-screen preliminary range. It is described as
-  // that, never as a quote or a final price.
-  lines.push(
-    `- [Instant estimate](${url('/instant-estimate')}): free online estimator that shows a preliminary price range on screen. It is for budgeting; a written quote follows once the team has reviewed the work.`,
-  );
-  lines.push(`- [Request a handyman estimate](${url('/estimate')})`);
+  lines.push(...ESTIMATE_OPTIONS);
   lines.push(`- [Homeowner resources and checklists](${url('/resources')})`, '');
 
   lines.push('## Optional', '');
@@ -152,18 +161,15 @@ function buildFull(): string {
       `exterior painting touch-ups, minor plumbing and electrical repairs, carpentry and trim ` +
       `repair, door and window adjustment, TV, shelf and furniture mounting and assembly, ` +
       `fence, deck and gutter repair, caulking and weatherproofing, and general punch-list ` +
-      `work. Every job gets a written quote and an agreed visit plan before work starts. ` +
-      `Full remodels, additions, and anything that requires a general contractor or ` +
-      `a licensed trade are out of scope and referred out.`,
+      `work. Every job gets a written quote and an agreed visit plan before work starts.`,
+    '',
+    TRADE_SCOPE,
     '',
   );
   lines.push('- Business type: Handyman service (home repairs, installs, and maintenance)');
   lines.push('- Service model: Scope review, written quotes and an agreed visit plan');
   lines.push(`- Contact: ${url('/contact')}`);
-  lines.push(
-    `- Instant estimate: ${url('/instant-estimate')} (free online estimator; shows a preliminary price range on screen for budgeting, not a quote or a final price)`,
-  );
-  lines.push(`- Project inquiry: ${url('/estimate')}`, '');
+  lines.push(...ESTIMATE_OPTIONS, '');
 
   lines.push('## Service area', '');
   lines.push(`We serve ${SERVICE_AREA_LINE}.`, '');
@@ -181,13 +187,7 @@ function buildFull(): string {
   for (const s of SERVICES) {
     lines.push(`- ${s.name}: /services/${s.slug} - ${s.shortDescription}`);
   }
-  lines.push(
-    '',
-    `Each service has a dedicated page per published city at /services/{service-slug}/{city-slug} for ` +
-      `${CITIES.map((c) => c.slug).join(', ')}. Every one of those cities is in the service area above ` +
-      `and has its own area page at /areas/{city-slug}.`,
-    '',
-  );
+  lines.push('', ...DIRECTORIES, '');
 
   lines.push(`## Authoritative guides (${url('/guides')})`, '');
   lines.push('Pillar guides (own the head terms):', '');
@@ -242,8 +242,8 @@ function buildFull(): string {
   lines.push(`- About: ${url('/about')}`);
   lines.push(`- Services: ${url('/services')}`);
   lines.push(`- Service areas: ${url('/areas')}`);
-  lines.push(`- Instant estimate: ${url('/instant-estimate')}`);
-  lines.push(`- Project inquiry: ${url('/estimate')}`);
+  lines.push(`- Instant estimate (preliminary price range): ${url('/instant-estimate')}`);
+  lines.push(`- Send a repair list and photos for a written quote: ${url('/estimate')}`);
   lines.push(`- Blog: ${url('/blog')}`);
   lines.push(`- Guides: ${url('/guides')}`);
   lines.push(`- Resources: ${url('/resources')}`);
