@@ -4,7 +4,7 @@
 
 Boise Handyman Co is a P5 Home Co company (https://p5homeco.com). Sister companies: Boise Construction Co, Boise Remodeling Co and Boise Cabinet Co.
 
-Every job gets a written quote before work starts. The team reviews the repair list, materials and access, then confirms scope, pricing and the visit plan before scheduling. Work that needs a general contractor or a licensed trade, such as full remodels, additions, repipes, or panel work, is out of scope and referred out honestly.
+Every job gets a written quote before work starts. The team reviews the repair list, materials and access, then confirms scope, pricing and the visit plan before scheduling. Boise Handyman Co schedules licensed trade partners for minor plumbing and electrical repairs on your list. Their work is part of the same written quote and visit plan. We refer larger jobs such as repipes and electrical panel work to specialists. Full remodels and additions need a general contractor.
 
 ## Contact
 
@@ -23,7 +23,8 @@ P5 Home Co profiles: Facebook https://www.facebook.com/p5homeco, Instagram https
 - [Fence, Deck & Gutter Repair](https://boisehandyman.co/services/fence-deck-gutter-repair): Leaning fence panels, loose deck boards and rails, gutter cleaning, and minor exterior repairs.
 - [Caulking & Home Maintenance](https://boisehandyman.co/services/home-maintenance): Caulking and weatherproofing, tile and grout touch-ups, and punch-list work planned around your repair list.
 - [RE-10 / Inspection Repairs](https://boisehandyman.co/re-10-repairs-boise): repairs from an Idaho RE-10 inspection response, completed and documented before closing, for real estate agents, buyers and sellers.
-- [All Services](https://boisehandyman.co/services): plus city pages at /services/{service}/{city} and [Service Areas](https://boisehandyman.co/areas).
+- [All Services](https://boisehandyman.co/services)
+- [Service Areas](https://boisehandyman.co/areas)
 
 ## Authoritative guides
 
@@ -52,8 +53,8 @@ P5 Home Co profiles: Facebook https://www.facebook.com/p5homeco, Instagram https
 
 - [About Boise Handyman Co](https://boisehandyman.co/about): locally owned handyman service for the Treasure Valley.
 - [Contact](https://boisehandyman.co/contact)
-- [Instant estimate](https://boisehandyman.co/instant-estimate): free online estimator that shows a preliminary price range on screen. It is for budgeting; a written quote follows once the team has reviewed the work.
-- [Request a handyman estimate](https://boisehandyman.co/estimate)
+- [Instant estimate](https://boisehandyman.co/instant-estimate) is free and shows a preliminary price range on screen for budgeting.
+- [Request a written quote](https://boisehandyman.co/estimate) by sending your repair list and photos for review.
 - [Homeowner resources and checklists](https://boisehandyman.co/resources)
 
 ## Optional
@@ -67,4 +68,4 @@ P5 Home Co profiles: Facebook https://www.facebook.com/p5homeco, Instagram https
 - [RSS feed](https://boisehandyman.co/feed.xml): guides and articles, newest first, with publication and revision dates.
 - [Full text for LLMs](https://boisehandyman.co/llms-full.txt): expanded reference copy of the core facts.
 
-Last updated: 2026-11-21.
+Last updated: 2026-12-28.

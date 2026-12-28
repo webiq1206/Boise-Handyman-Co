@@ -12,13 +12,15 @@ P5 Home Co profiles: Facebook https://www.facebook.com/p5homeco, Instagram https
 
 ## About
 
-Boise Handyman Co is a locally owned handyman service for the Treasure Valley. We handle the small jobs that keep a home working: drywall repair and patching, interior and exterior painting touch-ups, minor plumbing and electrical repairs, carpentry and trim repair, door and window adjustment, TV, shelf and furniture mounting and assembly, fence, deck and gutter repair, caulking and weatherproofing, and general punch-list work. Every job gets a written quote and an agreed visit plan before work starts. Full remodels, additions, and anything that requires a general contractor or a licensed trade are out of scope and referred out.
+Boise Handyman Co is a locally owned handyman service for the Treasure Valley. We handle the small jobs that keep a home working: drywall repair and patching, interior and exterior painting touch-ups, minor plumbing and electrical repairs, carpentry and trim repair, door and window adjustment, TV, shelf and furniture mounting and assembly, fence, deck and gutter repair, caulking and weatherproofing, and general punch-list work. Every job gets a written quote and an agreed visit plan before work starts.
+
+Boise Handyman Co schedules licensed trade partners for minor plumbing and electrical repairs on your list. Their work is part of the same written quote and visit plan. We refer larger jobs such as repipes and electrical panel work to specialists. Full remodels and additions need a general contractor.
 
 - Business type: Handyman service (home repairs, installs, and maintenance)
 - Service model: Scope review, written quotes and an agreed visit plan
 - Contact: https://boisehandyman.co/contact
-- Instant estimate: https://boisehandyman.co/instant-estimate (free online estimator; shows a preliminary price range on screen for budgeting, not a quote or a final price)
-- Project inquiry: https://boisehandyman.co/estimate
+- [Instant estimate](https://boisehandyman.co/instant-estimate) is free and shows a preliminary price range on screen for budgeting.
+- [Request a written quote](https://boisehandyman.co/estimate) by sending your repair list and photos for review.
 
 ## Service area
 
@@ -40,7 +42,8 @@ Most handyman-scope repairs do not require a permit in Ada or Canyon County, and
 - Fence, Deck & Gutter Repair: /services/fence-deck-gutter-repair - Leaning fence panels, loose deck boards and rails, gutter cleaning, and minor exterior repairs.
 - Caulking & Home Maintenance: /services/home-maintenance - Caulking and weatherproofing, tile and grout touch-ups, and punch-list work planned around your repair list.
 
-Each service has a dedicated page per published city at /services/{service-slug}/{city-slug} for boise, meridian, eagle, nampa, kuna, star, middleton, garden-city, caldwell. Every one of those cities is in the service area above and has its own area page at /areas/{city-slug}.
+- [All Services](https://boisehandyman.co/services)
+- [Service Areas](https://boisehandyman.co/areas)
 
 ## Authoritative guides (https://boisehandyman.co/guides)
 
@@ -101,8 +104,8 @@ Neighborhood guides:
 - About: https://boisehandyman.co/about
 - Services: https://boisehandyman.co/services
 - Service areas: https://boisehandyman.co/areas
-- Instant estimate: https://boisehandyman.co/instant-estimate
-- Project inquiry: https://boisehandyman.co/estimate
+- Instant estimate (preliminary price range): https://boisehandyman.co/instant-estimate
+- Send a repair list and photos for a written quote: https://boisehandyman.co/estimate
 - Blog: https://boisehandyman.co/blog
 - Guides: https://boisehandyman.co/guides
 - Resources: https://boisehandyman.co/resources
@@ -112,4 +115,4 @@ Neighborhood guides:
 
 Boise Handyman Co also completes RE-10 and home inspection repairs for real estate agents, buyers and sellers across Boise and the Treasure Valley. An RE-10 is the Idaho inspection response form: after a home inspection the buyer requests specific repairs before closing. We review the RE-10 and inspection report, provide a written scope and pricing, coordinate access, complete the approved work across multiple trades, and supply photo documentation, invoices and receipts for the transaction file. Structural, foundation, mold and asbestos abatement, main electrical service, sewer and septic, HVAC replacement, gas lines and full roof replacement are coordinated to licensed specialists rather than performed in house. Inspection repair lists are exactly the small, defined jobs a handyman does every day, and we sequence them against a closing date that will not move. Details: https://boisehandyman.co/re-10-repairs-boise
 
-Last updated: 2026-11-21. Full sitemap: https://boisehandyman.co/sitemap.xml
+Last updated: 2026-12-28. Full sitemap: https://boisehandyman.co/sitemap.xml
